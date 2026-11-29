@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Friday, November 27, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Friday, November 27, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Kuwait Summons Iran's Ambassador; Trump Warns of New Strikes After New Year, Calls Negotiators "Tap Dancers"; Another Tanker Reportedly Mined in Hormuz</a>
+    <div class="toc-section">Kuwait's foreign ministry formally protests to Iran's ambassador over "continued Iranian attacks" a day after the drone strike that killed two Italian Rheinmetall technicians; Iran's foreign minister denies involvement and offers a joint investigation; the IRGC claims a third tanker exploded after hitting a naval mine near Qanem Island in the strait's southern approach; Trump tells Fox News he is giving Iran's "professional tap dancer" negotiators until the new year before resuming strikes, while Iran holds to its seven conditions; Houthi-Saudi exchanges continue following this month's repeated strikes on Riyadh's PIF tower</div>
+    <a href="#cyber">🔐 Cybersecurity — US Air Force's "Cloud One" Platform Breached (Reuters Exclusive); SAP Confirms GitHub Source-Code Theft; F5/Arista Zero-Day Federal Deadline Lands Today</a>
+    <div class="toc-section">Reuters reports hackers breached Cloud One, the Air Force's flagship cloud platform hosting air-defense radar fusion and global munitions-tracking systems, discovered roughly a month ago during an upgrade; Cyber Command has been called in; separately SAP confirms attackers used stolen employee GitHub tokens to copy and alter source code, reportedly using agentic AI tooling; Friday's CISA deadline to patch the F5 BIG-IP APM and Arista VeloCloud Orchestrator zero-days arrives today; Microsoft discloses four state-sponsored groups — Onyx Sleet, Pearl Sleet, Crystal Typhoon, Salt Typhoon — have built the open-source AI pentest framework ARTEX into live intrusions; Booba ransomware spreads from an East Coast water utility into its local government network</div>
+    <a href="#ai">🤖 Artificial Intelligence — Google's Cogentic AI Agent Publishes Six Unreviewed Math Papers, Including an Unconditional Integer-Factoring Breakthrough Claim</a>
+    <div class="toc-section">Google Research's Cogentic, a multi-agent proof system built on Gemini 4, posts six papers in one day claiming the first proven L[1/3] bound for integer factoring — the math underlying RSA — alongside results on discrete logarithms and game theory; none peer-reviewed and the promised Lean 4 formalizations aren't yet public; OpenAI begins alpha-testing "Private Inference," confidential-computing infrastructure meant to keep enterprise prompts encrypted even from OpenAI itself; Anthropic expands its proactive agent Claude Duet to India, Brazil, Indonesia and Japan and marks the Model Context Protocol's broader adoption; Microsoft's ARTEX disclosure (see Cybersecurity) underscores adversarial use of agentic AI</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Kuwait Summons Iran's Ambassador; Trump Sets a New-Year Deadline and Mocks Negotiators as "Tap Dancers"</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 273</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Kuwait Protests to Iran's Ambassador Over "Continued Attacks"; Another Tanker Reportedly Mined Near Qanem Island
+        <span class="badge badge-red">DIPLOMATIC RUPTURE · HORMUZ MINING CONTINUES</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        A day after falling drone debris killed two Italian Rheinmetall technicians at a Kuwaiti air-defence site, Kuwait's foreign ministry summoned Iran's ambassador, Mohammad Totonji, and handed him a formal note of protest over "continued Iranian attacks" — the strongest diplomatic rebuke yet from a Gulf state that has now been struck twice this month. Iran's foreign minister again denied any role, saying Tehran "had no role or involvement whatsoever," and proposed a joint Kuwaiti-Italian-Iranian investigation into the strike; both Kuwait and Italy have publicly blamed Iran regardless. Within hours, Iran's Revolutionary Guards Navy claimed a third tanker in the past 48 hours caught fire after striking a naval mine while attempting an "unauthorised" passage north of Qanem Island in the strait's southern approach, forcing a companion vessel to turn back; the Joint Maritime Information Centre now counts 17 tankers struck in the strait since November 1, and as with prior incidents, no independent agency has confirmed Iran's mine claims. On the diplomatic track, Trump told Fox News he is prepared to resume strikes on Iran after the new year if no deal is reached, dismissing Iranian negotiators as "professional tap dancers" who "talk all the time" but deliver nothing — language that hardens, rather than narrows, the gap with Tehran's insistence on its seven conditions (including an end to the naval blockade) before any ceasefire on shipping. Separately, Houthi forces and the Saudi-led coalition continued trading strikes, with Saudi air defences intercepting a Houthi drone headed for the kingdom's south, days after Houthi missiles struck Riyadh's PIF tower for the second time in under a week.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">273 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">17 tankers</div>
+          <div class="stat-label">Struck in the Strait of Hormuz since Nov 1 (JMIC)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">New Year</div>
+          <div class="stat-label">Trump's stated deadline before resuming strikes on Iran</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.arabnews.com/middle-east/kuwait-summons-iran-ambassador-over-continued-iranian-attacks-3014269">Arab News — Kuwait Summons Iran Ambassador Over "Continued Iranian Attacks"</a>
+        <a href="https://www.aljazeera.com/news/2026/11/27/italians-killed-in-kuwait-why-is-iran-denying-responsibility">Al Jazeera — Italians Killed in Kuwait: Why Is Iran Denying Responsibility?</a>
+        <a href="https://www.anews.com.tr/middle-east/2026/11/27/iran-says-oil-tanker-explodes-after-hitting-naval-mine-in-strait-of-hormuz">aNews/Reuters — Iran Says Oil Tanker Explodes After Hitting Naval Mine in Strait of Hormuz</a>
+        <a href="https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/">CBS News — Iran War Updates: Saudi and Houthi Forces Continue to Trade Strikes</a>
+        <a href="https://www.yahoo.com/news/politics/articles/trump-warns-strikes-against-iran-175235875.html">Yahoo/Fox News — Trump Warns of New Strikes Against Iran After New Year, Calls Negotiators "Professional Tap Dancers"</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Kuwait's protest note names Mohammad Totonji directly and references "continued" — not a one-off — pattern of Iranian attacks on Kuwaiti territory this month.</li>
+        <li>Trump downplayed the significance of Russian and Chinese intelligence-sharing with Iran, despite reports that Tehran's allies have helped it target US military bases.</li>
+        <li>Iraqi authorities said Iraq has lost an estimated $100 billion to oil smuggling through the Kurdistan region bordering Iran, a side effect of wartime sanctions evasion.</li>
+        <li>Turkey, Pakistan and Saudi Arabia agreed on principles for new members of the "Makkah alliance," a regional bloc formed partly in response to the war's spillover.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>820 wounded (Pentagon)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded</td></tr>
+          <tr><td>Yemen (Houthi offensive)</td><td class="highlight">500+</td><td>46,000 displaced</td></tr>
+          <tr><td>Kuwait (Nov 26, foreign nationals)</td><td class="warn">2</td><td>Italian Rheinmetall technicians; 2 more wounded (Kuwaiti, Pakistani)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Figures carried forward unchanged from Nov 26 — no new independently verified toll today. No deaths have been confirmed from today's reported Hormuz tanker mining. Aggregator trackers continue to show wide, conflicting overall ranges (cited anywhere from ~9,000 to ~18,000 total deaths across all sides depending on methodology); we hold to the last officially sourced figures above pending confirmation.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Friday, November 27, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: US Air Force's Flagship "Cloud One" Platform Breached — Reuters Exclusive; SAP and Federal Zero-Day Deadline Compound the Day
+        <span class="badge badge-red">MILITARY CLOUD BREACHED · AI-ASSISTED SUPPLY-CHAIN HITS</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Reuters reported that hackers breached Cloud One, the US Air Force's flagship cloud computing platform, which Department of Defense agencies use to host applications spanning military operations, personnel management, logistics and maintenance. The intrusion was discovered roughly a month ago during an upgrade effort, and the fallout has disrupted application migrations and blocked software updates, leaving Air Force personnel unable to apply fixes to systems already running on the platform. Among the systems potentially exposed are the Cloud-Based Command and Control system, which fuses air-defense radar and other sensor feeds across North America, and the Theater Integrated Combat Munitions System, which tracks bombs and missiles across more than 200 Air Force locations worldwide; Cyber Command has been called in to assess the damage, and it remains unclear who is behind the intrusion or whether data was accessed. The breach lands alongside a confirmed SAP security incident: Der Spiegel reported, and SAP has confirmed, that attackers stole employee access tokens and used them to copy and alter SAP's source code on GitHub — codenamed "Project Granite" internally — reportedly with the help of agentic AI tooling, though SAP says it has found no evidence customer business data was accessed. Rounding out the day, Friday's CISA-mandated federal deadline to patch the actively exploited F5 BIG-IP APM zero-day (CVE-2026-94127, CVSS 9.8) and Arista VeloCloud Orchestrator zero-days (CVE-2026-93952/-114625, CVSS up to 10.0) arrives today, and Microsoft disclosed that four state-sponsored groups — Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon — have built the open-source, LLM-driven pentest framework ARTEX into live intrusion campaigns, automating reconnaissance-to-exfiltration chains that previously required skilled human operators.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">~1 month</div>
+          <div class="stat-label">How long the Air Force Cloud One breach went undetected before discovery</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">4 groups</div>
+          <div class="stat-label">State-sponsored actors (China/DPRK) using the ARTEX AI pentest framework</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">200+ sites</div>
+          <div class="stat-label">Air Force locations tracked by the munitions system potentially exposed</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/">Bleeping Computer — US Air Force Cloud Platform Reportedly Hacked in Latest Federal Breach</a>
+        <a href="https://www.bloomberg.com/news/articles/2026-11-27/hackers-breached-us-air-force-s-cloud-platform">Bloomberg — Hackers Breached US Air Force's Cloud Platform, Reuters Says</a>
+        <a href="https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/">SecurityWeek — SAP Confirms Cyberattack, Source Code Reportedly Compromised</a>
+        <a href="https://www.helpnetsecurity.com/2026/11/27/artex-ai-pentest-framework-china-north-korea-state-hackers/">Help Net Security — Chinese and North Korean State Hackers Add ARTEX AI Framework to Their Arsenal</a>
+        <a href="https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433">The Register — Microsoft: Hackers in China, N Korea Using ARTEX AI Tool to Break Into Global Tech Systems</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Booba ransomware — which has grown to account for 44% of detected ransomware compromises within 90 days of first appearing — spread from an East Coast water utility's VPN gateway into its local government network, with attackers claiming 1.2TB of exfiltrated data; no disruption to water operations confirmed.</li>
+        <li>CISA's KEV remediation deadline for F5 BIG-IP APM (CVE-2026-94127) and Arista VeloCloud Orchestrator (CVE-2026-93952/-114625) falls today — any unpatched federal instance is now out of compliance with BOD 26-04.</li>
+        <li>myColorado, the state's digital ID and document-storage app, disclosed a breach potentially affecting around 100,000 residents.</li>
+        <li>A vulnerability in hex.pm, the Elixir/Erlang package registry, allowed remote command execution on web servers; no evidence of data modification, though database read logging was reportedly insufficient to fully rule it out.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Confirm F5 BIG-IP APM and Arista VeloCloud Orchestrator are patched today — the federal deadline has arrived and both flaws are under active exploitation; add ARTEX TTPs (automated nmap/sqlmap/hydra/Kerberoasting chains) to detection playbooks given four state actors now run it at scale</li>
+            <li>Treat the SAP GitHub incident and last week's 1Password breach as the same pattern — stolen developer/CI tokens, not product flaws — and audit token scoping, SSO/MFA enforcement, and rotation cadence across your own dev infrastructure</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>The Air Force Cloud One breach and SAP's agentic-AI-assisted token theft are a strong pairing for client conversations on cloud-platform patch/update exposure windows and AI-accelerated attacker tradecraft — both argue for faster vulnerability-to-remediation cycles, not just more tooling</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>If you rely on SAP-hosted development pipelines, ask IT/security for written confirmation that customer business data was unaffected (SAP's current position) and watch for follow-up disclosures as the investigation continues</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Friday, November 27, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Google's Cogentic AI Agent Publishes Six Unreviewed Math Papers — Including an Unconditional Integer-Factoring Breakthrough Claim
+        <span class="badge badge-purple">AI MATH CLAIM (UNVERIFIED) · RSA-RELEVANT</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Google Research posted six mathematics papers — 274 pages in total — written entirely by Cogentic, a multi-agent "prove-verify" system built on Gemini 4, with every paper carrying the disclaimer that there was "no human interaction other than the initial prompt." The headline claim is the first proven L[1/3] time bound for unconditionally factoring any integer — the hard problem underlying RSA encryption — improving on the L[1/2] bound Hendrik Lenstra and Carl Pomerance proved in 1992; a companion paper gives an explicit deterministic factoring algorithm, and the remaining four cover discrete logarithms, a 1/5-approximate Nash equilibrium algorithm for bimatrix games, progress on the log-rank conjecture, and a proof of Harary's 1964 edge-reconstruction conjecture for dense graphs. None of the six has been peer-reviewed, the promised Lean 4 formalizations were not public as of publication, and the repository explicitly disclaims being an official Google product — so treat the factoring claim as provisional until independently verified, not as an imminent threat to RSA key sizes. Elsewhere, OpenAI began alpha-testing "Private Inference" under a new "Private Intelligence" umbrella: confidential-computing infrastructure meant to keep enterprise prompts and model responses encrypted — unreadable even to OpenAI — while inference runs, aimed at regulated buyers in finance and healthcare; no pricing, model list, or GA date has been announced. Anthropic expanded its proactive agent app, Claude Duet, to India, Indonesia, Brazil and Japan via waitlist, and highlighted the Model Context Protocol's rapid adoption (roughly 700 million monthly SDK downloads, 10,000+ connectors) alongside a new public beta that lets Claude and Claude Code run Skills over MCP.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#bc8cff;">L[1/3]</div>
+          <div class="stat-label">Cogentic's claimed unconditional factoring time bound (unverified)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">4 countries</div>
+          <div class="stat-label">New markets for Anthropic's Claude Duet (India, Indonesia, Brazil, Japan)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#3fb950;">Alpha</div>
+          <div class="stat-label">Current stage of OpenAI's confidential-computing "Private Inference"</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://fourweekmba.com/ai-googles-cogentic-posts-6-ai-math-papers-one-on-factoring/">FourWeekMBA — Google's Cogentic Posts 6 AI Math Papers, One on Factoring</a>
+        <a href="https://dealroom.co/news/176577-google-ai-agent-posts-six-math-papers-in-a-day-led-by-l-1-3-factoring-bo/">Dealroom — Google AI Agent Posts Six Math Papers in a Day, Led by L[1/3] Factoring Bound</a>
+        <a href="https://venturebeat.com/security/openais-new-private-intelligence-targets-a-growing-enterprise-concern-who-can-see-your-ai-data">VentureBeat — OpenAI's New "Private Intelligence" Targets a Growing Enterprise Concern: Who Can See Your AI Data?</a>
+        <a href="https://tbreak.com/claude-duet-outside-us/">TBreak — Claude Duet Expands to India, Brazil, Indonesia and Japan</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Microsoft's disclosure that four state-sponsored groups have weaponized the open-source ARTEX pentest framework (see Cybersecurity) is itself an AI story: adversaries are now running largely autonomous, LLM-driven intrusion chains from recon to exfiltration.</li>
+        <li>The FDA cleared DeepHealth's AI tool for reading 3D mammograms, adding to a steady stream of AI diagnostic-imaging approvals this year.</li>
+        <li>Automation Anywhere completed its acquisition of conversational-AI vendor boost.ai, continuing enterprise consolidation around agentic customer-service tooling.</li>
+        <li>OpenAI said it fixed a GPT-6.2 billing error that caused some users to hit usage limits roughly 40% faster than intended, and is widening a planned December change merging ChatGPT and Codex usage limits into one shared meter.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>ARTEX's adoption by four state-sponsored groups is the clearest evidence yet that agentic AI has crossed from proof-of-concept into standard adversary tradecraft — prioritize detection for autonomous recon-to-exfiltration patterns over signature-based tools alone</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>OpenAI's and Anthropic's parallel moves into confidential-computing-backed "private" AI inference signal a maturing market for regulated-industry AI deployments — a timely wedge for clients in finance/healthcare evaluating AI vendors on data-handling guarantees, not just capability</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>Treat Cogentic's factoring claim as a research signal, not an action item — it is unverified and unreviewed — but note the broader trend of frontier labs racing to demonstrate autonomous scientific output as a competitive differentiator</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Friday, November 27, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
