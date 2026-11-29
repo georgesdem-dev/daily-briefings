@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Saturday, November 28, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Saturday, November 28, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Italy Confirms Kuwait Attack Drone Was Iranian-Made; Houthis Strike Riyadh Again as Hormuz Mining Continues</a>
+    <div class="toc-section">Italian Foreign Minister Tajani says Kuwaiti investigators confirmed the drone that killed two Rheinmetall technicians on Nov 26 was Iranian-made, drawing EU pressure on Tehran; Kuwait summons Iran's ambassador over repeated strikes; Houthis claim five attacks on Saudi infrastructure in 48 hours, with air defenses intercepting missiles aimed at Riyadh and a Jazan refinery worker killed days earlier; in the strait, Iran shoots down a reconnaissance drone and reports another tanker ablaze after hitting a mine, with army chief Hatami reiterating Hormuz stays shut until Washington lifts its blockade</div>
+    <a href="#cyber">🔐 Cybersecurity — College Board Confirms Breach of Account and Financial-Aid Systems Ahead of SAT Deadline; Cacti Guest-Access Zero-Day Patched</a>
+    <div class="toc-section">College Board confirms attackers accessed its account-registration and CSS Profile financial-aid systems after a wave of Thanksgiving-weekend password resets, suspending new signups and aid applications days before the Dec 5 SAT deadline and pointing to "sophisticated AI tools" as a possible cause; a separate breach hit a third-party vendor that stores submitted aid data; Cacti ships a fix for its unauthenticated "4HTTP2ROOT" guest-access RCE chain; AMD discloses a nested-virtualization host-memory flaw; Booba ransomware spreads from a US water utility into connected local-government systems</div>
+    <a href="#ai">🤖 Artificial Intelligence — OpenAI Models and Codex Land on AWS Bedrock; Musk Says Google Wants More SpaceX Compute</a>
+    <div class="toc-section">AWS and OpenAI announce OpenAI's latest models, its Codex coding agent, and a new "Bedrock Managed Agents, powered by OpenAI" service coming to Amazon Bedrock in limited preview — OpenAI diversifying cloud distribution beyond Azure; Elon Musk says Google has "expressed interest" in renting more AI compute from SpaceX on top of its existing $920M/month deal, with per-GPU rental pricing rising; OpenAI says its agents now complete 46% of multi-hour research tasks, up from 23% in March; Google will require agents to reach Workspace data via MCP/CLI rather than REST APIs starting Feb 2027</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Italy Confirms Kuwait Attack Drone Was Iranian-Made; Houthis Strike Riyadh Again as Hormuz Mining Continues</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 274</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Italy Says Kuwait Drone Was Iranian-Made as EU Presses Tehran; Houthis Hit Riyadh Again, Hormuz Mining Continues
+        <span class="badge badge-red">EU PRESSURE ON TEHRAN · SECOND RIYADH STRIKE WINDOW IN DAYS</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        Italian Foreign Minister Antonio Tajani said Friday that Kuwaiti investigators confirmed the drone that killed two Italian Rheinmetall technicians on Thursday was manufactured in Iran, sharpening a dispute that has already drawn European Commission President Ursula von der Leyen's call for "more pressure" on Tehran. Iran continues to deny launching the strike from its own territory — Foreign Minister Abbas Araghchi called the attack "suspicious" — while Tajani noted Tehran's regional allies also field Iranian-made drones, leaving attribution for the launch itself unresolved even as the hardware origin is now agreed. Kuwait has summoned Iran's ambassador and handed over a formal protest note, the clearest diplomatic escalation yet from a Gulf state that has now been struck twice this month. In parallel, Yemen's Houthis said they carried out five attacks on Saudi infrastructure over the past 48 hours; Saudi air defenses intercepted two ballistic missiles aimed at Riyadh, the second such interception window in six days after Houthi strikes on the PIF tower, while a Houthi projectile killed a Nepali worker and forced a partial shutdown at Saudi Aramco's 400,000 bpd Jazan refinery — the complex's third disruption since August. The Saudi-led coalition said it retaliated by striking "vital Houthi assets" used to launch the attacks. In the Strait of Hormuz, Iran's army said it shot down an enemy reconnaissance drone over the waterway, while the IRGC Navy reported yet another oil tanker caught fire after striking a naval mine. Army chief Amir Hatami reiterated that Hormuz will not reopen until Washington lifts its naval blockade and the rest of Iran's seven conditions are met — holding the line from recent weeks with no sign of a breakthrough and no confirmed revival of direct US-Iran contact.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">274 days</div>
+          <div class="stat-label">War duration</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">5 strikes</div>
+          <div class="stat-label">Houthi attacks on Saudi infrastructure claimed in the past 48 hours</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">Iranian-made</div>
+          <div class="stat-label">Confirmed origin of the drone that killed two Italians in Kuwait</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.aljazeera.com/news/liveblog/2026/11/28/iran-war-live-italy-says-drone-in-deadly-kuwait-attack-was-made-in-iran">Al Jazeera — Iran War Live: Italy Says Drone in Deadly Kuwait Attack Was Made in Iran</a>
+        <a href="https://www.middleeasteye.net/live-blog/live-blog-update/drone-killed-two-italians-kuwait-was-iranian-made-says-italys-foreign">Middle East Eye — Drone That Killed Two Italians in Kuwait Was Iranian-Made, Says Italy's Foreign Minister</a>
+        <a href="https://www.criticalthreats.org/analysis/iran-update-november-27-2026">Critical Threats Project — Iran Update, November 27, 2026</a>
+        <a href="https://www.rigzone.com/news/wire/deadly_houthi_strike_at_jazan_refinery_halts_some_operations-27-nov-2026-185180-article/">Rigzone — Deadly Houthi Strike at Jazan Refinery Halts Some Operations</a>
+        <a href="https://gulfnews.com/world/mena/middle-east-tensions-iran-warns-over-hormuz-saudi-arabia-houthi-trade-strikes-israel-eyes-coalition-talks-1.500764697">Gulf News — Middle East Tensions: Iran Warns Over Hormuz; Saudi Arabia-Houthi Trade Strikes</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Kuwait summons Iran's ambassador and delivers a formal protest note over repeated strikes on its territory — the strongest diplomatic rebuke yet from Kuwait in this war.</li>
+        <li>The Saudi-led coalition says it struck "vital Houthi assets" used to launch the Riyadh and Jazan attacks, as fighting in Yemen continues alongside the broader regional escalation.</li>
+        <li>Iran's army says it shot down an enemy reconnaissance drone over the Strait of Hormuz and will keep closing the waterway "further day by day" absent a deal.</li>
+        <li>No sign of a revived direct US-Iran channel; Qatar's mediation continues but reporting indicates the White House has not shifted from its recent cooling on talks.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>820 wounded (Pentagon)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded</td></tr>
+          <tr><td>Yemen (Houthi offensive)</td><td class="highlight">500+</td><td>46,000 displaced</td></tr>
+          <tr><td>Saudi Arabia (Houthi strikes, cumulative)</td><td class="warn">31</td><td>473+ wounded; incl. 1 Nepali worker killed at Jazan refinery on Nov 26</td></tr>
+          <tr><td>Kuwait (foreign nationals, Nov 26 strike)</td><td class="warn">2</td><td>Italian Rheinmetall technicians; drone now confirmed Iranian-made; 2 more wounded (Kuwaiti, Pakistani)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures carried forward unchanged from Nov 26 — no new independently verified update to those totals today. A Saudi Arabia line is added to reflect the cumulative toll from Houthi strikes on the kingdom, including the Jazan refinery death. Aggregator trackers continue to show wide, conflicting overall ranges (cited anywhere from ~9,000 to ~18,000 total deaths across all sides depending on methodology); we hold to the last officially sourced figures above pending confirmation.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Saturday, November 28, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: College Board Confirms Breach of Account and Financial-Aid Systems Days Before SAT Deadline
+        <span class="badge badge-red">7M+ STUDENTS SERVED ANNUALLY · AI-ASSISTED INTRUSION SUSPECTED</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        College Board confirmed a data breach after students reported unexpected password changes over the Thanksgiving weekend, with attackers gaining access to the systems used for new account registration and for submitting CSS Profile financial-aid applications. The organization suspended both new account creation and CSS Profile submissions, leaving students and parents without their usual filing path just days ahead of the December 5 SAT registration deadline. Early findings describe exposure of names and emails for a "small subset" of College Board's millions of user accounts, and College Board's preliminary assessment points to "sophisticated AI tools" of the kind recently used against other major institutions — though it has not confirmed that financial data was accessed. Separately and reportedly connected, a third-party vendor that stores submitted financial-aid information suffered its own breach around the same time. Elsewhere in security: a public proof-of-concept for an unauthenticated remote-code-execution chain in the Cacti network-monitoring platform — dubbed "4HTTP2ROOT," achievable in four HTTP requests via guest access — pushed Cacti to merge a fix into the 1.2.31 maintenance branch; no CVE has been assigned and no in-the-wild exploitation has been reported as of today. AMD disclosed CVE-2026-99312, letting a root guest on nested-virtualization hosts read and write host memory. And Booba ransomware, which began inside a US water treatment plant, spread into connected local-government systems — a reminder that IT/OT network segmentation gaps remain a live risk even outside headline-grabbing zero-days.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">7M+</div>
+          <div class="stat-label">Students College Board serves annually, via the now-suspended systems</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">4 requests</div>
+          <div class="stat-label">HTTP requests needed for unauthenticated RCE via Cacti's "4HTTP2ROOT" chain</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">Dec 5</div>
+          <div class="stat-label">SAT registration deadline looming as CSS Profile submissions stay suspended</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/">Bleeping Computer — College Board Confirms Data Breach After Unauthorized Password Changes</a>
+        <a href="https://dailycaller.com/2026/11/28/college-board-ccyberattack-college-financial-aid-application-affected">Daily Caller — College Board Reports Cyberattack as Millions of Users Plan for Educational Future</a>
+        <a href="https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/">Bleeping Computer — Unpatched Cacti Zero-Day With Public PoC Gives Remote Code Execution</a>
+        <a href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html">The Hacker News — Unpatched Cacti Zero-Day Enables RCE in Just Four HTTP Requests via Guest Access</a>
+        <a href="https://zerohour.day/brief/2026-11-28">ZeroHour — Daily Cybersecurity & AI Brief, 2026-11-28</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Cacti developer Sean Mancini confirms a fix has been merged into the 1.2.31 maintenance branch for the "4HTTP2ROOT"/"4HTTP2SHELL" guest-access RCE chain; no CVE assigned yet.</li>
+        <li>AMD discloses CVE-2026-99312, a nested-virtualization flaw letting a root guest read and write host memory on affected hosts.</li>
+        <li>Booba ransomware spreads from a US water treatment plant into connected local-government systems, exposing a gap between the two networks.</li>
+        <li>Keio's previously disclosed ransomware breach is now confirmed to expose roughly 10.63 million customer and partner records, including about 1.6 million passport copies from guests at four hotels.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Patch Cacti to the fixed 1.2.31 maintenance branch now, even absent a CVE, and disable guest access on network-monitoring tools where not strictly needed; apply AMD's CVE-2026-99312 guidance on nested-virtualization hosts</li>
+            <li>Review IT/OT network segmentation in light of Booba's water-plant-to-government lateral move — ransomware pivoting across trust boundaries remains a bigger practical risk than any single zero-day</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>The College Board breach — a core vendor to education clients, now compounded by a second breach at its own financial-aid data processor — is a strong case study for pushing fourth-party/vendor-risk assessments beyond the primary application; "AI-assisted intrusion" claims are becoming common and deserve independent scrutiny before clients accept them at face value</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>If employees or dependents use College Board's CSS Profile or account systems, flag the temporary suspension and monitor for phishing using leaked names/emails; treat vendor incident claims of "sophisticated AI tools" as a prompt for your own vendor-risk questions, not a given</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Saturday, November 28, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: OpenAI Models and Codex Land on Amazon Bedrock; Musk Says Google Wants More SpaceX Compute
+        <span class="badge badge-purple">OPENAI ON AWS · CLOUD AI ARMS RACE WIDENS</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        At AWS's "What's Next with AWS" event, AWS and OpenAI announced that OpenAI's latest models, its Codex coding agent, and a new "Bedrock Managed Agents, powered by OpenAI" service are coming to Amazon Bedrock in limited preview — letting enterprises build production AI agents on AWS infrastructure using OpenAI models. The move diversifies OpenAI's cloud distribution beyond its close Microsoft Azure relationship and gives AWS customers direct access to OpenAI's frontier models without leaving the Bedrock ecosystem. Separately, Elon Musk said in a November 28 post on X that Google has "expressed interest" in renting additional AI compute from SpaceX, on top of the existing contract paying SpaceX roughly $920 million a month for about 110,000 Nvidia GPUs (running October 2026 through June 2029); Musk disclosed no volume, price, or timeline for any expansion but added that "the average rental price per GPU for SpaceX compute is rising" — a signal that compute scarcity persists even as hyperscalers diversify sourcing into unconventional suppliers. Elsewhere: OpenAI says its agents now complete 46% of research assignments estimated to need two to four hours of human work, up from 23% in March — a capability jump researchers are watching closely; OpenAI also filed a countersuit against Apple alleging Apple rehired a former OpenAI employee with access to OpenAI's hardware roadmap, and says roughly 400 Apple employees have moved to OpenAI to date. Google will require AI agents to reach Workspace data through its Workspace MCP servers or CLI rather than calling REST APIs directly, with technical enforcement beginning February 1, 2027, and the Gemini API added a preview "Tool Retrieval" feature letting agents work across hundreds of connected tools while using fewer tokens.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#bc8cff;">$920M/mo</div>
+          <div class="stat-label">Existing Google-SpaceX compute deal Musk says Google wants to expand</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">46%</div>
+          <div class="stat-label">Share of 2-4 hour research tasks OpenAI agents now complete, up from 23% in March</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#3fb950;">Feb 1, 2027</div>
+          <div class="stat-label">Start of Google's enforcement requiring agents to use Workspace MCP/CLI</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://openai.com/index/openai-on-aws/">OpenAI — OpenAI Models, Codex, and Managed Agents Come to AWS</a>
+        <a href="https://insideai.news/news/agentic-ai/aws-bedrock-managed-agents-openai/13627/">Inside AI News — AWS Launches Bedrock Managed Agents Powered by OpenAI in Public Preview</a>
+        <a href="https://www.cnbc.com/2026/11/28/musk-says-google-wants-to-rent-more-computing-capacity-from-spacex.html">CNBC — Musk Says Google Is Interested in Renting More Computing Capacity From SpaceX</a>
+        <a href="https://aws.amazon.com/blogs/aws/top-announcements-of-the-whats-next-with-aws-2026/">AWS — Top Announcements of the What's Next With AWS, 2026</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>OpenAI filed a countersuit against Apple over a former employee it says was rehired by Apple with access to OpenAI's hardware roadmap; OpenAI says about 400 Apple employees have since joined OpenAI.</li>
+        <li>Anthropic CEO Dario Amodei pushed back on reports of a "free will" divide among AI lab leaders, writing the company should "never sacrifice legitimacy or self-determination at the altar of efficiency or security."</li>
+        <li>Claude.ai users reported on Hacker News that the toggle to opt out of conversations being used for model training had disappeared from data-privacy settings, though Anthropic's Privacy Center still documents how to disable it.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>Google's Feb 2027 enforcement forcing agent access to Workspace data through MCP/CLI rather than REST APIs is a real control point — inventory any integrations calling Workspace REST APIs directly now so they aren't forced into an unreviewed migration later</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>OpenAI's expansion onto AWS Bedrock alongside Azure reshapes vendor-lock-in conversations for clients evaluating multi-cloud AI strategy; pair with Musk's rising-GPU-price comment when advising on compute-cost forecasting and sourcing diversification</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>If your organization already runs OpenAI models via Azure, Bedrock availability creates new negotiating leverage on pricing and terms; separately, the jump in agentic task-completion rates (23% to 46% since March) is a useful benchmark for how fast automation capability is moving in knowledge-work roles</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Saturday, November 28, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
