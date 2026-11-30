@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Monday, November 30, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .header h1 { font-size: 2rem; font-weight: 800; color: #f0f6fc; margin-bottom: 10px; }
+    .header .date-badge {
+      display: inline-block;
+      background: #161b22; border: 1px solid #30363d;
+      border-radius: 20px; padding: 5px 18px;
+      font-size: 0.88rem; color: #8b949e; margin-top: 6px;
+    }
+    .header .meta { font-size: 0.85rem; color: #484f58; margin-top: 10px; }
+
+    /* ── TOC ── */
+    .toc {
+      background: #161b22; border: 1px solid #30363d;
+      border-radius: 10px; padding: 20px 24px; margin-bottom: 48px;
+    }
+    .toc-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #8b949e; margin-bottom: 12px; }
+    .toc ul { list-style: none; display: flex; gap: 10px; flex-wrap: wrap; }
+    .toc ul li a {
+      display: inline-block; background: #21262d; border: 1px solid #30363d;
+      border-radius: 20px; padding: 4px 14px; font-size: 0.82rem; color: #c9d1d9;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .toc ul li a:hover { border-color: #58a6ff; background: #1c2128; text-decoration: none; }
+
+    /* ── Sections ── */
+    .section { margin-bottom: 56px; }
+    .section-header {
+      display: flex; align-items: center; gap: 14px;
+      border-bottom: 2px solid #21262d; padding-bottom: 16px; margin-bottom: 28px;
+    }
+    .section-icon { font-size: 2rem; }
+    .section-title { font-size: 1.45rem; font-weight: 800; color: #f0f6fc; }
+    .section-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    /* ── Status pill ── */
+    .status-pill {
+      display: inline-block; border-radius: 20px; padding: 3px 12px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+      margin-left: 12px; vertical-align: middle;
+    }
+    .pill-red    { background: rgba(248,81,73,0.15); color: #f85149; border: 1px solid rgba(248,81,73,0.4); }
+    .pill-orange { background: rgba(210,153,34,0.15); color: #d29922; border: 1px solid rgba(210,153,34,0.4); }
+    .pill-yellow { background: rgba(227,179,65,0.15); color: #e3b341; border: 1px solid rgba(227,179,65,0.4); }
+    .pill-blue   { background: rgba(88,166,255,0.15); color: #58a6ff; border: 1px solid rgba(88,166,255,0.4); }
+    .pill-green  { background: rgba(63,185,80,0.15);  color: #3fb950; border: 1px solid rgba(63,185,80,0.4); }
+
+    /* ── Story cards ── */
+    .story-card {
+      background: #161b22; border: 1px solid #30363d;
+      border-radius: 10px; padding: 20px 22px; margin-bottom: 14px;
+    }
+    .story-card:hover { border-color: #444c56; }
+    .story-card h3 {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .story-card p { font-size: 0.9rem; color: #8b949e; line-height: 1.65; }
+    .story-card .source-links { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .source-link {
+      font-size: 0.75rem; color: #58a6ff;
+      background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.2);
+      border-radius: 4px; padding: 2px 8px;
+      transition: background 0.15s;
+    }
+    .source-link:hover { background: rgba(88,166,255,0.18); text-decoration: none; }
+
+    /* ── Audience sub-sections ── */
+    .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 20px; }
+    .audience-card {
+      background: #0d1117; border: 1px solid #21262d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .audience-card.ciso .aud-label { color: #f85149; }
+    .audience-card.partner .aud-label { color: #3fb950; }
+    .audience-card.exec .aud-label { color: #d29922; }
+    .audience-card ul { list-style: none; }
+    .audience-card ul li {
+      font-size: 0.85rem; color: #8b949e; padding: 4px 0;
+      border-bottom: 1px solid #21262d;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "→ "; color: #444c56; }
+
+    /* ── Stat callouts ── */
+    .stat-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    .stat-box {
+      background: #161b22; border: 1px solid #30363d;
+      border-radius: 8px; padding: 14px 18px; flex: 1; min-width: 140px;
+      text-align: center;
+    }
+    .stat-box .stat-num { font-size: 1.5rem; font-weight: 800; color: #f0f6fc; }
+    .stat-box .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 2px; }
+
+    /* ── Divider ── */
+    .divider { border: none; border-top: 1px solid #21262d; margin: 32px 0; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center; margin-top: 60px; padding-top: 20px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .footer strong { color: #6e7681; }
+    .back-link {
+      display: inline-block; margin-bottom: 24px;
+      font-size: 0.85rem; color: #58a6ff;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <a class="back-link" href="index.html">← Back to Archive</a>
+
+  <!-- ═══════════════════════════════════ HEADER ═════════════════════════════════════ -->
+  <div class="header">
+    <div class="label">Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="date-badge">Monday, November 30, 2026 &nbsp;·&nbsp; Day 275</div>
+    <div class="meta">Iran War · Cybersecurity · Artificial Intelligence</div>
+  </div>
+
+  <!-- ═══════════════════════════════════ TOC ════════════════════════════════════════ -->
+  <div class="toc">
+    <div class="toc-title">Jump to section</div>
+    <ul>
+      <li><a href="#iran">🔥 Iran War</a></li>
+      <li><a href="#cyber">🔐 Cybersecurity</a></li>
+      <li><a href="#ai">🤖 Artificial Intelligence</a></li>
+    </ul>
+  </div>
+
+
+  <!-- ═══════════════════════════════════ IRAN WAR ══════════════════════════════════ -->
+  <div class="section" id="iran">
+    <div class="section-header">
+      <div class="section-icon">🔥</div>
+      <div>
+        <div class="section-title">Iran War <span class="status-pill pill-red">War Resumed</span></div>
+        <div class="section-subtitle">Day 275 · Strait of Hormuz · Diplomacy · Casualties</div>
+      </div>
+    </div>
+
+    <!-- Stat row -->
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-num">275</div>
+        <div class="stat-label">Days of Conflict</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">$48.3B</div>
+        <div class="stat-label">US Military Spend</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">8,500+</div>
+        <div class="stat-label">Estimated Casualties</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Iran's Conditions</div>
+      </div>
+    </div>
+
+    <!-- Story 1: Hormuz mines -->
+    <div class="story-card">
+      <h3>⚓ IRGC Mines Set Two More Tankers Ablaze in Hormuz <span class="status-pill pill-red">Breaking</span></h3>
+      <p>The Islamic Revolutionary Guard Corps Navy claimed two additional tankers struck mines in the Strait of Hormuz on November 29, with smoke visible from both vessels. Iran continues enforcing what it describes as sovereignty over the waterway, while the United States maintains a naval blockade of Iranian Persian Gulf and Gulf of Oman ports. Tehran simultaneously insists its offer to reopen the strait "remains on the table" — but the IRGC's mining operations directly contradict diplomatic messaging, and US officials say talks are effectively dead.</p>
+      <div class="source-links">
+        <a class="source-link" href="https://abcnews.com/International/live-updates/iran-live-updates-tehran-strait-hormuz-safe-demands/?id=138369648">ABC News</a>
+        <a class="source-link" href="https://iranwarlive.com/">Iran War Live</a>
+        <a class="source-link" href="https://militaryspend.org/us-iran-war-news">MilitarySpend</a>
+      </div>
+    </div>
+
+    <!-- Story 2: Diplomacy stalled -->
+    <div class="story-card">
+      <h3>🕊️ Diplomacy Stalled — Araghchi: "No New Development" <span class="status-pill pill-orange">Stalled</span></h3>
+      <p>Iran Foreign Minister Abbas Araghchi confirmed November 29 that there has been "no new development" in indirect talks with Washington. Tehran's seven-point conditions for reopening Hormuz — including an end to the war, full sanctions relief, and removal of the US naval blockade — remain unchanged. Within the Trump administration, a deepening split has emerged: VP Vance and special envoy Steve Witkoff advocate a negotiated deal to end the war and reopen the strait, while Secretary of State Rubio and Treasury Secretary Scott Bessent favour tightening sanctions and maintaining the blockade to maximize pressure on Tehran.</p>
+      <div class="source-links">
+        <a class="source-link" href="https://www.taylortailored.co.uk/news-current-affairs/iran-hormuz-offer-remains-on-table-why-us-talks-are-stalled">Taylor Tailored</a>
+        <a class="source-link" href="https://www.cbsnews.com/live-updates/iran-war-us-nuclear-strait-of-hormuz/">CBS News</a>
+        <a class="source-link" href="https://en.wikipedia.org/wiki/Islamabad_Talks">Wikipedia: Islamabad Talks</a>
+      </div>
+    </div>
+
+    <!-- Story 3: Iran economic threats -->
+    <div class="story-card">
+      <h3>💥 Iran Threatens "Economic Crisis Worse Than 1929" if War Escalates <span class="status-pill pill-orange">Escalation Risk</span></h3>
+      <p>Iranian officials issued stark warnings today, stating that any full-scale resumption of hostilities would trigger a global economic collapse surpassing the Great Depression — a reference to the potential total closure of the Strait of Hormuz, through which approximately 20% of global oil transits. Trump, who stated November 9 that the war was "militarily effectively over" and November 12 that the US "doesn't need a deal with Iran," has yet to respond to Tehran's latest threat. Iran is also alleged by Israeli Defense Minister Katz to be developing chemical or biological weapons, adding a WMD dimension to the standoff.</p>
+      <div class="source-links">
+        <a class="source-link" href="https://vinnews.com/2026/11/30/iran-threatens-economic-crisis-worse-than-1929-crash-if-war-resumes/">VIN News</a>
+        <a class="source-link" href="https://www.cbsnews.com/live-updates/iran-war-us-trump-blockade-strait-of-hormuz-ship-attacks/">CBS News</a>
+        <a class="source-link" href="https://www.cbsnews.com/live-updates/iran-war-us-gulf-retaliation-strikes-strait-of-hormuz/">CBS News</a>
+      </div>
+    </div>
+
+    <!-- Story 4: Geopolitical -->
+    <div class="story-card">
+      <h3>🌍 Regional Picture: Yemen, Lebanon & the Islamabad Back-Channel <span class="status-pill pill-yellow">Developing</span></h3>
+      <p>Beyond Hormuz, the conflict's regional dimensions remain active. The US struck an Iranian vessel in the strait amid ongoing Yemen peace negotiations, as the Houthis continue claiming shipping attacks near Bab el-Mandeb. Saudi Arabia and Houthi forces have traded strikes while Israel monitors coalition-formation options in the north. The Islamabad back-channel — Pakistan's mediation track — remains open but has not produced a breakthrough, with Iranian negotiators insisting all seven conditions must be addressed sequentially.</p>
+      <div class="source-links">
+        <a class="source-link" href="https://gulfnews.com/world/gulf/middle-east-conflict-us-strikes-iranian-vessel-in-hormuz-as-yemen-peace-push-and-netanyahu-crisis-unfold-1.500765596">Gulf News</a>
+        <a class="source-link" href="https://gulfnews.com/world/mena/middle-east-tensions-iran-warns-over-hormuz-saudi-arabia-houthi-trade-strikes-israel-eyes-coalition-talks-1.500764697">Gulf News</a>
+        <a class="source-link" href="https://en.wikipedia.org/wiki/2026_Iran_war_ceasefire">Wikipedia: Ceasefire</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════ CYBERSECURITY ═════════════════════════════ -->
+  <div class="section" id="cyber">
+    <div class="section-header">
+      <div class="section-icon">🔐</div>
+      <div>
+        <div class="section-title">Cybersecurity <span class="status-pill pill-orange">Critical</span></div>
+        <div class="section-subtitle">Vulnerabilities · Ransomware · Threat Intelligence</div>
+      </div>
+    </div>
+
+    <!-- Story 1: vCenter -->
+    <div class="story-card">
+      <h3>🇨🇳 China APT "Armory Castle" Exploits VMware vCenter CVSS 9.8 Zero-Day for 2+ Months <span class="status-pill pill-red">Patch Now</span></h3>
+      <p>A China-nexus espionage group tracked as <strong>Armory Castle</strong> exploited a critical VMware vCenter Server zero-day (<strong>CVE-2026-123890, CVSS 9.8</strong>) from early September until Broadcom shipped patches on November 19. The flaw grants an unauthenticated attacker full administrative session access. Armory Castle's initial vector was a separate BeyondTrust Remote Support zero-day; from there, actors hijacked vCenter SSO, created their own admin accounts, and planted SSH keys on ESXi hosts to maintain persistent access. This marks the second VMware product zero-day exploited by Armory Castle in 2026 alone. All VMware vCenter deployments should be patched immediately — CVE-2026-123890 is a CISA KEV candidate.</p>
+      <div class="source-links">
+        <a class="source-link" href="https://thehackernews.com/2026/11/china-linked-hackers-exploit-critical.html">The Hacker News</a>
+        <a class="source-link" href="https://firecompass.com/blog-weekly-cve-hacking-techniques-16-22-nov-2026/">FireCompass CVE Weekly</a>
+        <a class="source-link" href="https://www.duocircle.com/blog/cybersecurity-news-update-week-47-of-2026">DuoCircle Week 47</a>
+      </div>
+    </div>
+
+    <!-- Story 2: Outlook zero-day + MS Patch Tuesday -->
+    <div class="story-card">
+      <h3>📧 Outlook Zero-Day Among 1,094 Flaws in Record Microsoft Patch Tuesday <span class="status-pill pill-red">Patch Now</span></h3>
+      <p>Microsoft's November Patch Tuesday addressed a staggering <strong>1,094 vulnerabilities</strong>, including an actively exploited Outlook zero-day that enables NTLM credential hash theft without user interaction. CISA added four of the month's most severe flaws to its Known Exploited Vulnerabilities catalog on November 18 — three score CVSS 9.8. The most dangerous unpatched flaw is in <strong>Apache Axis 1.x</strong> (<strong>CVE-2026-90436</strong>), which is end-of-life with no official patch available, leaving legacy integrations permanently exposed. Additionally, Google patched <strong>CVE-2026-125350</strong> (use-after-free in Chrome's XML component) — the eighth actively exploited Chrome zero-day of 2026.</p>
+      <div class="source-links">
+        <a class="source-link" href="https://www.securityweek.com/exploited-outlook-zero-day-among-1094-flaws-patched-by-microsoft/">SecurityWeek</a>
+        <a class="source-link" href="https://zerohour.day/brief/2026-W48">ZeroHour W48</a>
+        <a class="source-link" href="https://zerohour.day/brief/2026-11-26">ZeroHour Nov 26</a>
+      </div>
+    </div>
+
+    <!-- Story 3: Ransomware -->
+    <div class="story-card">
+      <h3>💾 Ransomware Wave: C3RB3R Hits Synology NAS + JPMorgan/Visa/Mastercard Data Leaked <span class="status-pill pill-orange">Active Threat</span></h3>
+      <p>Two significant ransomware developments this week: a threat actor is exploiting Synology's 2024 DSM vulnerability to deliver <strong>C3RB3R ransomware</strong> to Network Attached Storage devices, putting home and enterprise NAS deployments at risk — Synology users should apply firmware updates immediately. Separately, a ransomware gang published sensitive customer data allegedly stolen from <strong>JPMorgan Chase, Visa, and Mastercard</strong>, representing a significant financial-sector data breach. The scale and verification status of the financial data leak are still being assessed by affected institutions.</p>
+      <div class="source-links">
+        <a class="source-link" href="https://www.hbs.net/cybersecurity-weekly/this-week-in-cybersecurity-november-20-2026">HBS Cyber Weekly</a>
+        <a class="source-link" href="https://cybersecurityhunter.com/daily-cybersecurity-news-roundup-november-12-2026/">CyberSecurity Hunter</a>
+        <a class="source-link" href="https://securityonline.info/">SecurityOnline</a>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Audience grid -->
+    <div class="audience-grid">
+      <div class="audience-card ciso">
+        <div class="aud-label">🔐 CISO Priority Actions</div>
+        <ul>
+          <li>Patch vCenter CVE-2026-123890 (CVSS 9.8) immediately — check for SSH keys on ESXi hosts</li>
+          <li>Apply November Patch Tuesday (1,094 CVEs); prioritise Outlook zero-day for all Exchange/OWA users</li>
+          <li>Audit Apache Axis 1.x usage — no patch exists; plan migration or isolation</li>
+          <li>Patch Chrome to latest build (8th actively exploited zero-day this year)</li>
+          <li>Update Synology DSM firmware; isolate NAS from internet exposure</li>
+          <li>Review BeyondTrust Remote Support deployments — Armory Castle initial access vector</li>
+        </ul>
+      </div>
+      <div class="audience-card partner">
+        <div class="aud-label">🤝 Consulting Partner Trends</div>
+        <ul>
+          <li>China-nexus APT dwell times of 2+ months in vCenter — IR retainer demand rising</li>
+          <li>Record Patch Tuesday volumes (1,094 CVEs) strain client patching programmes</li>
+          <li>Financial-sector ransomware exfiltration (JPM/Visa/MC) triggers DORA & PCI-DSS review cycles</li>
+          <li>End-of-life software (Apache Axis) driving emergency modernisation engagements</li>
+          <li>AI-assisted exploit development compressing time-to-exploitation — pentesting methodologies must adapt</li>
+        </ul>
+      </div>
+      <div class="audience-card exec">
+        <div class="aud-label">💼 Executive Briefing</div>
+        <ul>
+          <li>Chinese state hackers held silent access to VMware infrastructure for 2+ months — supply chain risk</li>
+          <li>Major financial institutions' customer data reportedly leaked by ransomware group</li>
+          <li>Microsoft's largest-ever patch release signals rapidly growing attack surface</li>
+          <li>No patch exists for a critical Apache component — legacy software = unacceptable risk</li>
+          <li>Board question: Do we have a programme to track and retire end-of-life software dependencies?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════ AI ═════════════════════════════════════════ -->
+  <div class="section" id="ai">
+    <div class="section-header">
+      <div class="section-icon">🤖</div>
+      <div>
+        <div class="section-title">Artificial Intelligence <span class="status-pill pill-blue">High Velocity</span></div>
+        <div class="section-subtitle">Model Launches · Industry Moves · AI Security</div>
+      </div>
+    </div>
+
+    <!-- Story 1: Anthropic IPO + Riemann -->
+    <div class="story-card">
+      <h3>📈 Anthropic Goes Public — and Claims Proof of the Riemann Hypothesis <span class="status-pill pill-blue">Major Event</span></h3>
+      <p>Anthropic debuted on Nasdaq (ticker: <strong>ANT</strong>) on November 19, pricing at $83/share and opening at $111.50 — the largest AI IPO on record, raising approximately $9.3 billion and valuing the company in the tens of billions. One day later, Anthropic mathematician Levent Alpöge announced that he and Claude had produced a claimed proof of the <strong>167-year-old Riemann Hypothesis</strong>, one of mathematics' greatest unsolved problems. The proof has not yet been independently verified by the broader mathematical community, but the announcement immediately moved markets and reignited debate about AI's proximity to scientific breakthroughs. Critically for security professionals: a verified Riemann proof could have implications for the mathematical underpinnings of modern cryptography, as number-theoretic insights could eventually inform attacks on RSA and elliptic curve cryptosystems.</p>
+      <div class="source-links">
+        <a class="source-link" href="https://www.npr.org/2026/11/21/nx-s1-6048678/anthropic-ipo-mission-ai-safety">NPR — IPO Safety</a>
+        <a class="source-link" href="https://www.npr.org/2026/11/21/g-s1-154922/anthropic-worker-claims-to-have-solved-a-holy-grail-of-math-problems-with-the-help-of-ai">NPR — Riemann</a>
+        <a class="source-link" href="https://tldrdailynews.com/news/business/technology/ai-assisted-proof-of-riemann-hypothesis-verified-sparking-cryptographic-concerns-ei53hwyyqv">TLDR Daily News</a>
+        <a class="source-link" href="https://theairisknetwork.substack.com/p/an-ai-assisted-proof-no-human-has">AI Risk Network</a>
+      </div>
+    </div>
+
+    <!-- Story 2: Post-IPO safety -->
+    <div class="story-card">
+      <h3>⚠️ Post-IPO Safety Scrutiny: Can Anthropic Stay True to Its Mission? <span class="status-pill pill-orange">Watch</span></h3>
+      <p>NPR and industry analysts are questioning whether Anthropic can maintain its safety-first commitment now that it must answer to public shareholders. The company's own IPO prospectus acknowledged that "sufficiently advanced AI systems could pose catastrophic or existential risks to society if not developed and deployed responsibly." Meta AI Chief Yann LeCun separately warned of superintelligence risks following the Riemann announcement. Critics note that the IPO creates financial incentives to accelerate deployment over deliberate safety evaluation — the same tension that has plagued other AI labs post-monetisation.</p>
+      <div class="source-links">
+        <a class="source-link" href="https://www.npr.org/2026/11/21/nx-s1-6048678/anthropic-ipo-mission-ai-safety">NPR</a>
+        <a class="source-link" href="https://www.kucoin.com/news/flash/meta-ai-chief-warns-of-superintelligence-risks-amid-anthropic-s-riemann-hypothesis-claim">KuCoin News</a>
+        <a class="source-link" href="https://wiretensors.ai/news/ai-tools-roundup-2026-11-22/">WireTensors</a>
+      </div>
+    </div>
+
+    <!-- Story 3: Model releases -->
+    <div class="story-card">
+      <h3>🚀 November Model Wave: Claude Fable 5.2, Gemini 4 Suite, GPT-6 Cyber & More <span class="status-pill pill-blue">New Releases</span></h3>
+      <p>November has seen an extraordinary burst of frontier model releases:
+      <br><br>
+      <strong>Anthropic:</strong> Launched <strong>Claude Fable 5.2</strong> on November 9 — built for complex coding, research, and analysis, with outputs up to 30% faster than Fable 5.1. Also released <strong>Claude Mythos 5.2</strong> for advanced reasoning tasks.
+      <br><br>
+      <strong>Google:</strong> Opened <strong>Gemini 4 Carbon</strong> to developers, businesses, and Google AI Ultra subscribers after a two-week preview targeting cybersecurity defenders. Also released <strong>Gemini 4 Hydrogen</strong> and <strong>Gemini 4 Neon</strong>, expanding the tiered model family. <strong>Gemini Omni 1.2 Flash</strong> targets longer-form AI video generation.
+      <br><br>
+      <strong>OpenAI:</strong> <strong>GPT-6 Cyber</strong> began rolling out to vetted security teams — the specialised offensive/defensive security model continues to push the "Critical" preparedness rating threshold.
+      <br><br>
+      <strong>Meta:</strong> Opened voice and video chat with the <strong>Muse AI agent</strong> to US users.
+      <br><br>
+      <strong>Tencent:</strong> Announced <strong>Hy4</strong> — a large language model featuring visual understanding, computer-use capabilities, and enhanced long-context agentic performance.
+      </p>
+      <div class="source-links">
+        <a class="source-link" href="https://joineta.org/blog/ai-news-roundup-november-2026">ETA AI Roundup</a>
+        <a class="source-link" href="https://aifront-page.com/llm-launches-november-2026/">AI Front Page</a>
+        <a class="source-link" href="https://www.nocode.mba/ai-release-tracker/2026/11">NoCode MBA Tracker</a>
+        <a class="source-link" href="https://tooldirectory.ai/blog/ai-tools-news-november-2026">Tool Directory</a>
+      </div>
+    </div>
+
+    <!-- Story 4: AI infra -->
+    <div class="story-card">
+      <h3>🏗️ AI Infrastructure & Efficiency: The Race to Scale <span class="status-pill pill-green">Trend</span></h3>
+      <p>Today's AI infrastructure news centres on efficiency gains and capital deployment. Noeri launched with <strong>$110 million</strong> in funding for AI systems designed to continuously improve post-deployment — a novel approach to reducing ongoing fine-tuning costs. Ant Group (Alipay's parent) released an open-weight <strong>medical AI model with 560 billion parameters</strong>, among the largest open-weight medical models ever published. Meanwhile, Google Labs announced <strong>Google Tabletop</strong>, an experiment enabling shared AI spaces for group planning tasks, extending collaborative AI beyond individual users.</p>
+      <div class="source-links">
+        <a class="source-link" href="https://riorundown.substack.com/p/ai-news-nov-29-2026-ai-infrastructure">Rio Rundown</a>
+        <a class="source-link" href="https://blog.intimetec.com/latest-ai-breakthroughs">InTimeTec Blog</a>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Audience grid -->
+    <div class="audience-grid">
+      <div class="audience-card ciso">
+        <div class="aud-label">🔐 CISO — AI Security Risks</div>
+        <ul>
+          <li>Riemann proof (unverified) raises long-horizon risk to RSA/ECC cryptography — monitor post-quantum migration progress</li>
+          <li>GPT-6 Cyber now in hands of vetted security teams — adversaries will seek access; harden AI access controls</li>
+          <li>Gemini 4 Carbon's cybersecurity defender features: evaluate for autonomous vulnerability detection use cases</li>
+          <li>Anthropic post-IPO safety pressure may accelerate risky model deployments — reassess vendor risk posture</li>
+          <li>AI agents (Muse, Hy4 computer-use) expand attack surface via autonomous actions</li>
+        </ul>
+      </div>
+      <div class="audience-card partner">
+        <div class="aud-label">🤝 Consulting Partner — Opportunities</div>
+        <ul>
+          <li>Anthropic IPO creates new enterprise procurement cycles — Claude positioning strengthens</li>
+          <li>Riemann/cryptography story opens post-quantum advisory conversations with risk-conscious clients</li>
+          <li>GPT-6 Cyber and Gemini 4 Carbon drive demand for AI-powered security operations consulting</li>
+          <li>Noeri's $110M raise signals investor appetite for "self-improving AI" — emerging market to track</li>
+          <li>Ant Group's 560B medical model: healthcare sector AI governance engagements incoming</li>
+        </ul>
+      </div>
+      <div class="audience-card exec">
+        <div class="aud-label">💼 Executive — Strategic Picture</div>
+        <ul>
+          <li>Anthropic is now a public company — competitive dynamics with OpenAI and Google intensify</li>
+          <li>Claude's claimed Riemann proof is the most significant claimed AI scientific breakthrough to date</li>
+          <li>Five major AI model families updated in November alone — vendor landscape consolidating at the top</li>
+          <li>AI safety vs. commercial pressure is the defining question for the sector in 2027</li>
+          <li>Board question: What is our strategy for AI governance as models become capable of independent scientific discovery?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════ FOOTER ════════════════════════════════════ -->
+  <div class="footer">
+    <p>📚 <a href="index.html">View full briefing archive</a></p>
+    <br>
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Monday, November 30, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+  </div>
+
+</div>
+</body>
+</html>
