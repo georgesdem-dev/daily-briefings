@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Wednesday, December 2, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Wednesday, December 2, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Trump Says US "No Longer" Needs a Peace Deal as Iran Warns of Regionwide Energy Strikes; Hormuz Incidents Pass 150</a>
+    <div class="toc-section">Trump tells reporters "we don't think we need any agreement any longer" with Iran, ruling out a deal "in any way, shape or form," while Secretary of State Rubio says continued US military action may not even be necessary given how badly Iran's economy is deteriorating; Iran's armed forces chief Ali Abdollahi threatens to strike energy infrastructure across the Middle East if Iran's own facilities are hit; IRGC says another tanker hit a mine attempting an "unauthorized" southern exit from Hormuz; the IMO tallies 150 maritime incidents in the strait since late February with 26 seafarers killed, even as China quietly restores its Iranian oil imports to prewar levels via alternative routes; Saudi-led coalition and Houthis trade strikes across Yemen and Saudi Arabia's Jazan region</div>
+    <a href="#cyber">🔐 Cybersecurity — Federal Deadline Hits for Exploited LiteLLM AI-Gateway Flaw as Canada Discloses AI-Enabled Breach of Its Military Export System</a>
+    <div class="toc-section">CISA's December 2 federal remediation deadline arrives for CVE-2026-40217, an actively exploited LiteLLM guardrail-bypass flaw letting attackers run code on AI-gateway proxies; Canada's Global Affairs ministry says hackers likely using AI-enabled tools stole roughly 125,000 files from its NEXCOL military/strategic-goods export-permit system, affecting about 4,600 people and organizations; ransomware leak sites post one of the heaviest 24-hour volumes of the year, with Foxconn, Accenture and Waters Corporation all newly named</div>
+    <a href="#ai">🤖 Artificial Intelligence — Jensen Huang Grilled for 11+ Hours in Closed-Door Capitol Hill Testimony Ahead of Thursday's Public Senate Hearing; Google Ships Gemini 4 Live, Amazon Launches Open-Weight Ergo</a>
+    <div class="toc-section">Nvidia CEO Jensen Huang spends more than 11 hours in closed-door testimony to lawmakers, reportedly admitting to chip diversion to China, acknowledging he regularly deletes messaging-app correspondence including with President Trump, and saying he left electronic devices alone with Alice Huang — while insisting he never believed she was a Chinese intelligence asset; he faces the Senate Banking Committee in public on December 3. Meanwhile Google rolls out Gemini 4 Live (0.39-second time-to-first-audio) and Live Translate across 70+ languages, and Amazon releases Ergo, a 1.1-trillion-parameter open-weight coding/agent model, at AWS re:Invent</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Trump Says US "No Longer" Needs a Peace Deal as Iran Warns of Regionwide Energy Strikes; Hormuz Incidents Pass 150</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 278</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Trump Rules Out Iran Deal "In Any Way, Shape or Form" as Tehran Threatens to Hit Energy Sites Across the Region
+        <span class="badge badge-red">DIPLOMACY STALLED · ESCALATION THREATS</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        President Trump told reporters Wednesday "we don't think we need any agreement any longer" with Iran, ruling out a negotiated deal "in any way, shape or form" nine months into the war. Secretary of State Marco Rubio went further, suggesting continued US military pressure may not even be necessary given the state of Iran's economy, saying "their economy is in a tremendous amount of trouble and it's getting worse every week." The hardened rhetoric follows the collapse of an April 8–July 8 ceasefire after Iran attacked commercial shipping in the Strait of Hormuz, and comes as Iran's armed forces chief of staff, Ali Abdollahi, threatened on December 2 to destroy energy infrastructure and oil terminals across the Middle East if Tehran's own power plants or energy facilities are targeted — framing it as a move that would make closing Hormuz irrelevant since there would be nothing left to ship through it. Iran's Revolutionary Guard navy said a tanker caught fire after striking a sea mine while attempting to leave the strait via what Tehran considers an "unauthorized" southern route, part of a pattern the IMO says has produced 150 recorded maritime incidents in the Strait of Hormuz since late February, with 26 seafarers killed; IMF PortWatch separately recorded just 3 transits on November 29 against a pre-crisis baseline of 85 per day. Iran's foreign ministry said it "reserves the right" to counter the US-led naval blockade and warned Gulf states against helping enforce it — even as China, Iran's largest oil customer, has quietly restored its Iranian-linked imports to prewar levels, taking roughly 4 million barrels a day through the strait via Iraq and other intermediaries between September and November. In Yemen, the Saudi-led coalition struck Sanaa, Hodeida and Alturba near Taiz; Houthi spokesman Yahya Saree claimed 124 Saudi air strikes across Yemen with civilian casualties, while the coalition destroyed a Houthi cruise missile aimed at Jazan and a ballistic-missile launch platform in Hajjah governorate in response.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">278 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">150 incidents</div>
+          <div class="stat-label">Maritime incidents in Hormuz since late February; 26 seafarers killed (IMO)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">3 vs. 85</div>
+          <div class="stat-label">Daily Hormuz transits (Nov 29) vs. pre-crisis baseline (IMF PortWatch)</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.washingtontimes.com/news/2026/dec/2/donald-trump-says-us-not-looking-peace-deal-iran/">Washington Times — Trump Says US Not Looking for Peace Deal With Iran</a>
+        <a href="https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/">CBS News — Live Updates: Iran Vows to Break Stalemate as Trump Says US No Longer Needs a Deal</a>
+        <a href="https://www.criticalthreats.org/analysis/iran-update-december-2-2026">Critical Threats Project (AEI/ISW) — Iran Update, December 2, 2026</a>
+        <a href="https://mlq.ai/news/iran-threatens-regionwide-energy-strikes-as-hormuz-incidents-hit-150/">MLQ.ai — Iran Threatens Regionwide Energy Strikes as Hormuz Incidents Hit 150</a>
+        <a href="https://english.aawsat.com/world/5348529-irans-revolutionary-guards-say-tanker-hit-sea-mine-strait-hormuz">Asharq Al-Awsat — Iran's Revolutionary Guards Say Tanker Hit Sea Mine in Strait of Hormuz</a>
+        <a href="https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-2-2026">Khaleej Times — Live Updates, December 2, 2026</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Houthi media reports Saudi strikes on several cities including Sanaa, Hodeida and Alturba near Taiz; Yahya Saree claims 124 Saudi air strikes across Yemen on Wednesday with civilian casualties, a figure not independently confirmed.</li>
+        <li>Saudi-led coalition destroys a Houthi cruise missile aimed at Jazan and a ballistic-missile launch platform in Hajjah governorate.</li>
+        <li>China's restoration of Iranian-linked oil imports to prewar levels (via Iraq and other intermediaries) undercuts the economic bite of the US-led blockade that Rubio cited as grounds for easing military pressure.</li>
+        <li>No new independently confirmed overall casualty tolls reported today; core belligerent-side figures below are carried forward from late November pending updates.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>865 wounded (Pentagon, Oct 29 revision)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded</td></tr>
+          <tr><td>Yemen (Houthi offensive)</td><td class="highlight">500+</td><td>46,000 displaced</td></tr>
+          <tr><td>Seafarers (Strait of Hormuz)</td><td class="warn">26</td><td>Across 150 maritime incidents since late Feb (IMO)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures carried forward unchanged — no new independently verified update to those specific totals today; the Hormuz seafarer toll is a newly reported IMO figure as of Dec 2. Aggregator trackers continue to show wide, conflicting overall ranges (cited anywhere from roughly 9,000 to over 18,000 total deaths across all sides depending on methodology); we hold to the last officially sourced figures above pending confirmation.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Wednesday, December 2, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Federal Deadline Hits for Exploited LiteLLM AI-Gateway Flaw as Canada Discloses AI-Enabled Breach of Its Military Export System
+        <span class="badge badge-red">FEDERAL REMEDIATION DEADLINE · AI-ENABLED ATTACKS</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Today is the federal remediation deadline for CVE-2026-40217 (CVSS 8.8), a CISA Known Exploited Vulnerability affecting LiteLLM, the widely used open-source AI gateway/proxy: the code filter on its guardrail-testing endpoint (`/guardrails/test_custom_code`) can be bypassed via Python bytecode manipulation, giving an authenticated attacker code execution on the proxy server — and with it, access to every model API key routed through it. CISA added the flaw to its KEV catalog on November 18 alongside unrelated exploited bugs in Synology DSM, Apache Axis and Vanderbilt's REDCap research platform, citing evidence of active exploitation; the full fix, including two companion privilege-escalation issues, ships in LiteLLM 1.83.14-stable, and researchers are urging credential rotation on top of patching since the box typically holds every key an organization owns. Separately, Canada's Global Affairs ministry disclosed that hackers — suspected of using AI-enabled tools — breached NEXCOL, the government's portal for military and strategic-goods export permits, stealing roughly 125,000 files tied to about 4,600 people and companies; the intrusion was discovered November 25, the system was taken offline and restored days later, and officials have not detailed how AI tooling was used in the attack. It's the latest in a run of AI-assisted breaches disclosed by Western governments in the same stretch, following similar reports from the UK and the European Commission. On the ransomware side, leak-site trackers logged one of 2026's heaviest 24-hour volumes — over 100 organizations listed by seven operators led by "The Gentlemen" — with Foxconn (55GB claimed by WhiteArmor), Accenture (35GB claimed by INC Ransom) and Waters Corporation (claimed by Falcon) all newly named, while extortion group n0n added 56 entries in a single day, including Kroger, Autodesk, Zillow and Gilead.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">8.8</div>
+          <div class="stat-label">CVSS of LiteLLM CVE-2026-40217, federal deadline today</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">~125,000</div>
+          <div class="stat-label">Files stolen from Canada's NEXCOL export-permit system</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">100+</div>
+          <div class="stat-label">Orgs listed on ransomware leak sites in the past 24 hours</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://theterminal.space/security/litellm-cve-2026-40217-cisa-kev-217-days-after-first-probe">The Terminal — LiteLLM CVE-2026-40217 Added to CISA KEV Catalog</a>
+        <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-litellm-cve-2026-40217-kev-20261120-csa-st/">Cloud Security Alliance — Guardrails as an Execution Channel: LiteLLM CVE-2026-40217 Enters KEV</a>
+        <a href="https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html">The Hacker News — Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack</a>
+        <a href="https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/">BleepingComputer — Canada Says AI-Driven Attack Breached Its Export Permit System</a>
+        <a href="https://ransomnews.com/ransomware-attacks-today/">RansomNews — Ransomware Attacks Today: 100+ Victims Listed, 2 Dec 2026</a>
+        <a href="https://digitimes.com/news/a20261203PD240/foxconn-data-cybersecurity-security-development.html">DigiTimes — Foxconn Says Systems Restored After Ransomware Group Claims 55GB Data Theft</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>CISA bundled LiteLLM with exploited Synology DSM, Apache Axis and Vanderbilt REDCap flaws on the same KEV addition — organizations running any of the four should confirm patching status, not just the AI-gateway bug.</li>
+        <li>Canada has not disclosed the specific AI tooling or technique used in the NEXCOL intrusion; Treasury Board's statement attributes the suspicion to "malicious cyber threat actors using AI-enabled tools" without further detail.</li>
+        <li>Accenture's INC Ransom listing and Foxconn's WhiteArmor claim both involve large consultancy/manufacturing targets — Foxconn says the incident has had no financial or business impact after containment.</li>
+        <li>n0n's 56-entry leak-site update (Kroger, Autodesk, Zillow, Gilead among the named) is one of the largest single-day batch listings tracked this year.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Patch LiteLLM to 1.83.14-stable today and rotate every API key that transited the proxy — CVE-2026-40217 gives full code execution, not just data exposure; confirm Synology DSM, Apache Axis and REDCap exposure in the same sweep</li>
+            <li>Treat "AI-enabled" attacker tooling as the new baseline rather than a novelty — Canada's NEXCOL breach is the latest of several government disclosures in two weeks; review export-control and other sensitive-permit systems for equivalent exposure</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>AI-gateway security (LiteLLM and similar proxies) is an emerging assessment category as enterprises route model traffic through self-hosted infrastructure; the Canada breach is a timely hook for public-sector AI-threat briefings</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>Ask IT whether any AI-gateway or model-proxy infrastructure is patched against today's federal deadline, and whether this record-volume ransomware day touched any vendor or partner in your supply chain (Accenture, Foxconn, Waters Corp all named today)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Wednesday, December 2, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Jensen Huang Grilled for 11+ Hours in Closed-Door Capitol Hill Testimony Ahead of Thursday's Public Senate Hearing
+        <span class="badge badge-red">EXPORT CONTROLS · CONGRESSIONAL SCRUTINY</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Nvidia CEO Jensen Huang spent more than 11 hours in closed-door testimony to lawmakers on Capitol Hill Tuesday into Wednesday, with members from both parties afterward describing what one lawmaker called "willful blindness" about national-security risk. According to lawmakers who described the session, Huang admitted to chip diversion to China, acknowledged he regularly deletes his correspondence on messaging apps — including messages with President Trump — and said he left electronic devices alone with Alice Huang, the former Megaspeed executive US officials suspect is a Chinese intelligence asset, during their affair. Huang maintained in the session that he did not believe Alice Huang was "a Chinese intelligence asset or a spy" at the time, and said "I do not believe that I ever provided sensitive or confidential information about Nvidia or anything else to Alice Huang." The closed session is a prelude to Huang's public appearance before the Senate Banking Committee on Thursday, December 3, at a hearing titled "Protecting America's AI Advantage: Oversight of US Export Controls," where he will be the sole scheduled witness; his prepared opening statement has reportedly undergone late changes. Away from the hearings, Google rolled out Gemini 4 Live, a realtime voice model Google says starts speaking in 0.39 seconds — more than three times faster than Gemini 3.8 Live — plus Gemini 4 Live Translate for streaming speech-to-speech translation across more than 70 languages, both now in Google AI Studio and the Gemini Live API. Amazon, at AWS re:Invent, released Ergo, an open-weight mixture-of-experts model for coding and agentic software work with 1.1 trillion total parameters (55 billion active per token), a 1-million-token context window and a 128K-token output cap — publishing the weights for anyone to run on their own hardware. Google also released CellGemma, an open model for cancer research that predicts how human cells respond to drugs and genetic changes.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">11+ hrs</div>
+          <div class="stat-label">Length of Huang's closed-door Capitol Hill testimony</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">Dec 3</div>
+          <div class="stat-label">Date of Huang's public Senate Banking Committee hearing</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#bc8cff;">1.1T</div>
+          <div class="stat-label">Total parameters in Amazon's newly open-weighted Ergo model</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.npr.org/2026/12/02/nx-s1-6060363/lawmakers-describe-closed-door-testimony-by-nvidias-jensen-huang">NPR — Lawmakers Describe Closed-Door Testimony by Nvidia's Jensen Huang</a>
+        <a href="https://www.opb.org/article/2026/12/02/nvidia-ceo-tells-congress-he-didn-t-compromise-national-security/">OPB — Lawmakers Describe "Willful Blindness" by Nvidia's Huang About National Security</a>
+        <a href="https://www.pbs.org/newshour/politics/read-nvidia-ceo-jensen-huangs-full-prepared-statement-for-closed-door-session-with-lawmakers">PBS NewsHour — Read Jensen Huang's Full Prepared Statement for Closed-Door Session</a>
+        <a href="https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/">TechCrunch — Nvidia CEO Jensen Huang's Hearing in a Word: Yikes</a>
+        <a href="https://www.euronews.com/2026/12/02/amazon-launches-new-ai-model-ergo-in-pivot-to-business-first-approach">Euronews — Amazon Launches New AI Model Ergo in Pivot to Business-First Approach</a>
+        <a href="https://www.online-tech-tips.com/google-gemini-4-live-live-translate-launch/">Online Tech Tips — Gemini 4 Live Launches With Faster Voice and Translation</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Huang's closed-door admissions on message-deletion and device access give lawmakers a personal-conduct angle to pair with the policy questions ahead of Thursday's public hearing, where he'll be the only scheduled witness.</li>
+        <li>Gemini 4 Live's 0.39-second time-to-first-audio is pitched as a direct response to competitive pressure in realtime voice assistants; Google says it plans to turn Search itself into a personal AI agent starting in 2027.</li>
+        <li>Amazon's Ergo release — free, open weights, no Amazon cloud required — signals a more open posture from Amazon's AI unit aimed at developers and enterprises building their own agent stacks.</li>
+        <li>Nvidia and SpaceX separately unveiled Kyber Galaxy, pairing 72 Rubin GPUs with 36 Vera CPUs in a radiation-tolerant design aimed at orbital AI compute, with an initial SpaceX launch targeted for 2027.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>Huang's admission that he left devices accessible to a suspected intelligence asset is a reminder that executive device/communications hygiene is a live insider-risk category, not just a policy document; review travel and device-isolation protocols for senior leadership with sensitive IP access</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Thursday's public Senate hearing will likely set the tone for near-term chip-export enforcement — worth tracking directly for clients in the AI hardware or cloud-compute supply chain; Amazon's open-weight Ergo release is also a timely prompt for self-hosted-model cost/governance assessments</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>Watch Thursday's Senate Banking Committee hearing for signals on tighter export enforcement that could affect Nvidia hardware availability and pricing; separately, Gemini 4 Live and Amazon Ergo both launched today and are worth a quick competitive read against any voice or coding-agent roadmap</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Wednesday, December 2, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
