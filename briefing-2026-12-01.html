@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Tuesday, December 1, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Tuesday, December 1, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Iran Says Three Tankers Hit Mines Near Hormuz as Oil Jumps 4%; Tehran Threatens Gulf AI Data Centers If War Resumes; Pakistan Deploys Troops to Saudi Arabia</a>
+    <div class="toc-section">IRGC navy says three oil tankers struck mines leaving the Strait of Hormuz via a route Iran considers unauthorized, with oil prices jumping over 4%; national security council secretary Mohsen Rezaei tells CNN Iran would target US-linked AI data centers under construction in the Gulf and inflict the "greatest economic crisis of the century" if the war resumes, a claim CSIS analysts call overstated; parliament speaker Ghalibaf says Hormuz stays closed until the US blockade is lifted; Pakistan sends an undisclosed troop contingent to Saudi Arabia under their mutual defense pact after renewed Houthi missile fire toward Jazan; Houthi officials say a ceasefire initiative is still with Saudi mediator Oman; Trump says the US is "not looking" for a deal with Tehran on current terms.</div>
+    <a href="#cyber">🔐 Cybersecurity — AI-Enabled Hackers Breach Canada's Military Export System; CISA Flags Rejetto HFS Flaw Exploited by AI-Driven Actor Targeting Check Point Servers</a>
+    <div class="toc-section">Global Affairs Canada confirms AI-enabled threat actors stole roughly 125,000 files tied to about 4,600 people and companies from NEXCOL, its military and strategic-goods export permit system, in a breach first found November 25; separately, CISA's KEV catalog addition of Rejetto HFS CVE-2026-61500 (CVSS 9.8) draws new reporting that GreyNoise-tracked actor GT13 used AI-driven offensive tooling to pivot from a compromised HFS server into Check Point Security Management servers at 22+ organizations, alongside a TYPO3 flaw with a Dec 14 deadline; also today — JERA (Japan's largest power producer) discloses a data breach of business-contact data, Turnitin confirms a nearly eight-week intrusion exposing names and emails, and Microsoft rolls out Entra ID MFA checks to block automated fraud.</div>
+    <a href="#ai">🤖 Artificial Intelligence — AWS re:Invent Day One: Amazon Launches Trillion-Parameter Open-Weight Ergo Model and Deepens OpenAI Partnership, as Meta's $299 Muse Charm Beats OpenAI Hardware to Market</a>
+    <div class="toc-section">Amazon unveils Ergo, a 1.1-trillion-parameter open-weight coding/agent model (55B active params, 1M context, up to 2,200 tok/s on Trainium3) positioned as a US alternative to Chinese open-weight models; AWS and OpenAI expand their partnership with GPT-6 Cyber models landing on Bedrock for red-teaming (JPMorgan Chase already using them) plus a joint forward-deployed engineering program; Meta starts selling its $299 Muse Charm AI wearable in the US, beating OpenAI's rumored hardware to market; also today — Anthropic says it is delaying pretraining of its next Claude model by at least six weeks for model-security and alignment work, Cerebras and Nvidia announce a multi-year disaggregated-inference partnership, and Google reverses a search-history-vs-AI-training policy after privacy backlash.</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Iran Says Three Tankers Hit Mines Near Hormuz as Oil Jumps 4%; Tehran Threatens Gulf AI Data Centers If War Resumes; Pakistan Deploys Troops to Saudi Arabia</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 277</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Iran Claims Mines Hit Three Tankers in Hormuz; Tehran Threatens to Strike Gulf AI Data Centers and Trigger a "Great Depression" If Fighting Resumes
+        <span class="badge badge-orange">ESCALATION · HORMUZ BLOCKADE</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        Iran's Revolutionary Guards navy said Tuesday that three oil tankers struck naval mines while trying to leave the Strait of Hormuz, with a third vessel catching fire after hitting a mine in waters north of Oman's Musandam peninsula while using a route Tehran considers unauthorized; Iran has repeatedly warned that ships using lanes it hasn't approved risk striking mines as it keeps the strait closed to normal shipping. Oil prices jumped more than 4% on the news. Parliament Speaker Mohammad Bagher Ghalibaf said Tuesday Iran will not reopen Hormuz unless Washington lifts its four-month-old naval blockade of Iranian ports and ends the war, while Mohsen Rezaei, secretary of Iran's Supreme National Security Council, told CNN in an exclusive interview that if the US restarts the conflict, Tehran will target the dozens of US-linked AI data centers under construction across the Gulf, claiming such strikes would send the US capital market into "the greatest economic crisis of the century" — a claim CSIS and other analysts consulted by CNN call overstated, arguing damage would fall harder on Gulf economies than on the US. Separately, Pakistan's military confirmed it is sending an undisclosed troop contingent to Saudi Arabia under the two countries' Strategic Mutual Defence Agreement, after renewed Houthi missile and drone attacks; Saudi-led coalition air defenses intercepted a Houthi ballistic missile aimed at Jazan on Tuesday and said they destroyed two missile launch platforms before an imminent attack, even as a senior Houthi official said a ceasefire initiative remains with Saudi mediator Oman. Separately, President Trump said the US is "not looking" for a deal with Tehran "in any way, shape or form" on its current terms, while reiterating Washington's goal of a durable, long-term end to the war.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">277 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">3 tankers</div>
+          <div class="stat-label">Struck by naval mines near Hormuz, per IRGC navy</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">+4%</div>
+          <div class="stat-label">Jump in oil prices after the tanker-mine reports</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.insurancejournal.com/news/international/2026/12/01/894064.htm">Insurance Journal — Iran Says Three Tankers Hit Naval Mines Near the Strait of Hormuz</a>
+        <a href="https://www.aljazeera.com/news/liveblog/2026/12/1/iran-war-live-gas-facility-hit-in-saudi-arabia-houthis-claim-attack">Al Jazeera Live Blog — Iran War Updates: Trump Says US "Not Looking" for a Deal With Tehran</a>
+        <a href="https://keyt.com/news/national-world/cnn-world/2026/12/01/iran-says-attacks-on-data-centers-would-threaten-a-great-depression-experts-disagree/">CNN (via KEYT) — Iran Says Attacks on Data Centers Would Threaten a Great Depression; Experts Disagree</a>
+        <a href="https://religionnews.com/2026/12/01/pakistan-will-send-troops-to-saudi-arabia-to-strengthen-defenses-after-houthi-attacks/">Religion News Service — Pakistan Will Send Troops to Saudi Arabia to Strengthen Defenses After Houthi Attacks</a>
+        <a href="https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-1-2026">Khaleej Times — US-Israel-Iran-Saudi Arabia-Yemen War Live Updates, December 1, 2026</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Iranian officials frame the mine strikes as the inevitable result of foreign vessels ignoring Tehran's designated shipping lanes, not a deliberate new escalation — though maritime security agencies note incidents in the strait are often initially reported as attacks by unidentified projectiles.</li>
+        <li>CSIS and other analysts told CNN that strikes on Gulf AI data centers would hit GCC economies hardest, pushing back on Rezaei's "Great Depression" framing even as Iran's own currency crisis and inflation deepen under the US blockade.</li>
+        <li>Pakistan has not disclosed troop numbers, specific assignments, or deployment length; a senior Houthi official criticized both Islamabad and Ankara for what he called ignoring Saudi "aggression" against Yemen.</li>
+        <li>No independently confirmed new casualty tolls reported today; core figures below carried forward from November 29/30.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>820+ wounded (Pentagon)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded</td></tr>
+          <tr><td>Yemen (Houthi offensive)</td><td class="highlight">500+</td><td>46,000 displaced</td></tr>
+          <tr><td>Kuwait (Nov 26, foreign nationals)</td><td class="warn">2</td><td>Italian Rheinmetall technicians; 2 more wounded (Kuwaiti, Pakistani)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures carried forward unchanged from Nov 26/29/30 — no new independently verified update to those specific totals today. Aggregator trackers continue to show wide, conflicting overall ranges (cited anywhere from roughly 9,000 to over 18,000 total deaths across all sides depending on methodology); we hold to the last officially sourced figures above pending confirmation.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Tuesday, December 1, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: AI-Enabled Hackers Breach Canada's Military Export System; CISA Flags Rejetto HFS Flaw Exploited by AI-Driven Actor Targeting Check Point Servers
+        <span class="badge badge-red">AI-ENABLED ATTACKS · FEDERAL KEV DEADLINE</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Global Affairs Canada says malicious threat actors using AI-enabled tools breached NEXCOL, the government's New Export Controls Online system that handles permits for military and strategic goods (5,724 applications filed in 2025, nearly 3,500 for munitions); the intrusion was found November 25, the system was taken offline and restored by November 28, and officials now say at least 125,000 files tied to roughly 4,600 people and companies were stolen. Foreign Affairs Minister Anita Anand said the government is "taking this extremely seriously," though officials have not disclosed who carried out the attack, how attackers got in, which AI tools were used, or what the stolen documents contain. The disclosure lands alongside fresh reporting on an unrelated but thematically related case: CISA added a Rejetto HTTP File Server flaw, CVE-2026-61500 (CVSS 9.8, forged admin sessions enabling code execution in HFS 3.0.0–3.2.0, fixed in 3.2.1), to its Known Exploited Vulnerabilities catalog on November 30 with a December 3 federal remediation deadline, alongside a lower-severity TYPO3 CMS information-disclosure bug, CVE-2026-125160, due December 14. New analysis shows the actor behind the HFS exploitation, tracked by GreyNoise as GT13, used AI-driven offensive tooling to turn a compromised HFS server into a relay and pivot into Check Point Security Management servers, with confirmed activity against at least 22 organizations worldwide between October 17 and November 2. Together, the two stories underline a shift security teams are now tracking closely: threat actors increasingly folding AI-assisted tooling into both initial access and lateral-movement tradecraft, not just reconnaissance.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">9.8</div>
+          <div class="stat-label">CVSS of Rejetto HFS CVE-2026-61500, now in CISA's KEV catalog</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">125,000</div>
+          <div class="stat-label">Files stolen from Canada's NEXCOL export-permit system</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">22+</div>
+          <div class="stat-label">Organizations hit via the HFS-to-Check-Point pivot (Oct 17–Nov 2)</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html">The Hacker News — Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack</a>
+        <a href="https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/">BleepingComputer — Canada Says AI-Driven Attack Breached Its Export Permit System</a>
+        <a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html">The Hacker News — Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws</a>
+        <a href="https://securityaffairs.com/204439/security/u-s-cisa-adds-rejetto-http-file-server-and-typo3-cms-flaws-to-its-known-exploited-vulnerabilities-catalog.html">Security Affairs — CISA Adds Rejetto HTTP File Server and TYPO3 CMS Flaws to Its KEV Catalog</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>JERA, Japan's largest power producer (~30% of national electricity), disclosed a breach discovered November 28 in which 428 items of mostly business-contact data were exfiltrated; the company says power generation and electricity supply were not affected.</li>
+        <li>Turnitin confirmed attackers had access to systems supporting Similarity, SimCheck and Feedback Studio for nearly eight weeks (Oct 1–Nov 23), exposing names and emails for a subset of its roughly 71 million students across 16,000 institutions; student submissions were not accessed, and affected institutions get formal notice by December 14.</li>
+        <li>Microsoft began rolling out Entra ID multi-factor authentication checks aimed at blocking automated fraud, part of a broader week of identity-hardening moves alongside CISA's release of three new Industrial Control Systems advisories.</li>
+        <li>Ransomware trackers are already logging a fresh wave from the N0n extortion group naming Zillow Group, Autodesk and Kroger among dozens of new leak-site listings — reported as breaking December 2, so flagged here as a developing story to watch rather than confirmed Dec 1 news.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Patch Rejetto HFS to 3.2.1 and TYPO3 per CVE-2026-125160 guidance now — December 3 is the federal KEV deadline for the HFS flaw; hunt for HFS-to-Check Point relay patterns (GT13 TTPs) if you run either product, and treat AI-assisted offensive tooling as a live factor in both initial-access and lateral-movement detection</li>
+            <li>If you handle export-controlled or government-adjacent data, review access logging and anomaly detection in light of the NEXCOL breach — attackers are pairing AI tooling with patient, multi-week access rather than smash-and-grab intrusions (see also the Turnitin dwell time)</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>The Canada NEXCOL and HFS/Check Point cases are strong anchors for a client conversation on AI-enabled-attacker readiness — most security programs still assume slower, manual adversary tradecraft</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>If your organization runs Rejetto HFS, TYPO3, or handles export-permit-adjacent data, confirm patching status and ask IT whether anomaly detection would catch a multi-week, low-noise intrusion like Turnitin's or NEXCOL's</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Tuesday, December 1, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: AWS re:Invent Day One: Amazon Launches Trillion-Parameter Open-Weight Ergo Model and Deepens OpenAI Partnership, as Meta's $299 Muse Charm Beats OpenAI Hardware to Market
+        <span class="badge badge-blue">MAJOR LAUNCHES · COMPETITIVE LANDSCAPE</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Amazon used the opening day of its re:Invent conference in Las Vegas to unveil Ergo, its first in-house open-weight model: a 1.1-trillion-parameter sparse mixture-of-experts system with 55 billion active parameters per token, a 1-million-token context window and 128,000-token max output, running on Amazon's own Trainium3 chips at more than 400 output tokens per second (up to 2,200 tok/s in a new SRAM-based "Turbo" mode). Weights are freely downloadable on Hugging Face under a commercial-use license, and the model is also available on Amazon Bedrock and Kiro at $1 per million input tokens and $3 per million output tokens; Amazon is positioning Ergo as a US-built counterweight to the Chinese open-weight models (DeepSeek, Moonshot's Kimi, Qwen) that currently lead that segment, while protecting enterprise "exhaust" data from flowing to third-party model vendors. On the same stage, AWS CEO Matt Garman and OpenAI CEO Sam Altman announced an expanded partnership: GPT-6 Cyber models are coming to Bedrock for red-teaming and defensive testing (JPMorgan Chase is already using them for penetration testing), alongside a joint forward-deployed-engineering program and plans to bring OpenAI models into customers' own data centers via AWS AI Factories. The announcements landed the same day Meta began US sales of its $299 Muse Charm — a pocket-sized AI wearable with voice interaction, dual cameras, a small OLED touchscreen, 5G (bundled with a Verizon plan) and roughly 24-hour battery life, built around Meta's "Muse" personal AI agent for background tasks like price tracking and drafting emails — putting Meta ahead of OpenAI's own rumored hardware in a fledgling AI-device category whose consumer demand is still unproven.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">1.1T</div>
+          <div class="stat-label">Parameters in Amazon's new open-weight Ergo model</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">2,200 tok/s</div>
+          <div class="stat-label">Ergo's peak throughput in Turbo mode on Trainium3</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">$299</div>
+          <div class="stat-label">Price of Meta's Muse Charm AI wearable, on sale in the US today</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips">VentureBeat — Amazon Debuts Open-Weights AI Model Ergo Running at Up to 2,200 Tokens Per Second on Its Trainium Chips</a>
+        <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">TechCrunch — Amazon Releases Its First Open-Weight Model, Ergo, to Protect Enterprise "Exhaust"</a>
+        <a href="https://openai.com/index/openai-aws-reinvent-2026/">OpenAI — OpenAI and AWS Expand Partnership at re:Invent</a>
+        <a href="https://www.geekwire.com/2026/sam-altman-makes-aws-cameo-as-amazon-and-openai-expand-cybersecurity-partnership/">GeekWire — Sam Altman Makes AWS Cameo as Amazon and OpenAI Expand Cybersecurity Partnership</a>
+        <a href="https://www.cnbc.com/2026/12/01/meta-muse-charm-ai-agent-hardware.html">CNBC — Meta's Muse Charm Will Cost $299 as Company Tests Whether Consumers Want AI Hardware</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Anthropic CEO Dario Amodei said the company is delaying pretraining of its next frontier Claude model by at least six weeks (to January at the earliest) to invest in model-weight security and alignment work; the company says the delay was not prompted by any safety or security incident and has reassigned more than 100 technical staff from pretraining to alignment, security and monitoring work. Amodei is also asking Congress to let regulators block risky training runs and commercial releases outright.</li>
+        <li>Cerebras and Nvidia announced a multi-year partnership combining Nvidia's GB300 NVL72 systems for prompt processing with Cerebras' wafer-scale CS-3 systems for token generation, coordinated by Nvidia's Dynamo software, aiming to speed up agentic AI inference; the first offering is expected on Cerebras Cloud by year-end.</li>
+        <li>Google reversed a controversial policy that forced users to disable their saved Search history entirely to opt out of AI training, rolling out a separate control that lets people keep their history while opting their future activity out of training generative models, after privacy-advocate backlash.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>GPT-6 Cyber landing on Bedrock for red-teaming is a near-term opportunity to pilot AI-assisted penetration testing, but Anthropic's own pause to shore up model-weight security is a reminder that frontier-model IP and weights are themselves a growing attack target worth separate protection planning</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Amazon's Ergo gives cost-sensitive clients a credible self-hosted alternative to proprietary coding-agent models worth benchmarking now; the Cerebras-Nvidia inference partnership is worth tracking for clients with latency-sensitive agentic workloads</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>Anthropic's six-week pretraining delay may slow Claude's roadmap relative to OpenAI and Amazon's newly aggressive Bedrock push — worth factoring into any vendor-dependent AI roadmap decisions over the next quarter</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Tuesday, December 1, 2026 &nbsp;·&nbsp; 6:00 PM Paris time (backfilled)</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
