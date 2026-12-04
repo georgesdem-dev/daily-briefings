@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Investment Brief — Friday, December 4, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #f0c040; margin-bottom: 12px;
+    }
+    .header h1 { font-size: 2.1rem; font-weight: 800; color: #f0f6fc; margin-bottom: 6px; }
+    .header .date { font-size: 1rem; color: #8b949e; margin-bottom: 16px; }
+    .header .nav { font-size: 0.82rem; color: #484f58; }
+    .header .nav a { color: #6e7681; }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+    .stat-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .stat-card .stat-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; color: #8b949e; margin-bottom: 6px;
+      display: block;
+    }
+    .stat-card .stat-value {
+      font-size: 1.25rem; font-weight: 800; color: #f0f6fc;
+      display: block; margin-bottom: 3px;
+    }
+    .stat-card .stat-change {
+      font-size: 0.78rem; font-weight: 600;
+    }
+    .green  { color: #3fb950; }
+    .red    { color: #f85149; }
+    .amber  { color: #e3b341; }
+    .blue   { color: #58a6ff; }
+    .stat-card.bullish { border-top: 2px solid #238636; }
+    .stat-card.bearish { border-top: 2px solid #da3633; }
+    .stat-card.neutral { border-top: 2px solid #9e6a03; }
+
+    .section { margin-bottom: 52px; }
+    .section-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 22px; padding-bottom: 14px;
+      border-bottom: 2px solid #21262d;
+    }
+    .section-icon { font-size: 1.6rem; }
+    .section-title { font-size: 1.25rem; font-weight: 800; color: #f0f6fc; }
+    .section-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 20px;
+      margin-left: auto;
+    }
+    .tag-market  { background: #1a1f3d; color: #79c0ff; border: 1px solid #2a3a6e; }
+    .tag-pick    { background: #1a3d1a; color: #3fb950; border: 1px solid #2a6e2a; }
+    .tag-risk    { background: #3d1a1a; color: #f85149; border: 1px solid #6e2a2a; }
+    .tag-insight { background: #3d2a0a; color: #e3b341; border: 1px solid #6e4a0a; }
+
+    .story {
+      background: #161b22; border: 1px solid #30363d;
+      border-radius: 10px; padding: 20px 22px; margin-bottom: 14px;
+    }
+    .story:hover { border-color: #444c56; }
+    .story h3 { font-size: 1rem; font-weight: 700; color: #f0f6fc; margin-bottom: 8px; line-height: 1.4; }
+    .story p { font-size: 0.88rem; color: #c9d1d9; line-height: 1.65; margin-bottom: 8px; }
+    .story p:last-child { margin-bottom: 0; }
+    .story .source { font-size: 0.76rem; color: #484f58; margin-top: 10px; }
+
+    .pick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .pick-card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .pick-card:hover { border-color: #444c56; }
+    .pick-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .pick-ticker {
+      font-size: 1.2rem; font-weight: 800; color: #58a6ff;
+    }
+    .pick-company {
+      font-size: 0.78rem; color: #8b949e; margin-top: 2px;
+    }
+    .pick-price {
+      text-align: right;
+    }
+    .pick-price .price-val {
+      font-size: 1.1rem; font-weight: 700; color: #f0f6fc;
+    }
+    .pick-price .price-change {
+      font-size: 0.78rem;
+    }
+    .pick-desc { font-size: 0.84rem; color: #c9d1d9; line-height: 1.6; margin-bottom: 12px; }
+    .pick-meta {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+    }
+    .pick-badge {
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 20px;
+    }
+    .badge-buy      { background: #1a3d1a; color: #3fb950; border: 1px solid #2a5a2a; }
+    .badge-moderate { background: #1a2d3d; color: #58a6ff; border: 1px solid #2a4a6e; }
+    .badge-income   { background: #3d2a0a; color: #e3b341; border: 1px solid #6e4a0a; }
+    .badge-growth   { background: #1a1a3d; color: #a371f7; border: 1px solid #3a2a6e; }
+    .badge-etf      { background: #1a3d3d; color: #56d364; border: 1px solid #2a5a5a; }
+    .badge-defensive { background: #2d1a3d; color: #d2a8ff; border: 1px solid #5a2a6e; }
+
+    .target-row {
+      display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;
+    }
+    .target-pill {
+      background: #0d1117; border: 1px solid #21262d; border-radius: 6px;
+      padding: 4px 10px; font-size: 0.76rem; color: #8b949e;
+    }
+    .target-pill span { font-weight: 700; color: #f0f6fc; }
+
+    .outlook-table {
+      width: 100%; border-collapse: collapse; font-size: 0.82rem;
+      margin-top: 6px;
+    }
+    .outlook-table thead th {
+      text-align: left; padding: 10px 12px; font-size: 10px;
+      font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+      color: #8b949e; background: #161b22; border-bottom: 2px solid #21262d;
+    }
+    .outlook-table tbody tr {
+      border-bottom: 1px solid #21262d;
+    }
+    .outlook-table tbody tr:hover { background: #161b22; }
+    .outlook-table tbody td {
+      padding: 11px 12px; color: #c9d1d9; vertical-align: top;
+    }
+    .outlook-table .ticker-cell {
+      font-weight: 800; color: #58a6ff; white-space: nowrap;
+    }
+    .outlook-table .price-cell { font-weight: 700; color: #f0f6fc; }
+    .outlook-table .target-up { color: #3fb950; font-weight: 700; }
+    .outlook-table .target-dn { color: #f85149; font-weight: 700; }
+    .outlook-table .target-flat { color: #e3b341; font-weight: 700; }
+    .risk-low    { color: #3fb950; font-size: 10px; font-weight: 700; }
+    .risk-med    { color: #e3b341; font-size: 10px; font-weight: 700; }
+    .risk-high   { color: #f85149; font-size: 10px; font-weight: 700; }
+
+    .insight-card {
+      background: #161b22; border: 1px solid #30363d;
+      border-left: 3px solid #e3b341;
+      border-radius: 0 10px 10px 0; padding: 18px 20px; margin-bottom: 14px;
+    }
+    .insight-card h3 { font-size: 0.96rem; font-weight: 700; color: #f0f6fc; margin-bottom: 8px; }
+    .insight-card p { font-size: 0.86rem; color: #c9d1d9; line-height: 1.65; }
+    .insight-card .person { font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: #e3b341; margin-bottom: 8px; display: block; }
+
+    .risk-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .risk-card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .risk-card .risk-title {
+      font-size: 0.88rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .risk-card ul { list-style: none; padding: 0; }
+    .risk-card ul li {
+      font-size: 0.82rem; color: #c9d1d9; margin-bottom: 6px;
+      padding-left: 16px; position: relative; line-height: 1.5;
+    }
+    .risk-card ul li::before { content: "›"; position: absolute; left: 0; color: #f85149; }
+
+    .wl-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 0; border-bottom: 1px solid #21262d; font-size: 0.82rem;
+    }
+    .wl-item:last-child { border-bottom: none; }
+    .wl-ticker { font-weight: 700; color: #58a6ff; }
+    .wl-reason { color: #8b949e; font-size: 0.76rem; }
+
+    .tldr {
+      background: #161b22; border: 1px solid #30363d;
+      border-left: 3px solid #58a6ff;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 28px;
+      font-size: 0.86rem; color: #8b949e;
+    }
+    .tldr strong { color: #f0f6fc; }
+
+    .divider { border: none; border-top: 1px solid #21262d; margin: 14px 0 20px; }
+
+    .sector-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;
+    }
+    .sector-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #0d1117; border: 1px solid #21262d; border-radius: 6px;
+      padding: 7px 12px; font-size: 0.82rem;
+    }
+    .sector-name { color: #c9d1d9; }
+    .sector-pct  { font-weight: 700; }
+
+    .footer {
+      text-align: center; margin-top: 60px; padding-top: 20px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .footer strong { color: #6e7681; }
+
+    .upside-pct { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #1a3d1a; color: #3fb950; margin-left: 6px; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <div class="header">
+    <div class="label">📈 Investment Brief · Moderate Risk Portfolio</div>
+    <h1>Friday, December 4, 2026</h1>
+    <div class="date">OpenAI Revenue Stall Rattles AI Stocks &nbsp;·&nbsp; Jobs Day &nbsp;·&nbsp; For Georges</div>
+    <div class="nav"><a href="index.html">← Back to archive</a></div>
+  </div>
+
+  <!-- ═══════════════ TL;DR ═══════════════ -->
+  <div class="tldr">
+    <strong>Today at a glance:</strong> &nbsp;
+    Anchored on Thursday Dec 3's mixed close — S&amp;P eked out a tiny gain to 7,405.98, Nasdaq +0.34%, Dow -0.20% — as a surprise NSA post-quantum encryption warning sparked a huge cybersecurity rally (CRWD +16%, PANW +14%) and sank Bitcoin -12% &nbsp;·&nbsp;
+    This morning's dominant story: a WSJ report that OpenAI's revenue stalled near $50B annualized — ~20% below its internal Q4 target — has revived AI-monetization fears, with Nvidia, AMD and Broadcom down -3.7% to -5.6% in pre-market trade and Nasdaq-100 futures -2.3% &nbsp;·&nbsp;
+    November jobs data lands at 8:30am ET today, the next major catalyst before next week's FOMC decision (Dec 9) &nbsp;·&nbsp;
+    Picks lean defensive/value again this edition: GS, JPM, UNH, JNJ, AMZN, HII plus SPY/VIG
+  </div>
+
+  <!-- ═══════════════ STATS BAR ═══════════════ -->
+  <div class="stats-bar">
+    <div class="stat-card bearish">
+      <span class="stat-label">Dow Jones</span>
+      <span class="stat-value">51,156.87</span>
+      <span class="stat-change red">-100.45 &nbsp;-0.20%</span>
+    </div>
+    <div class="stat-card neutral">
+      <span class="stat-label">S&amp;P 500</span>
+      <span class="stat-value">7,405.98</span>
+      <span class="stat-change green">+4.72 &nbsp;+0.06%</span>
+    </div>
+    <div class="stat-card bullish">
+      <span class="stat-label">Nasdaq Composite</span>
+      <span class="stat-value">24,773.02</span>
+      <span class="stat-change green">+84.01 &nbsp;+0.34%</span>
+    </div>
+    <div class="stat-card neutral">
+      <span class="stat-label">Russell 2000</span>
+      <span class="stat-value">2,778.70</span>
+      <span class="stat-change red">-2.54 &nbsp;-0.10%</span>
+    </div>
+    <div class="stat-card neutral">
+      <span class="stat-label">VIX</span>
+      <span class="stat-value">18.40</span>
+      <span class="stat-change amber">Spiked to ~21.6 intraday</span>
+    </div>
+    <div class="stat-card bearish">
+      <span class="stat-label">Crude Oil (WTI)</span>
+      <span class="stat-value">~$86.30*</span>
+      <span class="stat-change red">~-1.5% (range: $85.5–87.2)</span>
+    </div>
+    <div class="stat-card bullish">
+      <span class="stat-label">Gold</span>
+      <span class="stat-value">$3,751.30</span>
+      <span class="stat-change green">+2.5%</span>
+    </div>
+    <div class="stat-card neutral">
+      <span class="stat-label">10Y Treasury</span>
+      <span class="stat-value">5.059%</span>
+      <span class="stat-change amber">-1.7bps · FOMC decision Dec 9</span>
+    </div>
+  </div>
+  <p style="font-size:0.75rem;color:#484f58;margin-top:-36px;margin-bottom:40px;padding:0 4px;">
+    * WTI close varied across sources Thursday ($85.47–$87.15); midpoint shown and flagged per standing practice of not forcing false precision on conflicting data.
+  </p>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 1 — MARKET SNAPSHOT
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <span class="section-title">Market Snapshot</span>
+      <span class="section-tag tag-market">LIVE DATA</span>
+    </div>
+
+    <!-- Today's breaking story -->
+    <div class="story">
+      <h3>🤖 OpenAI's Revenue Stall Reignites the AI-Bubble Debate</h3>
+      <p>The Wall Street Journal reported this morning that OpenAI ended November with roughly $50 billion in annualized revenue — virtually unchanged for a second straight month and nearly 20% below its internal outlook for the December quarter, with a sluggish debut for the latest GPT-6.2 model cited as a key reason. As the single largest customer underpinning the AI-chip buildout, any sign OpenAI is struggling to monetize puts the entire capex chain under the microscope again. Nvidia, AMD, and Broadcom fell -3.7% to -5.6% in Friday pre-market trading; Nasdaq-100 futures were down -2.3%, S&amp;P futures -1.0%, and Dow futures -0.3% as of this morning.</p>
+      <p>This lands the same week the Nasdaq had barely climbed back toward its highs — a reminder that AI-monetization anxiety, not valuation alone, remains the market's single biggest swing factor heading into year-end.</p>
+    </div>
+
+    <!-- NSA Encryption story -->
+    <div class="story">
+      <h3>🔐 NSA's Encryption Warning Triggers a Cybersecurity Rally, Sinks Bitcoin</h3>
+      <p>On Thursday the NSA issued a directive urging accelerated adoption of post-quantum cryptography, warning that advances in AI and quantum computing could break current encryption standards sooner than expected — reportedly informed by disclosures from OpenAI and Anthropic. Amazon, Alphabet, Microsoft, Apple, Cloudflare, Oracle, Anthropic and OpenAI issued a rare joint statement in support. Cybersecurity names surged: CrowdStrike +16% to $277.21, Palo Alto Networks +14.2% to a record $461.91, F5 +15.8% to $384.29. Bitcoin, built on encryption technology, had its worst day since February, falling -12% as capital rotated out of crypto and into cyber-defense equities. The S&amp;P 500, which had been down as much as -0.7% intraday, clawed back to close essentially flat.</p>
+    </div>
+
+    <!-- Jobs/Fed -->
+    <div class="story">
+      <h3>📅 Today's Setup: Jobs Report, Then the Fed</h3>
+      <p>November's jobs report lands at 8:30am ET today — the last major data point before the FOMC's December 8–9 meeting. The Fed is widely expected to raise its target range by 25bps to 4.00–4.25% at the December 9 decision, though officials reportedly remain divided between a quarter- and half-point move. A hot jobs print would complicate the case for a larger hike and could extend today's risk-off tone; a soft one could offer the market a reason to look past the AI-chip weakness.</p>
+    </div>
+
+    <!-- Sector Performance -->
+    <div class="story">
+      <h3>🏭 Sector Performance — Thursday's Leaders</h3>
+      <p>Thursday's tape was dominated by the NSA-driven rotation: Computer/Communications Equipment led at +5.33% and Semiconductors & Related Devices gained +4.01%, both lifted by the cybersecurity surge rather than broad AI enthusiasm. A full 11-sector GICS breakdown wasn't independently confirmed across sources for this edition — in its place, the directionally reliable take is that cyber-adjacent tech and hardware outperformed while most other groups traded close to flat to slightly negative, consistent with the Dow's modest decline against the Nasdaq's gain.</p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       SECTION 2 — TOP PICKS: MODERATE RISK
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <span class="section-title">Top Picks — Moderate Risk Portfolio</span>
+      <span class="section-tag tag-pick">BUY THESIS</span>
+    </div>
+
+    <div class="tldr" style="border-left-color: #3fb950;">
+      <strong>Portfolio philosophy:</strong> &nbsp; With OpenAI's revenue stall reviving AI-capex doubts and the Fed's decision a week away, this edition again favors financials, healthcare, and defense-adjacent industrials over chasing the AI-chip complex, while keeping AMZN as the one growth name with a strong, well-supported thesis independent of the chip cycle.
+    </div>
+
+    <div class="pick-grid">
+
+      <!-- GS -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">GS</div>
+            <div class="pick-company">Goldman Sachs Group</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">$842.57</div>
+            <div class="price-change red">-0.52% Thu</div>
+          </div>
+        </div>
+        <p class="pick-desc">Trading and capital-markets revenue thrive on exactly this kind of volatility (NSA scare, AI-selloff whipsaws). Street average target $1,052 (24 analysts, high $1,300 / low $920) implies roughly +25% upside — one of the widest gaps in this portfolio. JPMorgan recently lifted its GS target to $970 (Neutral). Next earnings: mid-January 2027 (Q4).</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-moderate">Moderate Buy</span>
+          <span class="pick-badge badge-income">Dividend</span>
+          <span class="pick-badge badge-defensive">Value</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Target: <span class="green">$1,052</span></div>
+          <div class="target-pill">Upside: <span class="green">+24.9%</span></div>
+        </div>
+      </div>
+
+      <!-- JPM -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">JPM</div>
+            <div class="pick-company">JPMorgan Chase</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">$320.91</div>
+            <div class="price-change red">-1.29% Thu</div>
+          </div>
+        </div>
+        <p class="pick-desc">The highest-quality large-cap bank; Goldman Sachs reaffirmed Outperform with a $392 target (above Street average), while the broader consensus of 369.09 ("Moderate Buy") still implies +15% upside. Rothschild &amp; Co Redburn also initiated coverage this week. Next earnings: mid-January 2027 (Q4), typically first to report among majors.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-buy">Moderate Buy</span>
+          <span class="pick-badge badge-income">Dividend</span>
+          <span class="pick-badge badge-defensive">Low Beta</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Target: <span class="green">$369</span></div>
+          <div class="target-pill">Upside: <span class="green">+15.0%</span></div>
+        </div>
+      </div>
+
+      <!-- UNH -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">UNH</div>
+            <div class="pick-company">UnitedHealth Group</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">~$365.93</div>
+            <div class="price-change amber">volatile this week</div>
+          </div>
+        </div>
+        <p class="pick-desc">Raymond James upgraded to Strong Buy on Dec 3 (target held at $450) after seeing a "compelling entry point" post-selloff; Bernstein SocGen reiterated Outperform at $500. Consensus sits near $478 (26 analysts, 21 Buy / 5 Hold / 0 Sell), implying roughly +30% upside — still the widest dispersion in this book, so size it as a recovery position, not a low-vol holding. Regulatory/Medicare Advantage headline risk remains the swing factor.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-buy">Moderate Buy</span>
+          <span class="pick-badge badge-defensive">Healthcare</span>
+          <span class="pick-badge badge-growth">Turnaround</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Target: <span class="green">~$478</span></div>
+          <div class="target-pill">Upside: <span class="green">+30.6%</span></div>
+        </div>
+      </div>
+
+      <!-- JNJ -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">JNJ</div>
+            <div class="pick-company">Johnson &amp; Johnson</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">$264.38</div>
+            <div class="price-change red">-1.18% Thu</div>
+          </div>
+        </div>
+        <p class="pick-desc">Low-beta defensive ballast, and a direct beneficiary of any renewed rotation away from AI/tech. Goldman Sachs raised its target to $282 (from $280) this week. Reliable holding regardless of how the AI-monetization story or the Fed decision resolve.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-buy">Buy-leaning</span>
+          <span class="pick-badge badge-defensive">Defensive</span>
+          <span class="pick-badge badge-income">Dividend</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Target: <span class="green">$282</span></div>
+          <div class="target-pill">Upside: <span class="green">+6.7%</span></div>
+        </div>
+      </div>
+
+      <!-- AMZN -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">AMZN</div>
+            <div class="pick-company">Amazon.com</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">$258.78</div>
+            <div class="price-change red">-1.41% Thu</div>
+          </div>
+        </div>
+        <p class="pick-desc">The one growth name we keep — AWS's AI/cloud franchise is a step removed from the OpenAI-specific monetization worry rattling chipmakers today. JPMorgan reiterated a $365 target (Dec 2) and Goldman Sachs a $370 target (Americas Conviction List), implying roughly +43% upside — the widest gap of any pick. Next earnings: February 4, 2027 (Q4). Watch: AI-financing/capex costs have been cited as a near-term drag on the stock this week.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-buy">Buy</span>
+          <span class="pick-badge badge-growth">AI + Cloud</span>
+          <span class="pick-badge badge-moderate">Moderate Beta</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Target: <span class="green">$372</span></div>
+          <div class="target-pill">Upside: <span class="green">+43.8%</span></div>
+        </div>
+      </div>
+
+      <!-- HII -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">HII</div>
+            <div class="pick-company">Huntington Ingalls Industries</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">$311.08</div>
+            <div class="price-change green">+1.49% Thu</div>
+          </div>
+        </div>
+        <p class="pick-desc">Our defense/industrials sleeve, up again Thursday and one of the few names untouched by the AI-chip jitters. America's sole nuclear-carrier builder, with consensus analyst target $366.12 implying +17.6% upside off today's price. Multi-year backlog visibility remains the core thesis, largely insulated from the day-to-day tech news cycle.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-buy">Moderate Buy</span>
+          <span class="pick-badge badge-defensive">Defense</span>
+          <span class="pick-badge badge-income">Dividend</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Target: <span class="green">$366</span></div>
+          <div class="target-pill">Upside: <span class="green">+17.6%</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ETF Recommendations -->
+    <div class="story">
+      <h3>📦 ETF Core Positions — Diversification Layer</h3>
+      <p><strong class="blue">SPY (S&amp;P 500 ETF) — ~$740.60</strong> — The bedrock position, tracking Thursday's essentially flat S&amp;P close. Scaling Goldman's year-end-2027 S&amp;P 500 target of 8,700 implies a SPY level near $870 — about +17.5% from here. A 25–30% SPY allocation anchors the book while AI-chip sentiment stays shaky into the Fed decision.</p>
+      <hr class="divider">
+      <p><strong class="blue">VIG (Vanguard Dividend Appreciation ETF) — ~$248 (unconfirmed, carried from last confirmed level)</strong> — For the income and quality-dividend tilt; holdings overlap with several of this edition's picks (JPM, JNJ). Beta below 1 gives market-like upside with a shallower drawdown — the right profile with the AI complex gyrating on every headline this week.</p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       SECTION 3 — 30-60-90 DAY OUTLOOK TABLE
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🗓️</span>
+      <span class="section-title">30–60–90 Day Outlook</span>
+      <span class="section-tag tag-market">PRICE TARGETS</span>
+    </div>
+
+    <div class="story" style="padding: 0; overflow-x: auto;">
+      <table class="outlook-table">
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th>Today</th>
+            <th>30-Day Target</th>
+            <th>60-Day Target</th>
+            <th>90-Day Target</th>
+            <th>12-Mo Consensus</th>
+            <th>Key Catalyst</th>
+            <th>Risk Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ticker-cell">GS</td>
+            <td class="price-cell">$843</td>
+            <td class="target-up">$875</td>
+            <td class="target-up">$930</td>
+            <td class="target-up">$985</td>
+            <td class="target-up">$1,052 <span class="upside-pct">+24.9%</span></td>
+            <td>Q4 earnings mid-Jan '27; trading/volatility revenue read-through</td>
+            <td><span class="risk-med">MED</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">JPM</td>
+            <td class="price-cell">$321</td>
+            <td class="target-up">$330</td>
+            <td class="target-up">$345</td>
+            <td class="target-up">$358</td>
+            <td class="target-up">$369 <span class="upside-pct">+15.0%</span></td>
+            <td>Q4 earnings mid-Jan '27; net interest income guidance</td>
+            <td><span class="risk-low">LOW</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">UNH</td>
+            <td class="price-cell">$366</td>
+            <td class="target-up">$390</td>
+            <td class="target-up">$425</td>
+            <td class="target-up">$455</td>
+            <td class="target-up">~$478 <span class="upside-pct">+30.6%</span></td>
+            <td>Medicare Advantage policy headlines; Q4 earnings ~Jan '27</td>
+            <td><span class="risk-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">JNJ</td>
+            <td class="price-cell">$264</td>
+            <td class="target-up">$270</td>
+            <td class="target-up">$276</td>
+            <td class="target-up">$279</td>
+            <td class="target-up">$282 <span class="upside-pct">+6.7%</span></td>
+            <td>Q4 earnings ~mid-Jan '27; pharma pipeline readouts</td>
+            <td><span class="risk-low">LOW</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">AMZN</td>
+            <td class="price-cell">$259</td>
+            <td class="target-up">$285</td>
+            <td class="target-up">$315</td>
+            <td class="target-up">$345</td>
+            <td class="target-up">$372 <span class="upside-pct">+43.8%</span></td>
+            <td>Q4 earnings Feb 4 '27; AWS AI momentum vs. AI-financing cost concerns</td>
+            <td><span class="risk-med">MED</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">HII</td>
+            <td class="price-cell">$311</td>
+            <td class="target-up">$325</td>
+            <td class="target-up">$343</td>
+            <td class="target-up">$356</td>
+            <td class="target-up">$366 <span class="upside-pct">+17.6%</span></td>
+            <td>Shipbuilding backlog updates; Q4 earnings ~late Jan/early Feb '27</td>
+            <td><span class="risk-low">LOW</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">SPY</td>
+            <td class="price-cell">$741</td>
+            <td class="target-up">$765</td>
+            <td class="target-up">$805</td>
+            <td class="target-up">$838</td>
+            <td class="target-up">~$870 <span class="upside-pct">+17.5%</span></td>
+            <td>FOMC decision Dec 9; Nov jobs report today; Q4 earnings season (Jan–Feb)</td>
+            <td><span class="risk-low">LOW</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">VIG</td>
+            <td class="price-cell">~$248</td>
+            <td class="target-up">$253</td>
+            <td class="target-up">$258</td>
+            <td class="target-up">$262</td>
+            <td class="target-up">~$265 <span class="upside-pct">+6.9%</span></td>
+            <td>Dividend-growth rotation; quality factor demand while AI chips are out of favor</td>
+            <td><span class="risk-low">LOW</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.75rem;color:#484f58;margin-top:10px;padding:0 4px;">
+      * 30/60/90-day targets are Jorge's estimates derived from analyst 12-month consensus targets scaled linearly + current-week catalyst context. VIG's exact price and the full 11-sector breakdown are flagged as unconfirmed/estimated across sources. Not financial advice. Data as of Thursday, December 3, 2026 close; Friday pre-market context noted separately.
+    </p>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       SECTION 4 — INVESTOR INSIGHTS
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🧠</span>
+      <span class="section-title">Trusted Investor Insights</span>
+      <span class="section-tag tag-insight">MACRO VIEWS</span>
+    </div>
+
+    <div class="insight-card" style="border-left-color: #58a6ff;">
+      <span class="person" style="color: #58a6ff;">Goldman Sachs — 2027 Global Outlook</span>
+      <h3>S&amp;P 500 to 8,700 in 2027, But "Look Beyond AI" for Leadership</h3>
+      <p>Goldman's 2027 outlook — published just last week and still the desk's standing call — sees the S&amp;P 500 delivering an 18% total return to 8,700 even as earnings growth slows to a more modest 11%. Today's OpenAI-driven wobble is exactly the kind of "AI monetization doubt" the desk flagged as the key swing risk to that call; Goldman remains overweight US and Japan, cautious on Europe, and continues to argue 2027's leadership broadens beyond the mega-cap AI names.</p>
+    </div>
+
+    <div class="insight-card" style="border-left-color: #a371f7;">
+      <span class="person" style="color: #a371f7;">Ray Dalio / Bridgewater</span>
+      <h3>The Bond Bear Market Framing Still Applies Into Next Week's Fed Decision</h3>
+      <p>Dalio's standing warning — that the US bond bear market "has a long way to go" given heavy Treasury issuance and softening foreign demand — gets a fresh test next Wednesday when the Fed is expected to hike rates to 4.00–4.25% even as AI-sector jitters resurface. His prescription remains diversification with gold as a core hedge, a thesis this week's continued gold rally (+2.5% Thursday to $3,751.30) keeps supporting.</p>
+    </div>
+
+    <div class="insight-card" style="border-left-color: #e3b341;">
+      <span class="person">Howard Marks / Oaktree Capital</span>
+      <h3>Quality Over Story Stocks — More Relevant Than Ever This Week</h3>
+      <p>Marks's long-standing caution against richly-valued, low-quality growth names is squarely on display in today's OpenAI-driven AI-chip selloff — a reminder that revenue reality, not narrative, ultimately sets valuations. The read for this portfolio stays consistent: favor quality, income, and reasonable valuations (JPM, JNJ, HII) over names priced for a monetization story that hasn't yet arrived.</p>
+    </div>
+
+    <div class="insight-card" style="border-left-color: #3fb950;">
+      <span class="person" style="color: #3fb950;">Market Positioning — Security Over Speed This Week</span>
+      <h3>Cybersecurity's NSA-Driven Rally Shows Where Capital Flees When AI Wobbles</h3>
+      <p>Thursday's rotation out of Bitcoin and into CrowdStrike, Palo Alto, and F5 on the NSA's quantum-encryption warning — immediately followed by Friday's AI-chip selloff on the OpenAI report — illustrates how quickly capital moves between "AI winners" and "AI-adjacent risk hedges" right now. It reinforces this edition's preference for names (GS, JPM, JNJ, HII) whose theses don't hinge on the next AI headline.</p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       SECTION 5 — KEY RISKS & WATCHLIST
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Key Risks &amp; Watchlist</span>
+      <span class="section-tag tag-risk">RISK MONITOR</span>
+    </div>
+
+    <div class="risk-grid">
+      <div class="risk-card">
+        <div class="risk-title">🤖 AI Monetization Risk</div>
+        <ul>
+          <li>OpenAI's revenue reportedly stalled ~20% below its internal Q4 target</li>
+          <li>NVDA/AMD/AVGO -3.7% to -5.6% pre-market Friday on the read-through</li>
+          <li>Nasdaq-100 futures -2.3% — a sharp reversal risk if the data confirms a slowdown</li>
+          <li>GPT-6.2's sluggish debut cited as a specific driver — watch for competitive response</li>
+        </ul>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-title">💰 Macro / Rates Risk</div>
+        <ul>
+          <li>November jobs report at 8:30am ET today — key input ahead of the Fed</li>
+          <li>FOMC decision Dec 9: 25bp hike to 4.00–4.25% expected, but officials split on size</li>
+          <li>10Y yield at 5.059% keeps pressure on rate-sensitive growth valuations</li>
+          <li>Dalio's bond-bear thesis remains unresolved; gold continuing to rally on the hedge demand</li>
+        </ul>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-title">🔐 Cyber / Encryption Risk</div>
+        <ul>
+          <li>NSA's post-quantum warning signals a real, not hypothetical, encryption timeline risk</li>
+          <li>Crypto assets (Bitcoin -12%) face a structural overhang if quantum concerns persist</li>
+          <li>Cybersecurity valuations (CRWD, PANW, F5) now rich after this week's surge — watch for a pullback</li>
+        </ul>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-title">🏢 Company / Sector Risk</div>
+        <ul>
+          <li>UNH regulatory/Medicare Advantage headline risk remains unresolved despite the Dec 3 upgrade</li>
+          <li>AMZN's AI-financing/capex costs flagged this week as a near-term earnings drag</li>
+          <li>GS/JPM both fell Thursday (-0.52%/-1.29%) despite bullish targets — watch for a sympathy move with broader risk-off</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Watchlist -->
+    <div class="story" style="margin-top: 16px;">
+      <h3>👁️ Watchlist — Names to Monitor Closely</h3>
+      <div class="wl-item">
+        <div>
+          <span class="wl-ticker">NVDA / AMD / AVGO</span>
+          <span class="wl-reason"> — -3.7% to -5.6% pre-market on the OpenAI revenue report; the day's key swing group</span>
+        </div>
+        <span class="amber">⚡ TODAY</span>
+      </div>
+      <div class="wl-item">
+        <div>
+          <span class="wl-ticker">CRWD / PANW / NET / FFIV</span>
+          <span class="wl-reason"> — Thursday's NSA-driven cybersecurity rally; watch for follow-through or a profit-taking pullback</span>
+        </div>
+        <span class="amber">👀 WATCH</span>
+      </div>
+      <div class="wl-item">
+        <div>
+          <span class="wl-ticker">BTC</span>
+          <span class="wl-reason"> — -12% Thursday, worst day since February, on the quantum-encryption scare</span>
+        </div>
+        <span class="red">⚠️ WEAK</span>
+      </div>
+      <div class="wl-item" style="border: none;">
+        <div>
+          <span class="wl-ticker">Nov Jobs Report</span>
+          <span class="wl-reason"> — 8:30am ET today; sets the tone into next Wednesday's FOMC decision</span>
+        </div>
+        <span class="amber">📅 TODAY 8:30 ET</span>
+      </div>
+    </div>
+
+    <!-- Suggested Portfolio Allocation -->
+    <div class="story" style="margin-top: 14px;">
+      <h3>📐 Suggested Moderate-Risk Allocation — December 2026</h3>
+      <p style="margin-bottom:12px;">A balanced allocation for a sophisticated investor comfortable with moderate risk, tilted toward sectors whose theses don't hinge on the day's AI headlines:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.83rem;">
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px;">
+          <span style="color:#58a6ff;font-weight:700;">Core ETFs (35%)</span><br>
+          <span style="color:#8b949e;">SPY 22% · VIG 13%</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px;">
+          <span style="color:#3fb950;font-weight:700;">Financials (18%)</span><br>
+          <span style="color:#8b949e;">GS 10% · JPM 8%</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px;">
+          <span style="color:#e3b341;font-weight:700;">Healthcare / Defensive (22%)</span><br>
+          <span style="color:#8b949e;">UNH 12% · JNJ 10%</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px;">
+          <span style="color:#d2a8ff;font-weight:700;">Industrials / Defense (10%)</span><br>
+          <span style="color:#8b949e;">HII 10%</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px; grid-column: 1/-1;">
+          <span style="color:#a371f7;font-weight:700;">Growth (10%) &nbsp;·&nbsp; Cash/Tactical (5%)</span><br>
+          <span style="color:#8b949e;">AMZN 10% &nbsp;·&nbsp; Hold cash for a post-jobs-report or post-FOMC entry point in AI/semis if the selloff overshoots</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div class="footer">
+    <p><strong>Investment Brief by Jorge</strong> &nbsp;·&nbsp; December 4, 2026 &nbsp;·&nbsp; Anchored on Dec 3 close</p>
+    <p style="margin-top:6px;">Data sourced from Yahoo Finance, Bloomberg, Reuters, CNBC, MarketWatch, Goldman Sachs, JPMorgan, and public reporting · Not financial advice · For informational purposes only</p>
+    <p style="margin-top:6px;"><a href="index.html">← Full briefing archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
