@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Saturday, December 12, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Saturday, December 12, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Treasury Declares Iran's Oil Exports to China "Completely Stopped" as House Passes Fourth War-Powers Resolution; Fighting Rages From Riyadh to Aden on Day 288</a>
+    <div class="toc-section">Treasury Secretary Scott Bessent says 100 days into the US economic campaign Iran's oil exports — including to former top buyer China — have been fully cut off and Tehran's economy is collapsing; the House passed a fourth war-powers resolution 213-208 on December 10 demanding Trump end hostilities absent explicit congressional authorization, now stalled in the Senate; on the ground, the Saudi-led coalition intercepted two drones and two ballistic missiles aimed at Riyadh, a Houthi "suicide drone" killed four at Aden's coastguard HQ, the death toll from an earlier strike on a Houthi-run prison climbed to 57, and Yemeni government forces claim 468 Houthi fighters killed or wounded around Taiz; Iran dismissed reports of a US medicine offer as a "shameful lie" and talks remain stalled despite a fresh Iranian ceasefire draft sent via Pakistani and Qatari mediators on December 6</div>
+    <a href="#cyber">🔐 Cybersecurity — Critical NemesIIS .NET/IIS Zero-Day Fuels Mass Ransomware Wave as Principal Financial's Outage Drags Past a Week; Chaos Ransomware Infrastructure Dismantled</a>
+    <div class="toc-section">Microsoft's December 8 Patch Tuesday disclosure of CVE-2026-142748 ("NemesIIS"), a CVSS 9.8 pre-auth RCE baked into the IIS/.NET Framework request pipeline, was under active exploitation within hours — now hitting 2,200+ servers across 2,000+ organizations and feeding Mallox ransomware deployments, with CISA adding it plus five more flaws (Windows, Palo Alto, JetBrains, Fortinet, F5/Cisco/Linux/Meta) to its KEV catalog this week; Principal Financial Group's cyberattack, detected December 2, has locked roughly 83 million retirement customers out of 401(k) access for over a week; German and Ukrainian authorities' "Operation Checkmate" dismantled Chaos ransomware's leak-site infrastructure and arrested four suspects linked to 670+ victims worldwide</div>
+    <a href="#ai">🤖 Artificial Intelligence — OpenAI Ships GPT-6.3 Astra With 24-Hour Autonomy as Anthropic Drops the Waitlist on Claude Duet in 150+ Countries</a>
+    <div class="toc-section">OpenAI's new flagship GPT-6.3 Astra (released December 11) works autonomously for over 24 hours, processes audio and video natively, runs 25% faster than its predecessor, and still carries a "Critical" internal cybersecurity-risk rating; a day earlier, Anthropic took Claude Duet out of research preview for Pro/Max/Ultra/Team subscribers in 150+ countries (EEA, UK and Switzerland still excluded); Google pushed Gemini further into the enterprise with Gemini Minis and a Workspace agent integrating Microsoft 365, Salesforce, Slack, Jira and ServiceNow, plus new Gemini Transcribe models; Microsoft's Mustafa Suleyman touted MAI Code 2.1 as GPT-class coding at a tenth of the cost, as the fallout from Jensen Huang's December 3 Senate admission that chip smuggling to China has occurred continues to reverberate</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Treasury Declares Iran's Oil Exports to China "Completely Stopped" as House Passes Fourth War-Powers Resolution; Fighting Rages From Riyadh to Aden on Day 288</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 288</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Bessent Says Iran's Oil Exports Fully Cut Off as House Passes Fourth War-Powers Resolution 213-208
+        <span class="badge badge-orange">ECONOMIC COLLAPSE CLAIMED · CONGRESS PUSHES BACK</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        US Treasury Secretary Scott Bessent said this week that, 100 days into Washington's "Operation Economic Outcast" sanctions campaign, Iran's oil exports have been "completely stopped" — including to China, once Tehran's largest buyer — telling reporters Beijing has been a "very good partner" in the squeeze and that there is "no Iranian oil for them to buy on the water." Analysts say the final shipments of Iranian crude have likely already landed in China, with the US naval blockade (in place since April) and the sanctions campaign (intensified in August) combining to choke off the revenue Iran had been relying on. On Capitol Hill, the House passed a fourth war-powers resolution on December 10 by a narrow 213-208 vote — a bipartisan coalition led by Reps. Thomas Massie (R-Ky.) and Ro Khanna (D-Calif.), with four Republicans crossing the aisle — declaring that military action against Iran must end "unless explicitly authorized by a declaration of war or a specific congressional authorization." The White House opposed the measure, arguing it ignores the president's Article II authority and risks "operational paralysis in a crisis, while emboldening the Iranian regime"; the resolution now sits in the Senate, which has not scheduled a vote. None of this has slowed the fighting: early December 12, the Saudi-led coalition said it intercepted and destroyed two drones and two ballistic missiles the Houthis fired toward Riyadh, while Yemen's army said a Houthi "suicide drone" killed four people at the coastguard headquarters in Aden; separately, the death toll from an earlier coalition strike on a Houthi-run prison climbed to 57, and Yemeni government forces claim 468 Houthi fighters were killed or wounded in a renewed offensive around Taiz. Tehran, meanwhile, dismissed reports that Washington was prepared to send medicine shipments as a "shameful lie," with Iran's Food and Drug Administration spokesman insisting the country relies on domestic production and existing import channels. Diplomatically, talks remain stalled despite Iran submitting a new ceasefire draft to the US via Pakistani and Qatari mediators on December 6, to which Washington has not yet responded.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">288 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">213–208</div>
+          <div class="stat-label">House vote passing fourth Iran war-powers resolution, Dec 10</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">57 killed</div>
+          <div class="stat-label">Updated death toll from strike on Houthi-run prison</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.aljazeera.com/news/liveblog/2026/12/12/iran-war-live-houthi-missiles-target-riyadh-as-yemen-fighting-escalates">Al Jazeera Live Blog — Iran War Live: Houthi Missiles Target Riyadh as Yemen Fighting Escalates</a>
+        <a href="https://www.cbsnews.com/news/house-war-powers-iran-resolution-vote/">CBS News — Another Measure to End Iran War Clears the House After 4 Republicans Vote to Constrain Trump</a>
+        <a href="https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html">CNBC — US Naval Blockade Against Iran Could Trigger Escalation as Tehran Runs Out of Oil Revenue</a>
+        <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/10/china-a-very-good-partner-in-us-campaign-to-isolate-iran-bessent-says">The Star — China a 'Very Good Partner' in US Campaign to Isolate Iran, Bessent Says</a>
+        <a href="https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-12-2026">Khaleej Times — Iran Dismisses Claims of US Offer of Medicine Shipments as 'Shameful Lie'</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>The House's fourth war-powers resolution against Trump's Iran policy now awaits a Senate vote that has not been scheduled — three prior resolutions have not changed US military posture.</li>
+        <li>Iran's December 6 ceasefire draft, sent via Pakistani and Qatari mediators, has received no public response from Washington as of today.</li>
+        <li>Yemen's army says it has repelled several Houthi attempts to storm Taiz city from multiple directions amid the heaviest fighting in that front in weeks.</li>
+        <li>No independently verified update to the core belligerent-side casualty totals below beyond the new Yemen prison-strike toll; wide-ranging aggregator trackers continue to cite overall estimates anywhere from roughly 9,000 to over 18,000 total deaths across all sides depending on methodology.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded</td></tr>
+          <tr><td>Yemen (Houthi-run prison strike)</td><td class="warn">57</td><td>Toll climbing as of Dec 12 (health authorities)</td></tr>
+          <tr><td>Yemen (Houthi offensive, Taiz)</td><td class="warn">468 killed/wounded (combined)</td><td>Yemeni army claim, Dec 11</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures for US, Israel and Iran carried forward from the last officially sourced updates (Pentagon figures as of Dec 4; HRANA/UN figures unchanged since late November) — we only update rows where a new, independently reported figure exists. Aggregator trackers (Wikipedia's "Casualties of the 2026 Iran war," globalmilitary.net) show much wider, conflicting overall ranges — roughly 9,051 to 18,373 killed and 48,775–54,805 injured across all sides — reflecting the difficulty of independent verification inside Iran amid internet blackouts and restricted journalist access.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Saturday, December 12, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Critical NemesIIS .NET/IIS Zero-Day Fuels Mass Ransomware Wave as Principal Financial's Outage Drags Past a Week; Chaos Ransomware Infrastructure Dismantled
+        <span class="badge badge-red">ACTIVE EXPLOITATION · MASS RANSOMWARE</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Microsoft's December 8 Patch Tuesday disclosed CVE-2026-142748, dubbed "NemesIIS" — a CVSS 9.8 code-injection flaw allowing unauthenticated remote code execution via a specially crafted HTTP request against the built-in IIS/.NET Framework request pipeline. Because the bug lives in the pipeline itself rather than a specific application, any IIS server with classic ASP.NET enabled is vulnerable out of the box, even serving only a default page. Researchers at WatchTowr reported active exploitation within hours of disclosure; CISA added the flaw to its Known Exploited Vulnerabilities catalog on December 9, and Cynet confirmed attackers are using it to deploy Mallox ransomware. More than 2,200 servers across over 2,000 organizations have reportedly been hit so far, with attackers diversifying payloads beyond Mallox. CISA followed up December 10 with CVE-2026-105519 — a related Windows/ASP.NET flaw that can leak a site's web.config and machine key, opening a path to code execution — giving federal agencies until December 13 to patch, alongside KEV additions this week covering Palo Alto PAN-OS (CVE-2026-0342), JetBrains TeamCity (CVE-2026-136858), Fortinet FortiAnalyzer/FortiManager (CVE-2026-147577), and separate confirmed-exploited flaws in F5, Cisco, Linux and Meta software — six KEV additions inside roughly 48 hours. Separately, Principal Financial Group's cyberattack — detected December 2 and confirmed December 6 — has left an estimated 83 million retirement-plan customers locked out of 401(k) access for more than a week, triggering benefits blackout periods at American Express and other large employers; core trading and asset-management functions are running, but retirement-account transactions remain unrestored and Principal says its investigation has found no impact to customer data so far. On the enforcement side, German prosecutors and police, working with Ukrainian authorities, Europol, the FBI, US Homeland Security Investigations, and French and Polish police, announced "Operation Checkmate," which dismantled the Chaos ransomware group's Tor-based leak and extortion infrastructure; 66 coordinated searches across Ukraine led to four arrests (ages 24–34) and the seizure of roughly $370,000 and €20,000 in cash. Chaos, a ransomware-as-a-service operation active since at least February 2025, is linked to more than 670 victims worldwide and an estimated 60-plus associated members across Ukraine, Kazakhstan, Russia and other countries.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">9.8</div>
+          <div class="stat-label">CVSS score of NemesIIS (CVE-2026-142748)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">83M</div>
+          <div class="stat-label">Principal Financial customers affected by ongoing outage</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">2,200+</div>
+          <div class="stat-label">Servers compromised via NemesIIS across 2,000+ organizations</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/">BleepingComputer — Critical NemesIIS Microsoft Flaw Now Widely Exploited in Attacks</a>
+        <a href="https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/">SecurityWeek — Microsoft 'NemesIIS' Vulnerability Exploited Within Hours of Disclosure</a>
+        <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching">CISA — Critical Vulnerabilities Impacting ASP.NET and .NET Framework Require Immediate Patching</a>
+        <a href="https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/">BleepingComputer — Principal Financial Group Cyberattack Forces Systems Offline</a>
+        <a href="https://databreaches.net/2026/12/10/german-police-dismantle-chaos-ransomware-network-in-operation-checkmate-four-arrested-in-ukraine/">DataBreaches.net — German Police Dismantle Chaos Ransomware Network in "Operation Checkmate," Four Arrested in Ukraine</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>CISA's six KEV additions this week span Microsoft, Palo Alto, JetBrains, Fortinet, F5, Cisco, Linux and Meta software — the CVE-2026-105519 Windows/ASP.NET flaw carries a December 13 federal remediation deadline.</li>
+        <li>A flaw in Ledger hardware wallets could let attackers derive a private key once it has signed enough transactions, reportedly affecting Taproot accounts and at least seven other apps.</li>
+        <li>Hackers are infecting Citrix NetScaler devices with a newly identified bootkit, FLASHHILL, designed to survive reboots and security updates.</li>
+        <li>2026 ransomware trackers show the global median ransom payment falling from $1 million to $769,000 even as overall attack volume and leak-site listings stayed near record highs.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Patch NemesIIS (CVE-2026-142748) immediately on every IIS/ASP.NET host — including machines only serving a default page — and restart services per vendor guidance; hunt for webshells and Mallox indicators given exploitation began within hours of disclosure. Apply this week's six KEV patches before the Dec 13 federal deadline on CVE-2026-105519</li>
+            <li>If retirement/benefits administration runs through Principal Financial, confirm with your provider what contingency access exists; review crypto custody exposure if any workflows depend on Ledger devices affected by the Taproot key-derivation flaw</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Principal Financial's week-plus outage is a timely case study for incident-response retainer and business-continuity pitches to clients with benefits-dependent operations; the Chaos takedown is useful material for threat-intel briefings on RaaS ecosystem disruption</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>Ask IT whether every IIS/ASP.NET system is patched against NemesIIS; if your retirement plan runs through Principal Financial, prepare employee communications for continued delays to 401(k) access</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Saturday, December 12, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: OpenAI Ships GPT-6.3 Astra With 24-Hour Autonomy as Anthropic Drops the Waitlist on Claude Duet in 150+ Countries
+        <span class="badge badge-blue">FRONTIER MODEL RACE · AGENTIC PUSH</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        OpenAI released GPT-6.3 Astra on December 11 as its new flagship model in ChatGPT and Codex, rolling out to Plus, Pro, Business, Edu and Enterprise users. The model can work autonomously on a single task for more than 24 hours, processes audio and video directly without needing transcripts or still frames, and runs roughly 25% faster than its predecessor in both standard and fast API modes; OpenAI held API pricing steady at $8 per million input tokens and $40 per million output tokens while tripling usage limits for Plus, Pro and Business ChatGPT subscribers. Notably, OpenAI again rated the model "Critical" for cybersecurity risk under its internal safety framework — the same tier as its predecessor — even as the company touts clearer communication and context handling; the launch follows what CNBC described as a "lukewarm reception" to OpenAI's previous flagship. One day earlier, Anthropic took Claude Duet out of research preview, opening its proactive personal/work agent — which monitors connected tools such as email and calendars throughout the day and can pick up tasks without a new prompt — to Pro, Max, Ultra and Team subscribers in more than 150 countries without a waitlist, on iPhone, Android, Mac and the web; Duet inherits a user's existing memory, skills and connected apps, though it remains unavailable in the EEA, UK and Switzerland. Google pushed further into enterprise agents the same week: Gemini Minis (December 9) ships specialized, admin-controlled agents inside a new Gemini Workspace agent that integrates with Microsoft 365, Salesforce, Slack, Jira and ServiceNow as part of a phased global business rollout, alongside new Gemini Transcribe 1 and Transcribe Live 1 models covering 93 languages and up to eight-hour recordings, plus a 30-day pilot letting Google AI Ultra subscribers use Gemini 4 inside seven third-party coding tools (Amp, Vercel's fx, Hermes Agent, omp, OpenClaw, OpenCode and Pi). Microsoft AI chief Mustafa Suleyman, meanwhile, touted MAI Code 2.1 as delivering GPT-class coding performance at roughly a tenth of the cost. The releases land just over a week after Nvidia CEO Jensen Huang's December 3 public Senate Banking Committee testimony, in which he acknowledged for the first time that chip smuggling into China has been taking place, while denying Nvidia knowingly sold restricted chips to companies it believed were diverting them.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">24+ hrs</div>
+          <div class="stat-label">Autonomous task runtime claimed for GPT-6.3 Astra</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">150+</div>
+          <div class="stat-label">Countries where Claude Duet is now available (minus EEA/UK/Switzerland)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#bc8cff;">93</div>
+          <div class="stat-label">Languages covered by Google's new Gemini Transcribe models</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/">MacRumors — OpenAI Launches GPT-6.3 Astra as New ChatGPT Flagship</a>
+        <a href="https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode/">The Decoder — OpenAI Launches GPT-6.3 Astra With Direct Audio-Video Processing and a Day-Long Persistent Mode</a>
+        <a href="https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html">CNBC — OpenAI Announces GPT-6.3 Astra After Lukewarm Reception to Its Previous Model</a>
+        <a href="https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/">The Decoder — Anthropic Officially Launches Claude Duet in More Than 150 Countries Without a Waitlist</a>
+        <a href="https://thestar.com.my/tech/tech-news/2026/12/11/google-takes-its-gemini-ai-agent-to-the-office">The Star — Google Takes Its Gemini AI Agent to the Office</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Naver has reportedly finalized "Bird" as the name of its personal AI agent and is preparing a standalone app release as early as next week.</li>
+        <li>Jensen Huang's December 3 admission that chip smuggling to China has occurred continues to shape the export-control debate in Congress, even as the news cycle has moved on to model launches.</li>
+        <li>Three major labs — OpenAI, Anthropic and Google — all shipped flagship agent or model updates within roughly 48 hours of each other this week, intensifying the always-on-agent race.</li>
+        <li>Microsoft's MAI Code 2.1 price/performance claims add pressure on coding-assistant pricing across the market.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>GPT-6.3 Astra's "Critical" cybersecurity-risk rating and 24-hour autonomous mode, alongside always-on agents like Claude Duet and Google's Workspace agent that get standing access to email and calendars, both raise the bar for AI-assisted exploit development and social engineering — revisit monitoring and access scoping before broad rollout</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>The simultaneous OpenAI/Anthropic/Google agent launches create an immediate "which agent platform" advisory opportunity; export-control compliance work remains live following Huang's Senate admission</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>Evaluate whether GPT-6.3 Astra's pricing/performance or Claude Duet's always-on model changes your AI vendor roadmap this quarter, and benchmark Microsoft's MAI Code 2.1 cost claims against current coding-assistant spend</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Saturday, December 12, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
