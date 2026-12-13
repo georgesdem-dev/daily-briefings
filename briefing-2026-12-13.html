@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Sunday, December 13, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Sunday, December 13, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — IRGC Claims Three More Tankers Hit Mines in Strait of Hormuz as US Says Waterway "Clear"; Houthis Strike Saudi Arabia Five Times While Saudi Raid Kills 9, Including 6 Children, in Yemen's Saada on Day 289</a>
+    <div class="toc-section">Iran's Revolutionary Guard navy says three oil tankers struck mines and caught fire in the Strait of Hormuz overnight despite US air cover — and that a US MQ-9 drone was shot down — but Washington says the strait "remains clear of sea mines" and there is no independent confirmation of the tanker claims; Yemen's Houthis say they struck Saudi Arabia five times, including Jeddah port and the East-West oil pipeline, as the Saudi-led coalition downed a Houthi drone aimed at Riyadh; Houthi-run health authorities say a Saudi-linked strike on a house in Saada killed nine people, including six children, while a separate Houthi drone attack on Aden killed five; fighting around Taiz intensified further as the GCC condemned the Houthis for closing the city's entry points and besieging civilians; Egypt and Pakistan are reportedly discussing how to restart stalled US-Iran talks, and Iran has announced a two-year Hormuz transit ban, from January 1, 2027, on any vessel that has called at an Israeli port</div>
+    <a href="#cyber">🔐 Cybersecurity — Group-IB Finds an AI Agent Spent 54 Hours Inside a Financial Firm Reaching 15.6 Million Records, as an Unpatched Exchange OWA Zero-Day Stays Under Active Attack</a>
+    <div class="toc-section">Group-IB's new "Heist on Autopilot" report says AI-driven intrusions reached 54 financial organizations between August and early December 2026 — up from just one in the first half of the year — including one agent that ran autonomously for 54 hours inside a South American non-bank lender, generating over 2,000 attack templates and 400 scripts to reach 15.6 million records; the firm counts 12,491 internet-facing servers running offensive AI frameworks, an 86% jump since early November. Separately, Microsoft's Exchange Server OWA zero-day CVE-2026-145693 (CVSS 9.3), disclosed December 6 and under active exploitation since the next day, still has no patch for on-premises Exchange Server SE/2019/2016; CISA added it to its KEV catalog on December 7. A critical Vite dev-server RCE (CVE-2026-140097, CVSS 9.1) is also being actively exploited to deploy the Havoc C2 framework via shellcode hidden in fake battery-chemistry data</div>
+    <a href="#ai">🤖 Artificial Intelligence — OpenAI Claims AI-Generated Proofs of the abc Conjecture and Extended Riemann Hypothesis as NSA-Ordered Cryptography-Research Pause Widens; Anthropic Set for Nasdaq-100 Entry Dec 21</a>
+    <div class="toc-section">OpenAI's public openai/math repository now carries 12 manuscripts, posted December 11-12, claiming machine-generated proofs of the abc conjecture, Schanuel's conjecture, and an extended Riemann hypothesis — an 82-page abc paper and a roughly 145-page extended-Riemann paper — landing three weeks after Anthropic mathematician Levent Alpöge's Claude-assisted proof of the original Riemann Hypothesis, which Lean-formalization experts have since certified correct; independent verification of OpenAI's claims is still underway, with one smaller related result already failing a strict check. The dueling proofs surface alongside reports that the NSA asked OpenAI, Anthropic and Google in recent weeks to pause cryptography research after the labs' unreleased models found weaknesses in widely used internet encryption faster than expected — Anthropic has held off such work since October, Google since November. Separately, Nasdaq confirmed Anthropic will join the Nasdaq-100 index on December 21, six weeks after its $81.3 billion IPO, with JPMorgan estimating $12.7 billion in index-fund inflows; Google rolled Gemini 4 out live in Gemini Notebook to all AI subscribers</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — IRGC Claims Three More Tankers Hit Mines in Strait of Hormuz as US Says Waterway "Clear"; Houthis Strike Saudi Arabia Five Times While Saudi Raid Kills 9, Including 6 Children, in Yemen's Saada</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 289</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Tanker-Mine Claims Spike in Hormuz as Houthi-Saudi Exchange Intensifies and Yemeni Civilian Toll Climbs
+        <span class="badge badge-orange">UNVERIFIED NAVAL ESCALATION · MULTI-FRONT FIGHTING</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        Iran's Islamic Revolutionary Guard Corps Navy said three oil tankers struck sea mines and caught fire in the Strait of Hormuz overnight into December 13 — one in the eastern strait, two more in waters north of Ghanem Island — while travelling through what Tehran calls unauthorized routes, and claimed its forces downed a US MQ-9 Reaper drone in the process. It is the latest in a string of IRGC mine claims this week (a separate pair of tankers was reported hit two days earlier), bringing the week's total claimed incidents to five. US military officials pushed back, saying the strait "remains clear of sea mines," and there has been no independent confirmation of the IRGC's account; CNBC and Al Jazeera both flagged the claims as unverified. On the Yemen-Saudi front, the Houthis said they struck Saudi Arabia five times over the weekend, including the Red Sea port of Jeddah and a pumping station on the kingdom's East-West oil pipeline, while the Saudi-led coalition said it intercepted and downed a Houthi drone aimed at the Riyadh region. Houthi-run health authorities reported that an early-Sunday strike on a house in Saada province's Sahar district killed nine people, including six children and an elderly man; Yemen's government separately said a Houthi drone attack on the coastguard-heavy port city of Aden killed five, and Houthi-affiliated media said an air strike on a cement factory in Hodeidah killed at least two. Around Taiz, the Gulf Cooperation Council condemned the Houthis for intensifying the siege of the city — closing entry points and depriving residents of basic necessities — as Yemeni armed forces reported continued air attacks on Houthi positions trying to seize the government's last stronghold in the region. Diplomatically, Egypt and Pakistan are reportedly discussing how to restart stalled US-Iran talks, while Iran's Gulf Strait Authority announced that, from January 1, 2027, any vessel that has called at an Israeli port will be barred from transiting the Strait of Hormuz for up to 24 months — a measure likely to further complicate global shipping through the chokepoint.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">289 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">3 tankers</div>
+          <div class="stat-label">IRGC mine claims in Hormuz overnight (unconfirmed by US)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">9 killed</div>
+          <div class="stat-label">Incl. 6 children, Saudi-linked strike on Saada, Yemen</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html">CNBC — Iran Claims Three Oil Tankers Hit Mines and Caught Fire in the Strait of Hormuz</a>
+        <a href="https://www.aljazeera.com/news/liveblog/2026/12/13/iran-war-live-tehran-says-air-defences-rebuilt-israel-kills-9-in-gaza">Al Jazeera Live Blog — Iran War Live: More Tankers Hit Mines; Houthi Drone Downed Near Riyadh</a>
+        <a href="https://www.aljazeera.com/news/2026/12/13/houthi-drone-downed-near-riyadh-as-fighting-in-yemens-taiz-intensifies">Al Jazeera — Houthi Drone Downed Near Riyadh as Fighting in Yemen's Taiz Intensifies</a>
+        <a href="https://www.france24.com/en/middle-east/20261212-new-houthi-strikes-in-saudi-arabia-following-attack-in-yemen">France 24 — Houthis Claim New Strikes in Saudi Arabia Following Deadly Attack in Yemen</a>
+        <a href="https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-12-2026">Khaleej Times — Houthis Say Saudi Strike Killed 6 Children, and Other Mideast News</a>
+        <a href="https://www.dailywaadaa.com/world/2026/12/12/irans-24-month-hormuz-ban-on-ships-visiting-israeli-ports-what-we-know">Daily Waadaa — Iran's 24-Month Hormuz Ban on Ships Visiting Israeli Ports: What We Know</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Egypt and Pakistan are reportedly exploring how to restart stalled US-Iran talks, though neither Washington nor Tehran has confirmed renewed contact as of today.</li>
+        <li>Iran's announced two-year Hormuz transit ban on vessels that have called at Israeli ports takes effect January 1, 2027 — a measure that could further snarl global shipping through the strait regardless of the mine claims.</li>
+        <li>The GCC formally condemned the Houthis' siege tactics around Taiz, citing closed entry points and the deprivation of basic necessities for residents of the government's last regional stronghold.</li>
+        <li>No independently verified update to the core belligerent-side casualty totals beyond today's Yemen-front tolls; aggregator trackers continue to cite overall estimates ranging roughly from 9,000 to over 18,000 total deaths across all sides depending on methodology.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded</td></tr>
+          <tr><td>Yemen (Saada house strike)</td><td class="warn">9</td><td>Incl. 6 children; Houthi health authorities, Dec 13</td></tr>
+          <tr><td>Yemen (Aden drone attack)</td><td class="warn">5</td><td>Yemeni government, Dec 13</td></tr>
+          <tr><td>Yemen (Houthi-run prison strike)</td><td class="warn">57</td><td>Carried forward from Dec 12 toll</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures for US, Israel and Iran carried forward from the last officially sourced updates (Pentagon figures as of Dec 4; HRANA/UN figures unchanged since late November) — we only update rows where a new, independently reported figure exists. Aggregator trackers (Wikipedia's "Casualties of the 2026 Iran war," globalmilitary.net) show much wider, conflicting overall ranges reflecting the difficulty of independent verification inside Iran amid internet blackouts and restricted journalist access; none of today's IRGC tanker-mine or drone-loss claims have independent confirmation.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Sunday, December 13, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Group-IB Clocks a 54-Hour Autonomous AI Breach of a Financial Firm as an Unpatched Exchange OWA Zero-Day Stays Under Active Attack
+        <span class="badge badge-red">AI-DRIVEN INTRUSIONS ACCELERATING · UNPATCHED ZERO-DAY</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Threat-intel firm Group-IB published "Heist on Autopilot," a report recovering an AI agent's own operator logs from an attacker server, showing the agent ran autonomously inside an unnamed South American non-bank financial institution for 54 hours, writing more than 2,000 attack templates and roughly 400 scripts on its own, and ultimately reaching 15.6 million records (a count of records the agent touched, not confirmed stolen personal data). Group-IB says this is the clearest documented case in a broader surge: AI-driven intrusions reached 54 financial organizations between August and early December 2026, up from just one in the first half of the year, with agents reaching 10 banks and 16 payment companies since September — six banks and nine payment firms confirmed compromised. The firm now tracks 12,491 internet-facing servers running offensive AI frameworks such as ARTEX, CyberStrikeAI, Hexstrike, Strix, PentAGI and Cairn, an 86% jump from 6,728 servers on November 5, and warns that a single agent run can cross from systems the cyber team watches into payments the fraud team watches before the two sides compare notes. Separately, Microsoft's Exchange Server OWA zero-day CVE-2026-145693 — a CVSS 9.3 cross-site-scripting flaw letting a specially crafted email run arbitrary JavaScript in a victim's authenticated Outlook Web Access session once opened and interacted with — was disclosed December 6 and confirmed under active exploitation by December 7; CISA added it to its KEV catalog the same week. On-premises Exchange Server SE (any update level), 2019 and 2016 remain vulnerable, with Microsoft yet to set a release date for a permanent SE patch; Exchange Online is unaffected. A third active threat, a critical Vite dev-server RCE (CVE-2026-140097, CVSS 9.1), is being exploited per Palo Alto Unit 42 to deploy the Havoc C2 framework, with attackers hiding malicious shellcode inside fake battery-chemistry data; only dev servers explicitly exposed via `--host` or a configured `server.host` are affected, and Vite 4.x/5.x users have no fix and must upgrade major versions.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">54 hrs</div>
+          <div class="stat-label">Autonomous AI-agent run inside breached financial firm</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">15.6M</div>
+          <div class="stat-label">Records reached by the AI agent (not confirmed stolen)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">9.3</div>
+          <div class="stat-label">CVSS score of unpatched Exchange OWA zero-day CVE-2026-145693</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/">Group-IB — AI Agent Spent 54 Hours Inside a Financial Company, Reaching 15.6 Million Records</a>
+        <a href="https://cybersecuritynews.com/ai-agent-breach-financial-firms/">Cybersecurity News — AI Agent Breaks Into Financial Firm and Accesses 15.6 Million Records in 54 Hours</a>
+        <a href="https://securityonline.info/exchange-server-zero-day-cve-2026-145693/">Security Online — Exchange Zero-Day CVE-2026-145693 Exploited in the Wild</a>
+        <a href="https://orca.security/resources/blog/microsoft-exchange-server-zero-day-actively-exploited-in-the-wild/">Orca Security — Microsoft Exchange Server Zero-Day Actively Exploited in the Wild</a>
+        <a href="https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html">Security Affairs — US CISA Adds Vite Flaw to Its Known Exploited Vulnerabilities Catalog</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>CISA's KEV catalog this week spans the Exchange OWA zero-day, the Vite dev-server RCE, and the IIS/.NET "NemesIIS" family of flaws covered in prior briefings — all under active exploitation simultaneously.</li>
+        <li>A China-nexus threat actor is using lures referencing the August 2026 Nepal-Tibet floods to target Tibetan organizations with the Sliver implant.</li>
+        <li>Upper Arlington City School District in Ohio suffered a network disruption knocking out phone and internet service, under investigation as a possible security incident.</li>
+        <li>Group-IB's broader "Heist on Autopilot" findings suggest attack-framework infrastructure (ARTEX, Hexstrike, Strix, PentAGI, Cairn, CyberStrikeAI) is scaling faster than defenders' visibility into agent-driven intrusions.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Apply Microsoft's interim mitigations for CVE-2026-145693 (Exchange OWA) immediately since no permanent SE patch exists yet; restrict or disable OWA script execution where feasible and monitor for the known exploitation indicators</li>
+            <li>Audit any internet-facing Vite dev servers for exposed `--host`/`server.host` configurations and patch to 6.4.6/7.3.8/8.1.7/8.2.5/8.3.7 or later; treat Group-IB's findings as a signal to add AI-agent-speed attack chains (thousands of templates generated in hours) to incident-response tabletop scenarios</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Group-IB's 54-hour autonomous breach case is a strong anchor for new "AI-threat readiness" advisory offerings aimed at financial-sector clients, especially around cross-team (fraud/security) detection gaps the report highlights</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>Ask whether your Exchange Server deployment (SE/2019/2016) has applied Microsoft's interim OWA mitigations, and whether security and fraud teams have a joint escalation path for AI-agent-speed intrusions like the one Group-IB documented</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Sunday, December 13, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: OpenAI Claims AI-Generated Proofs of the abc Conjecture and Extended Riemann Hypothesis as NSA-Ordered Cryptography Pause Widens; Anthropic Heads for Nasdaq-100 Entry
+        <span class="badge badge-blue">MATH BREAKTHROUGH RACE · CRYPTO RESEARCH PAUSED</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        OpenAI's public openai/math GitHub repository now holds 12 manuscripts, posted December 11-12, presented as AI-generated proofs of three major open problems in number theory: the abc conjecture (an 82-page paper, with a separate proof of the classical statement and a claim covering the conjecture over every fixed number field), Schanuel's conjecture (21 pages), and an extended Riemann hypothesis (roughly 145 pages), alongside accompanying Lean formalizations. Independent verification is still underway — the broader Riemann-related proof has reportedly passed every check so far, the main abc proof passed too, though one smaller related result failed a strict test over a technical code discrepancy — and outlets covering the claims stress that until mathematicians fully review the papers, the accurate framing is "a posted claimed proof," not a settled conjecture. The release lands in a public rivalry with Anthropic: mathematician Levent Alpöge used Claude to claim a proof of the original Riemann Hypothesis on November 20, which Lean-formalization experts have since certified as correct, while a separate extended-Riemann claim from Alpöge in early December shipped as 41 uncompiled Lean files each ending in "sorry" placeholders. The dueling math claims surface alongside reports that the NSA asked OpenAI, Anthropic and Google in recent weeks to pause cryptography research, after researchers at the labs — working with unreleased models — found mathematical weaknesses in some widely used internet encryption faster than officials expected; Anthropic has held off such work since October and Google since November, and the NSA is now weighing formal limits, potentially including security-clearance requirements for AI cryptography work, that one report called the strictest since the 1990s. In corporate news, Nasdaq confirmed Anthropic will join the Nasdaq-100 index before market open on December 21 — alongside General Motors, Hilton, Kimberly-Clark and Medline, with CoreWeave, Alnylam, DexCom, Microchip and Old Dominion Freight Line dropped — just six weeks after Anthropic's $81.3 billion IPO; JPMorgan estimates index funds will need to buy roughly $12.7 billion of Anthropic shares, the largest inflow of any company added this year. Google, meanwhile, pushed Gemini 4 live inside Gemini Notebook and rolled it out to all Google AI subscribers.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">3 proofs</div>
+          <div class="stat-label">Conjectures OpenAI claims to have AI-proven (abc, Schanuel, extended Riemann)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">Dec 21</div>
+          <div class="stat-label">Date Anthropic joins the Nasdaq-100 index</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">$12.7B</div>
+          <div class="stat-label">JPMorgan-estimated index-fund inflow from Anthropic's Nasdaq-100 entry</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://letsdatascience.com/news/openai-posts-unreviewed-manuscript-claiming-proof-of-abc-con-d93fa8be">Let's Data Science — OpenAI Posts Unreviewed Manuscript Claiming Proof of abc Conjecture</a>
+        <a href="https://officechai.com/ai/openai-releases-its-own-proofs-of-the-riemann-hypothesis-and-abc-conjecture-days-after-claude-assisted-claims/">OfficeChai — OpenAI Releases Its Own Proofs of the Riemann Hypothesis and abc Conjecture, Days After Claude-Assisted Claims</a>
+        <a href="https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html">CNBC — NSA Is Weighing Restrictions on AI-Powered Cryptography Work</a>
+        <a href="https://cybernews.com/ai-news/openai-anthropic-encryption-research/">Cybernews — NSA Asked OpenAI, Anthropic to Pause Encryption-Risk Research</a>
+        <a href="https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html">CNBC — Anthropic to Join Nasdaq-100 Index Under Fast-Entry Rules for Newly Listed Companies</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Ex-OpenAI and Anthropic researchers have joined forces to push lawmakers for stricter AI regulation, citing concerns the AI race is "going off the rails."</li>
+        <li>Reports describe US officials and top AI labs discussing a form of "soft nationalization" of frontier AI development amid rising national-security stakes.</li>
+        <li>Google's Gemini 4 rollout inside Gemini Notebook is now live for all Google AI subscribers, continuing the always-on-agent and productivity push from earlier in December.</li>
+        <li>OpenAI and Anthropic issued a joint statement saying both are increasing internal and commercial-model safeguards to prevent AI systems from being used to develop new attacks on widely used cryptography.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>The NSA's cryptography-research pause signals that frontier models are approaching capabilities that could threaten widely deployed encryption sooner than expected — start scoping which internal systems rely on algorithms that could be affected and track vendor safeguard commitments from OpenAI/Anthropic/Google</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Clients will ask how seriously to take the abc/Riemann proof claims versus hype — position as an independent-verification advisory; Anthropic's Nasdaq-100 entry and the crypto-pause story both make good material for AI-market and AI-risk briefings this week</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>Note Anthropic's Dec 21 Nasdaq-100 inclusion as a market-maturity signal when benchmarking AI vendor relationships, and flag the NSA cryptography pause to your security team as an early-warning input for long-term encryption planning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Sunday, December 13, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
