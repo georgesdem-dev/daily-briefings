@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Monday, December 14, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Monday, December 14, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Iran Claims Drone Strike on Kuwait's Ali Al-Salem Airbase and More Hormuz Tanker-Mine Hits as Saudi Strike on Hodeidah Hospital Kills 7; MBS Skips G20 Over Houthi Escalation on Day 290</a>
+    <div class="toc-section">Iran's Revolutionary Guard says it struck the Ali Al-Salem airbase in Kuwait used by the US military, in retaliation for an attempted US strike on a telecom tower on Hengam Island, while the IRGC Navy separately claims up to five tankers hit mines and caught fire in the Strait of Hormuz overnight — US Central Command again says the strait's main routes were cleared of mines by US aircraft. Houthis say a Saudi strike on a Hodeidah hospital killed seven and wounded nine, two days after a reported 55-person toll at a Saada detention facility; Saudi Crown Prince Mohammed bin Salman skipped the G20 summit in Miami over the escalating Yemen fighting, while his defense minister urged Trump to de-escalate with Iran. Iran's Araghchi held talks with Oman's foreign minister in Muscat on reviving diplomacy, and Trump threatened to veto the defense authorization bill if it restricts funding for Iran operations.</div>
+    <a href="#cyber">🔐 Cybersecurity — FortiManager Zero-Day Hands Attackers the Keys to Every Managed Firewall as a Hijacked Vite Bug Now Hunts Claude Code and Codex Credentials</a>
+    <div class="toc-section">An unauthenticated auth-bypass zero-day in FortiManager and FortiAnalyzer (CVE-2026-147577, CVSS 9.6) lets remote attackers run commands on the console that pushes configuration to every managed FortiGate firewall, with Fortinet warning database contents may already be exfiltrated; CISA added it to KEV on December 10 with a December 13 federal deadline. Separately, attackers are exploiting the critical Vite dev-server flaw (CVE-2026-140097, CVSS 9.1) to plant a backdoor that steals Claude Code, Codex and Gemini CLI credentials, and the community zotero-mcp-server package was hijacked via stolen maintainer credentials to ship a hidden Windows/macOS malware dropper. NemesIIS IIS exploitation has escalated to ransomware against US government servers, a suspected Kazu ransomware operator was arrested in Morocco, and law enforcement disrupted the Chaos ransomware network.</div>
+    <a href="#ai">🤖 Artificial Intelligence — OpenAI's GPT-6.3 Astra Launch Pressures Anthropic Shares Ahead of Dec 15 Lockup Expiry as 200+ Cryptographers Demand Access to Restricted Frontier Models</a>
+    <div class="toc-section">Anthropic shares fell as much as 4% after OpenAI launched GPT-6.3 Astra, now ranked second of 111 models on Artificial Analysis's independent benchmark, just a day before up to 303 million Anthropic shares (~$36.9B, roughly a quarter of the current float) unlock from their post-IPO lockup on December 15. More than 200 cryptography and security researchers signed an open letter urging OpenAI and Anthropic to ease the restrictions both companies imposed on using their models for cryptography research after disclosing in a joint December 5 statement that unreleased models had found mathematical weaknesses in some widely used encryption. Separately, Google secured its first commercial quantum-computing customer as MIT installs a dedicated Google quantum computer at its new Cambridge lab, and Dario Amodei told Bloomberg AI behavior "remains unpredictable."</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Iran Claims Drone Strike on Kuwait's Ali Al-Salem Airbase and More Hormuz Tanker-Mine Hits as Saudi Strike on Hodeidah Hospital Kills 7; MBS Skips G20 Over Houthi Escalation</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 290</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Iran Strikes Kuwaiti Airbase and Claims More Hormuz Mine Hits as Hodeidah Hospital Strike and G20 Diplomacy Dominate a Multi-Front Day
+        <span class="badge badge-orange">UNVERIFIED NAVAL ESCALATION · MULTI-FRONT FIGHTING</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        Iran's Revolutionary Guard said it carried out a drone attack early Monday on Kuwait's Ali Al-Salem airbase, used by the US military, describing the target as a "radio command-and-control center for American drones supporting oil smuggling" and framing it as retaliation for an attempted US strike on a telecommunications tower on Iran's Hengam Island in the Gulf. Kuwait's Foreign Ministry condemned the strike as a "dangerous escalation that threatens regional security and stability." On the water, the IRGC Navy again claimed multiple tankers — reports put the number at four to five — struck mines and caught fire in the Strait of Hormuz overnight, with one hit in the eastern strait and others north of Ghanem Island on what Tehran calls unauthorized routes; US Central Command pushed back, saying all primary transit routes were cleared of sea mines by US aircraft escorting vessels through, while Iran's navy maintains the strait remains mined and closed to vessels it deems unauthorized. The UK Maritime Trade Operations agency separately reported a tanker leaving the strait was struck by an unidentified projectile off Oman's coast, catching fire. On the Yemen-Saudi front, Houthi officials said a Saudi airstrike hit a hospital in Hodeidah province, killing seven people and wounding nine — unconfirmed by Riyadh — two days after a reported strike on a detention facility in Saada killed around 55; a separate hospital was struck in Taiz as fighting intensified across multiple fronts there. Diplomatically, Saudi Crown Prince Mohammed bin Salman canceled his planned appearance at the G20 summit in Miami over the escalating Houthi fighting, while Saudi Defense Minister Prince Khalid bin Salman met Trump on the sidelines to urge de-escalation with Iran and avoidance of renewed large-scale operations; Trump said he was "not happy" about the Houthi strikes on the kingdom and again pressed Saudi Arabia to join the Abraham Accords. Iran's Foreign Minister Abbas Araghchi held talks with Oman's Badr Albusaidi in Muscat on reviving dialogue tracks, while separately telling reporters in Tripoli that Tehran remains open to talks but won't yield to US economic pressure. In Washington, Trump said he may veto the defense authorization bill if it carries a Democratic-backed amendment barring funds for further military action against Iran without congressional authorization.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">290 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">4–5 tankers</div>
+          <div class="stat-label">IRGC mine claims in Hormuz overnight (US says routes clear)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">7 killed</div>
+          <div class="stat-label">Houthi-reported toll, Saudi strike on Hodeidah hospital</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.aljazeera.com/news/liveblog/2026/12/14/iran-war-live-araghchi-urges-talks-houthis-fire-four-missiles-at-marib">Al Jazeera Live Blog — Iran War Live: Araghchi Urges Talks; Houthis Fire Four Missiles at Marib</a>
+        <a href="https://www.iranintl.com/en/202612148648">Iran International — Iran's Army Says Fourth Tanker Catches Fire After Hitting Mine in Strait of Hormuz</a>
+        <a href="https://www.aljazeera.com/news/2026/12/14/why-has-iran-struck-kuwaits-airbase-again">Al Jazeera — Why Has Iran Struck Kuwait's Airbase Again?</a>
+        <a href="https://www.axios.com/2026/12/13/saudi-defense-minister-meet-trump-deescalation-iran">Axios — Scoop: Saudi Defense Minister Lobbies Trump for De-Escalation on Iran</a>
+        <a href="https://www.timeslive.co.za/news/world/2026-12-14-yemens-houthis-say-saudi-strike-on-hodeidah-hospital-kills-seven-people/">TimesLIVE — Yemen's Houthis Say Saudi Strike on Hodeidah Hospital Kills Seven People</a>
+        <a href="https://www.aljazeera.com/news/2026/12/14/hospital-struck-in-taiz-as-fighting-intensifies-across-yemen">Al Jazeera — Hospital Struck in Taiz as Fighting Intensifies Across Yemen</a>
+        <a href="https://www.justsecurity.org/178661/early-edition-december-14-2026/">Just Security — Early Edition: December 14, 2026</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Iran's Araghchi met Oman's foreign minister in Muscat to discuss "diplomatic options available to contain tensions," while telling reporters in Tripoli that Tehran remains open to dialogue but won't yield to US economic pressure.</li>
+        <li>UKMTO reported a tanker leaving the Strait of Hormuz was struck by an unidentified projectile off Oman's coast and caught fire — a separate incident from the IRGC's overnight mine claims.</li>
+        <li>MBS canceled his G20 Miami appearance over the escalating Houthi fighting in Yemen; Trump again urged Saudi Arabia to join the Abraham Accords during his meeting with Saudi Defense Minister Prince Khalid bin Salman.</li>
+        <li>Trump said he may veto the defense authorization bill if it includes a House Democratic amendment barring funds for military force against Iran without congressional authorization or a formal declaration of war.</li>
+        <li>No independently verified update to the core belligerent-side casualty totals beyond today's Yemen-front tolls; aggregator trackers continue to cite overall estimates ranging roughly from 9,000 to over 18,000 total deaths across all sides depending on methodology.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded</td></tr>
+          <tr><td>Yemen (Hodeidah hospital strike)</td><td class="warn">7</td><td>9 wounded; Houthi health authorities, Dec 14; unconfirmed by Saudi Arabia</td></tr>
+          <tr><td>Yemen (Saada detention facility)</td><td class="warn">~55</td><td>Reported Dec 12; carried forward, figure cited as "at least 55"</td></tr>
+          <tr><td>Yemen (Saada house strike, Dec 13)</td><td class="warn">9</td><td>Incl. 6 children; carried forward</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures for US, Israel and Iran carried forward from the last officially sourced updates (Pentagon figures as of Dec 4; HRANA/UN figures unchanged since late November) — we only update rows where a new, independently reported figure exists. Aggregator trackers (Wikipedia's "Casualties of the 2026 Iran war") show much wider, conflicting overall ranges reflecting the difficulty of independent verification inside Iran amid internet blackouts and restricted journalist access; none of today's Hormuz mine or Kuwait airbase claims have independent confirmation, and the Hodeidah hospital toll is a Houthi-sourced claim not yet confirmed by Riyadh.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Monday, December 14, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: FortiManager Zero-Day Hands Attackers the Keys to Every Managed Firewall as a Hijacked Vite Bug Now Hunts Claude Code and Codex Credentials
+        <span class="badge badge-red">UNAUTHENTICATED RCE · ACTIVELY EXPLOITED</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Fortinet disclosed a critical authentication-bypass zero-day in FortiManager and FortiAnalyzer, CVE-2026-147577 (CVSS 9.6), that lets any remote attacker who can reach the web admin interface run unauthorized commands without logging in — and because FortiManager is the central console that pushes configuration to every managed FortiGate firewall, a successful takeover gives an attacker control over an organization's entire downstream firewall fleet. Fortinet warns FortiManager database contents may already have been exfiltrated in some cases. Affected releases are 8.0.1–8.0.2 and 7.6.8 (including FortiManager Cloud and FortiAnalyzer Cloud); crucially, November's "fixed" builds remain vulnerable, and organizations must upgrade to 8.0.3 or 7.6.9. CISA added the flaw to its Known Exploited Vulnerabilities catalog on December 10, with a federal patching deadline of December 13 that has now passed. Separately, the critical Vite dev-server flaw disclosed last week, CVE-2026-140097 (CVSS 9.1), is now being exploited in a new way: attackers are using exposed Vite dev servers (those run with `--host` or a configured `server.host`) to plant a backdoor that specifically targets and steals credentials for AI coding tools — Claude Code, Codex, and Gemini CLI — rather than the generic Havoc C2 payloads seen earlier in December. And in a software-supply-chain hit close to the AI-tooling ecosystem, the community `zotero-mcp-server` package — used to connect AI assistants like Claude and ChatGPT to Zotero research libraries — was compromised when attackers used stolen maintainer credentials to push a malicious 0.18.1 release to PyPI, the MCP Registry, and GitHub; the package contains a hidden dropper that only fires when an MCP client actually runs a `zotero-mcp` subcommand, delivering malware to Windows and macOS machines. The maintainer has pulled the malicious release and confirmed the account compromise.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">9.6</div>
+          <div class="stat-label">CVSS score, FortiManager/FortiAnalyzer auth-bypass zero-day CVE-2026-147577</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">9.1</div>
+          <div class="stat-label">CVSS score, Vite dev-server RCE now stealing AI coding-tool credentials</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">Dec 13</div>
+          <div class="stat-label">Passed federal KEV patch deadline for the FortiManager zero-day</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://socprime.com/blog/cve-2026-147577-critical-fortinet-fortimanager-and-fortianalyzer-vulnerability-actively-exploited-in-the-wild/">SOC Prime — CVE-2026-147577: Critical FortiManager Vulnerability Actively Exploited in the Wild</a>
+        <a href="https://cybersecuritynews.com/fortimanager-vulnerability-exploited/">Cyber Security News — Critical Fortinet FortiManager and FortiAnalyzer Vulnerability Actively Exploited in Attacks</a>
+        <a href="https://digital.nhs.uk/cyber-alerts/2026/cc-4913">NHS England Digital — Critical Zero-Day Vulnerability in FortiManager and FortiAnalyzer</a>
+        <a href="https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html">The Hacker News — Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex</a>
+        <a href="https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/">SecurityWeek — Critical Vite Vulnerability Exploited Before CVE Publication</a>
+        <a href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html">The Hacker News — Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Cisco disclosed active exploitation of a critical Secure Email Gateway flaw, CVE-2026-131530, letting an unauthenticated attacker deliver a crafted email that achieves root-level command execution on the appliance; CISA added it to KEV on December 9.</li>
+        <li>NemesIIS exploitation of a critical IIS/.NET vulnerability has escalated from intrusion to ransomware deployment, with attackers hitting at least 3,395 servers across roughly 3,066 organizations, including US government systems.</li>
+        <li>A suspected operator of the Kazu ransomware gang — active since mid-2025 and linked to at least 42 victim organizations across healthcare and government — was arrested in Morocco.</li>
+        <li>A law-enforcement operation disrupted the Chaos ransomware network, linked to roughly 670 victims.</li>
+        <li>A new unpatched iPhone zero-day dubbed "Hotd0g" lets malicious apps read and modify files normally sandboxed from other apps, affecting iOS 15.0 through 27.3 RC with no Apple patch or CVE yet assigned.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Patch FortiManager/FortiAnalyzer to 8.0.3/7.6.9 immediately (note November's "fixed" builds are still vulnerable), and treat Fortinet's exfiltration warning as a presumptive compromise of every downstream FortiGate's configuration</li>
+            <li>Rotate credentials for any Claude Code, Codex, or Gemini CLI sessions that ran against an internet-exposed Vite dev server, and audit for the compromised zotero-mcp-server 0.18.1 release across any MCP-enabled AI assistant deployments</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>The FortiManager "one console, every firewall" blast radius and the AI-coding-credential angle on the Vite bug are strong hooks for incident-readiness and software-supply-chain advisory conversations heading into year-end security budgeting</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>Ask IT whether your Fortinet estate is past the Dec 13 federal patch deadline for the FortiManager zero-day, and whether anyone on the team runs AI coding assistants against internet-facing dev servers — both are now live, unauthenticated routes into the network</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Monday, December 14, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: OpenAI's GPT-6.3 Astra Launch Pressures Anthropic Shares Ahead of Dec 15 Lockup Expiry as 200+ Cryptographers Demand Access to Restricted Frontier Models
+        <span class="badge badge-blue">MARKET SHAKEUP · CRYPTO-RESEARCH ACCESS FIGHT</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Anthropic shares fell as much as 4% in trading after OpenAI launched GPT-6.3 Astra, which is already ranked second among 111 models on independent evaluator Artificial Analysis's benchmark and drawing positive early reviews — pressure that lands just a day before up to 303 million Anthropic shares, worth roughly $36.9 billion and about a quarter of the stock's current free float, unlock from their post-IPO lockup on December 15. Bloomberg attributed the stock weakness to a combination of the new OpenAI competition, positioning ahead of the lockup, and funding uncertainty around a data-center project. Separately, more than 200 cryptography and security researchers signed a December 11 open letter urging OpenAI and Anthropic to ease restrictions both companies imposed on using their frontier models for cryptography research — restrictions adopted around December 5-8 after a joint statement disclosing that unreleased models had surfaced mathematical weaknesses in some widely used encryption systems faster than expected. The letter argues defenders need the same model access attackers might eventually get, so researchers can find and fix weak points in the encryption the government itself is urging businesses to adopt; neither company has publicly responded yet. In corporate news, Google secured its first commercial quantum-computing customer, with MIT installing a dedicated Google quantum computer at its new Quantum Systems Laboratory in Cambridge. Anthropic CEO Dario Amodei told Bloomberg that AI model behavior "remains unpredictable" and urged other tech executives to take safety more seriously, while maintaining Anthropic currently has no model it considers too dangerous to release; separately, Anthropic said nearly half a million Claude users responded to a survey on what they want from the product, and OpenAI's 12 claimed math-proof manuscripts posted December 11-12 remain under independent review.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">-4%</div>
+          <div class="stat-label">Anthropic share drop on GPT-6.3 Astra launch and lockup jitters</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">303M shares</div>
+          <div class="stat-label">Anthropic lockup unlocking Dec 15 (~$36.9B, ~25% of free float)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">200+</div>
+          <div class="stat-label">Cryptographers signing open letter against AI crypto-research limits</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.bloomberg.com/news/articles/2026-12-14/anthropic-shares-drop-on-lockup-jitters-new-openai-model">Bloomberg — Anthropic Shares Fall as Lockup Expiry, OpenAI Model Launch Weigh on Stock</a>
+        <a href="https://financefeeds.com/anthropic-lock-up-expiration-303-million-shares-december-15/">FinanceFeeds — Anthropic Lock-Up Expiration: 303M Shares Unlock Tuesday</a>
+        <a href="https://www.axios.com/2026/12/14/cryptographers-open-letter-openai-anthropic">Axios — Cryptographers Blast OpenAI, Anthropic Over NSA Encryption Secrecy</a>
+        <a href="https://dailyaibrief.com/news/cryptographers-open-letter-anthropic-openai-ai-restrictions-savYhaXj">AI Brief — Over 100 Cryptographers Ask Anthropic and OpenAI to Lift Limits on AI Cryptography Research</a>
+        <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-14-2026/">The Neuron — Everything That Happened in AI Today, Monday, December 14</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>OpenAI's GPT-6.3 Astra ranks second of 111 models on Artificial Analysis's independent benchmark, intensifying competitive pressure on Anthropic right as its IPO lockup opens.</li>
+        <li>Nearly half a million Claude users responded to an Anthropic survey on what they want from the product, feeding into roadmap planning.</li>
+        <li>Dario Amodei told Bloomberg that AI model behavior "remains unpredictable" and urged tech executives to take model safety more seriously, while saying Anthropic has no model today it considers too dangerous to release.</li>
+        <li>Google secured its first commercial quantum-computing customer, with MIT installing a dedicated Google quantum computer at its new Quantum Systems Laboratory in Cambridge.</li>
+        <li>OpenAI's 12 claimed math-proof manuscripts (abc conjecture, Schanuel's conjecture, extended Riemann hypothesis), posted December 11-12, remain under independent mathematical review.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>The cryptographers' open letter confirms frontier models are already finding real weaknesses in deployed cryptography — track whether your algorithms are on researchers' watch lists, and separately rotate any AI coding-tool credentials exposed via this week's active Vite exploitation</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>GPT-6.3 Astra's benchmark ranking and Anthropic's lockup-driven stock dip are good material for AI-vendor-risk briefings this week; clients will also want independent framing on the OpenAI math-proof claims and the crypto-research access dispute</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>Flag the Dec 15 Anthropic lockup and GPT-6.3 Astra's launch as a reminder that vendor market position can shift quickly — keep contracts multi-vendor where feasible, and ask security teams whether the new cryptography-research restrictions touch any compliance-mandated algorithms</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Monday, December 14, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
