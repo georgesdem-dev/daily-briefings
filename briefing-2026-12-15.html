@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Tuesday, December 15, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Tuesday, December 15, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Rezaei Orders Forces to Break US Naval Blockade and Strike Warships as More Tankers Hit Mines in Hormuz and Saudi Arabia Intercepts a Houthi Missile Over Riyadh on Day 291</a>
+    <div class="toc-section">Iran's top security official, Mohsen Rezaei, says Tehran has ordered its armed forces to end the US naval blockade of Iranian ports and to strike "any location" used by the US or Israel to attack Iran, after the IRGC reported two more oil tankers caught fire overnight after striking mines near the Strait of Hormuz — the third such mine-strike episode in a matter of days, following five tankers on Sunday and eight on Monday — claims US Central Command again flatly denies, saying no ship has ever hit a mine in the strait's cleared transit lanes. Saudi Arabia intercepted a missile and three drones fired toward Riyadh by the Houthis, while a Houthi-reported airstrike in Taiz killed a man and three children and wounded nine. Saudi Crown Prince Mohammed bin Salman used the G20 summit in Miami to call on world leaders to secure freedom of navigation through Hormuz, calling the strait "a fundamental pillar of the international and world economy." Iran reiterated seven conditions — including an end to the naval blockade, lifted sanctions and compensation for damages — that the US must meet before Tehran will agree to reopen the strait.</div>
+    <a href="#cyber">🔐 Cybersecurity — NemesIIS Worm Automates Ransomware Deployment Against IIS Servers as Microsoft's December Patch Tuesday Fixes 1,541 Flaws and Four Zero-Days</a>
+    <div class="toc-section">Attackers are now using self-spreading malware to scan the internet for and automatically exploit the critical NemesIIS flaw (CVE-2026-142748, CVSS 9.8) in unpatched Microsoft IIS/.NET servers, with Sophos confirming "Sorry" ransomware deployments against dozens of organizations even after Microsoft's December 8 fix — because stolen ASP.NET machine keys let attackers back in regardless of patch status. Microsoft's December Patch Tuesday separately fixed a record 1,541 vulnerabilities, including four zero-days: two already under active attack (an Azure API Management Classic flaw and an on-premises Exchange Server bug) and two publicly disclosed but not yet exploited. A 13-country law-enforcement operation coordinated by Europol disrupted over 300 servers and domains used by the Akira ransomware gang and arrested a suspected bulletproof-hosting operator in Romania, though Akira's leak site reportedly stayed online.</div>
+    <a href="#ai">🤖 Artificial Intelligence — Anthropic Shares Jump as First IPO Lockup Frees 303 Million Shares Without a Selloff While OpenAI Launches Skydive for Real-Time Mac Control</a>
+    <div class="toc-section">Anthropic's stock climbed as much as 9.6% on the day its first post-IPO lockup released up to 303 million shares (worth roughly $36 billion) for sale, with trading volume well below average — a sign early shareholders largely held rather than sold, even with OpenAI's newly launched GPT-6.3 Astra pressuring competitive sentiment. Nasdaq separately confirmed Anthropic will join the Nasdaq-100 index on December 21 under fast-entry rules, with JPMorgan estimating roughly $12.7 billion of index-fund inflows. OpenAI, meanwhile, launched "Skydive," a ChatGPT desktop feature for Mac that streams live video of the screen rather than screenshots so the model can watch and operate software in real time by voice, which OpenAI says responds up to 26 times faster than its existing computer-use tool.</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Rezaei Orders Forces to Break US Naval Blockade and Strike Warships as More Tankers Hit Mines in Hormuz and Saudi Arabia Intercepts a Houthi Missile Over Riyadh</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 291</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Iran Orders Its Forces to Break the US Naval Blockade and Target Warships as More Tankers Burn in Hormuz and Riyadh Fends Off a Houthi Missile
+        <span class="badge badge-orange">UNVERIFIED NAVAL ESCALATION · MULTI-FRONT FIGHTING</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        Mohsen Rezaei, secretary of Iran's Supreme National Security Council, said Tuesday that Tehran has ordered its armed forces to end the US naval blockade of Iranian ports — in place since April and resumed in July — and to strike "any location" used by the United States or Israel to launch attacks against Iran, including targeting US warships that approach beyond a certain distance of Iranian vessels. The announcement came as the IRGC Navy reported two more oil tankers caught fire overnight after striking naval mines in waters north of Oman's Khasab port and east of the Strait of Hormuz — the third such mine-strike episode in a matter of days, after Iran reported five tankers hit on Sunday and eight on Monday. US Central Command again rejected the claims outright, saying "no ships have ever hit sea mines while transiting internationally recognised traffic lanes in the Strait of Hormuz" and that all primary transit routes were cleared by US forces earlier this year and remain clear today. Separately, a tanker operator reported a projectile of unknown origin struck a vessel in the strait, with the crew safe and the ship continuing its voyage. On the Gulf's western shore, Saudi air defenses intercepted a ballistic missile and three drones fired at Riyadh by Yemen's Houthis — the missile before dawn, the drones by late morning — days after a Houthi strike hit a Riyadh skyscraper and wounded 13 people. In Yemen itself, Houthi health authorities said a Tuesday airstrike in Taiz province killed a man and three children and wounded nine more. At the G20 summit in Miami, Saudi Crown Prince Mohammed bin Salman called on world leaders to secure freedom of navigation through Hormuz, describing the strait as "a fundamental pillar of the international and world economy." Iran's government reiterated that Washington must meet seven conditions — including lifting sanctions, ending the naval blockade, releasing frozen Iranian assets and paying compensation for US strikes — before Tehran will agree to reopen the strait to normal transit; with the ceasefire framework defunct since the war resumed, the Islamabad-mediated channel remains the only active diplomatic track.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">291 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">2 tankers</div>
+          <div class="stat-label">Latest IRGC mine-strike claim in Hormuz (US says routes clear)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">1 missile + 3 drones</div>
+          <div class="stat-label">Houthi projectiles intercepted over Riyadh</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei-threatens-to-hit-any-location-used-for-us-attacks">Al Jazeera Live Blog — Iran War Live: Rezaei Threatens to Hit "Any Location" Used for US Attacks</a>
+        <a href="https://www.investing.com/news/commodities-news/iran-says-five-tankers-hit-naval-mines-in-strait-of-hormuz-5084013">Reuters via Investing.com — Iran Says Tankers Hit Naval Mines in Strait of Hormuz</a>
+        <a href="https://www.nation.com.pk/15-Dec-2026/iran-says-2-oil-tankers-hit-sea-mines-catch-fire-near-strait-hormuz">The Nation — Iran Says 2 Oil Tankers Hit Sea Mines, Catch Fire Near Strait of Hormuz</a>
+        <a href="https://abcnews.com/International/wireStory/saudi-arabia-intercepts-houthi-missile-headed-riyadh-mideast-138933086">ABC News — Saudi Arabia Intercepts a Houthi Missile Headed for Riyadh, and Other Mideast News</a>
+        <a href="https://www.usnews.com/news/world/articles/2026-12-15/saudi-arabia-intercepts-a-houthi-missile-headed-for-riyadh-and-other-mideast-news">US News — Saudi Arabia Intercepts Houthi Missile and Drones Headed for Riyadh</a>
+        <a href="https://www.justsecurity.org/178846/early-edition-december-15-2026/">Just Security — Early Edition: December 15, 2026</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Rezaei's order to strike "any location" used for US or Israeli attacks and to target approaching US warships marks a sharper rhetorical escalation than prior blockade-breaking threats, though no US vessel strike has been confirmed.</li>
+        <li>CENTCOM's denial that any ship has hit a mine in Hormuz's cleared lanes is now a daily ritual contradicting three consecutive days of Iranian mine-strike claims (five tankers Sunday, eight Monday, two Tuesday) — independent verification inside the strait remains effectively impossible.</li>
+        <li>MBS's G20 call for guaranteed freedom of navigation in Hormuz is Riyadh's most direct public pressure yet on Washington and Tehran to resolve the blockade standoff.</li>
+        <li>Iran's restated seven conditions for reopening the strait (sanctions relief, end to the blockade, asset release, compensation, among others) show no softening of Tehran's negotiating position as Day 291 closes with the ceasefire framework still defunct.</li>
+        <li>No independently verified update to the core belligerent-side casualty totals beyond today's Taiz toll; aggregator trackers continue to show thousands of deaths and tens of thousands of injuries across Iran, Yemen, Lebanon, Israel and neighboring states, with figures impossible to independently confirm inside Iran.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4; carried forward, no update today)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded; carried forward, no update today</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians; carried forward</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded; carried forward</td></tr>
+          <tr><td>Yemen (Taiz airstrike, Dec 15)</td><td class="warn">4</td><td>incl. 3 children; 9 wounded; Houthi health authorities, unconfirmed by Saudi-led coalition</td></tr>
+          <tr><td>Yemen (Hodeidah hospital strike, Dec 14)</td><td class="warn">7</td><td>9 wounded; carried forward, unconfirmed by Saudi Arabia</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures for US, Israel and Iran carried forward from the last officially sourced updates (Pentagon figures as of Dec 4; HRANA/UN figures unchanged since late November) — we only update rows where a new, independently reported figure exists. Today's Taiz toll is Houthi-sourced and not yet confirmed by the Saudi-led coalition; none of today's Hormuz mine claims or Riyadh intercepts produced independently verified casualty figures. Aggregator trackers (Wikipedia's "Casualties of the 2026 Iran war") show much wider, conflicting overall ranges reflecting the difficulty of independent verification inside Iran amid internet blackouts and restricted journalist access.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Tuesday, December 15, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: NemesIIS Worm Automates Ransomware Deployment Against IIS Servers as Microsoft's December Patch Tuesday Fixes 1,541 Flaws and Four Zero-Days
+        <span class="badge badge-red">SELF-SPREADING EXPLOITATION · RANSOMWARE</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Attackers are now using self-propagating malware to scan the internet for, and automatically exploit, the critical NemesIIS vulnerability (CVE-2026-142748, CVSS 9.8) — an unauthenticated remote-code-execution flaw in ASP.NET on .NET Framework hosted by IIS that Microsoft fixed on December 8. Despite the patch, Sophos has confirmed "Sorry" ransomware deployments against dozens of servers at roughly two dozen organizations using the same MSBuild-based attack chain, because many intrusions happened before the fix shipped and attackers stole ASP.NET machine keys that let them regain access to a server even after it's patched — meaning remediation requires rotating machine keys, not just updating software, and The Hacker News separately reports mass exploitation has already touched over 2,200 internet-facing hosts. Microsoft's broader December Patch Tuesday addressed a record 1,541 vulnerabilities (105 rated critical), including four zero-days: two already under active attack — a flaw in Azure API Management Classic (CVE-2026-139934) and an on-premises Exchange Server bug (CVE-2026-145693) — plus two publicly disclosed but not yet exploited, a Windows Narrator sign-in bypass (CVE-2026-135312) and a Microsoft Entra Connect privilege-escalation flaw dubbed "Syncjacking" (CVE-2026-20961). Separately, a 13-country law-enforcement operation coordinated by Europol and Eurojust — with support from Bitdefender, Intel 471, Group-IB and Qintel — disrupted more than 300 servers and domains used by the Akira ransomware gang and arrested a 25-year-old Ukrainian national in Romania suspected of running Akira's bulletproof-hosting infrastructure since August 2025; investigators seized over $3.2 million, though Akira's leak site reportedly remained online after the takedown. Akira has been active since March 2023, has hit more than 12,000 victim organizations worldwide, and is estimated to have extorted roughly €355 million globally.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">9.8</div>
+          <div class="stat-label">CVSS score, NemesIIS IIS/.NET RCE now worming and deploying ransomware</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">1,541</div>
+          <div class="stat-label">Vulnerabilities fixed in December Patch Tuesday, incl. 4 zero-days</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">300+ servers</div>
+          <div class="stat-label">Akira ransomware infrastructure disrupted across 13 countries</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html">The Hacker News — Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts</a>
+        <a href="https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware">Sophos — NemesIIS Leads to Multiple Strains of Ransomware</a>
+        <a href="https://www.seqrite.com/blog/sorry-ransomware-campaign-exploits-unpatched-iis-servers-via-nemesiis-flaw/">Seqrite — "SORRY" Ransomware Campaign Exploits Unpatched IIS Servers via NemesIIS Flaw</a>
+        <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/">Bleeping Computer — Microsoft December 2026 Patch Tuesday Fixes 1,541 Flaws, Four Zero Days</a>
+        <a href="https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/">Bleeping Computer — Akira Ransomware Disrupted in Global Takedown of 300+ Servers, Domains</a>
+        <a href="https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/">SecurityWeek — Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Help Net Security reports continued exploitation of the Vite dev-server flaw (CVE-2026-140097) to plant backdoors that steal AI coding-tool and cloud credentials — the campaign first reported last week remains active.</li>
+        <li>Amnesty International says US cybersecurity firm Kryptos Logic supplied zero-day exploits — relied on by Predator spyware maker Intellexa from at least 2021 to 2024 — for both iOS and Android.</li>
+        <li>Australian retail giant Woolworths reported roughly $180 million in lost sales after a cyberattack forced it to shut down online shopping.</li>
+        <li>Barnes & Noble warned customers their data was exposed after hackers breached one of its third-party service providers.</li>
+        <li>Microsoft warned that PCs lacking a TPM 2.0 module may suffer freezes and performance issues after installing November 2026 security updates, and pushed an emergency out-of-band hotpatch to fix related Windows startup failures.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Patching NemesIIS is not enough — rotate ASP.NET machine keys on any IIS server that was internet-facing before December 8, since stolen keys survive the patch and let attackers walk back in</li>
+            <li>Prioritize this month's two actively exploited zero-days (Azure API Management Classic, on-prem Exchange) ahead of the other 1,539 December Patch Tuesday fixes, and confirm no team is running Vite dev servers exposed to the internet</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>The "patch isn't remediation" angle on NemesIIS machine-key theft, plus the scale of this month's Patch Tuesday, are strong hooks for year-end vulnerability-management and incident-readiness retainers</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>Ask IT whether any internet-facing IIS servers were exposed before December 8 and whether machine keys have been rotated — "we patched it" is not a complete answer for NemesIIS exposure</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Tuesday, December 15, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Anthropic Shares Jump as First IPO Lockup Frees 303 Million Shares Without a Selloff While OpenAI Launches Skydive for Real-Time Mac Control
+        <span class="badge badge-blue">LOCKUP EXPIRY · MARKET REACTION</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Up to 303 million Anthropic shares — about 174 million Class A and 129 million Class N, worth roughly $36 billion and representing about 31% of the shares sold in the IPO — became eligible for sale at 6:00 a.m. ET as the first dated step in Anthropic's 23-step lockup release schedule. Rather than the feared selling pressure, the stock climbed as much as 9.6% intraday to around $131.84 before settling higher, with trading volume of about 79 million shares well below the 234 million average daily volume — evidence that early shareholders largely held their stock instead of cashing out, even as OpenAI's newly launched GPT-6.3 Astra (ranked second of 111 models on Artificial Analysis's benchmark) added competitive pressure. Nasdaq separately confirmed Anthropic will join the Nasdaq-100 index before market open on December 21 under the index's fast-entry provisions for newly listed companies — following the same path SpaceX used — with JPMorgan estimating index funds will need to buy about $12.7 billion of Anthropic shares, the largest such inflow of any company joining the index this year; CoreWeave, Alnylam Pharmaceuticals, DexCom, Microchip Technology and Old Dominion Freight Line will be dropped to make room. Separately, OpenAI launched "Skydive" in the ChatGPT desktop app for Mac, a computer-use feature that streams live video of the screen — rather than periodic screenshots — so the model can watch and operate software and respond to voice commands in real time; OpenAI says it responds up to 26 times faster than its existing computer-use tool and demoed it with disability advocates using voice commands to edit video in Adobe Premiere. Skydive is rolling out to Pro subscribers outside the EEA, UK and Switzerland and to Business Premium users globally, with temporary access for Plus and Business Standard subscribers over the holidays.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#3fb950;">+9.6%</div>
+          <div class="stat-label">Anthropic's intraday share gain on its first lockup-release day</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">303M shares</div>
+          <div class="stat-label">Anthropic shares unlocked today (~$36B, ~31% of IPO float)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">Dec 21</div>
+          <div class="stat-label">Confirmed date Anthropic joins the Nasdaq-100 index</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.investing.com/news/stock-market-news/anthropic-shares-fall-in-extended-trade-as-big-lockup-expiry-looms-5084250">Investing.com — Anthropic Shares End Over 1% Higher as Big Lockup Expiry Looms</a>
+        <a href="https://www.fool.com/investing/2026/12/15/why-anthropic-stock-was-climbing-again-today/">The Motley Fool — Why Anthropic Stock Was Climbing Again Today</a>
+        <a href="https://financefeeds.com/anthropic-ant-stock-123-tuesday-303-million-share-unlock-day-bull-131-bear-110/">FinanceFeeds — Anthropic Stock at $123 as 303 Million Shares Unlock Today</a>
+        <a href="https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html">CNBC — Anthropic to Join Nasdaq-100 Index Under Fast-Entry Rules for Newly Listed Companies</a>
+        <a href="https://stockanalysis.com/news/anthropic-nasdaq-100-confirmed-december-21/">StockAnalysis — Nasdaq Confirms Anthropic Will Join the Nasdaq 100 on December 21</a>
+        <a href="https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/">MacRumors — OpenAI Launches Skydive for Real-Time Mac Control in ChatGPT</a>
+        <a href="https://thenextweb.com/news/openai-skydive-chatgpt-mac-computer-use-voice">The Next Web — OpenAI's Skydive Lets ChatGPT Run Your Mac by Voice at Human Speed</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Anthropic now runs 43,000 AI agents at once — about eight per employee — mostly working in teams of 10 or more, generating output volumes an engineer would need 10 weeks to read for every week produced.</li>
+        <li>Anthropic agreed to cover interest above roughly 8.6% on TeraWulf's $5.25 billion senior secured notes due 2031, which fund the 401 MW Justified Data Campus in Hawesville, Kentucky, under a 20-year Anthropic lease.</li>
+        <li>OpenAI outlined its approach to preserving human understanding as its systems grow more capable, committing to keep AI research under human direction rather than pursuing fully autonomous recursive self-improvement.</li>
+        <li>OpenAI reportedly plans new Texas data centers on land owned by the Wilks family, billionaire fracking entrepreneurs who have also backed conservative political causes.</li>
+        <li>GPT-6.3 Astra remains ranked second of 111 models on Artificial Analysis's independent benchmark, keeping competitive pressure on Anthropic heading into its Nasdaq-100 debut.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>OpenAI's Skydive streams live screen video to the model for real-time computer control — treat it like any other computer-use agent granted account access, and apply the same credential-exposure scrutiny already warranted by this week's active Vite and NemesIIS campaigns targeting AI-tool credentials</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Anthropic's calm lockup day and confirmed Nasdaq-100 entry are good material for AI-vendor-stability briefings, while Skydive's real-time Mac control opens a fresh conversation about computer-use-agent governance for clients piloting similar tools</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>Anthropic's lockup passing without a selloff and its looming Nasdaq-100 inclusion both signal market confidence — but GPT-6.3 Astra's benchmark lead is a reminder to keep AI vendor contracts flexible rather than single-sourced</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Tuesday, December 15, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
