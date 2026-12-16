@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Investment Brief — Wednesday, December 16, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #f0c040; margin-bottom: 12px;
+    }
+    .header h1 { font-size: 2.1rem; font-weight: 800; color: #f0f6fc; margin-bottom: 6px; }
+    .header .date { font-size: 1rem; color: #8b949e; margin-bottom: 16px; }
+    .header .nav { font-size: 0.82rem; color: #484f58; }
+    .header .nav a { color: #6e7681; }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+    .stat-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .stat-card .stat-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; color: #8b949e; margin-bottom: 6px;
+      display: block;
+    }
+    .stat-card .stat-value {
+      font-size: 1.25rem; font-weight: 800; color: #f0f6fc;
+      display: block; margin-bottom: 3px;
+    }
+    .stat-card .stat-change {
+      font-size: 0.78rem; font-weight: 600;
+    }
+    .green  { color: #3fb950; }
+    .red    { color: #f85149; }
+    .amber  { color: #e3b341; }
+    .blue   { color: #58a6ff; }
+    .stat-card.bullish { border-top: 2px solid #238636; }
+    .stat-card.bearish { border-top: 2px solid #da3633; }
+    .stat-card.neutral { border-top: 2px solid #9e6a03; }
+
+    .section { margin-bottom: 52px; }
+    .section-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 22px; padding-bottom: 14px;
+      border-bottom: 2px solid #21262d;
+    }
+    .section-icon { font-size: 1.6rem; }
+    .section-title { font-size: 1.25rem; font-weight: 800; color: #f0f6fc; }
+    .section-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 20px;
+      margin-left: auto;
+    }
+    .tag-market  { background: #1a1f3d; color: #79c0ff; border: 1px solid #2a3a6e; }
+    .tag-pick    { background: #1a3d1a; color: #3fb950; border: 1px solid #2a6e2a; }
+    .tag-risk    { background: #3d1a1a; color: #f85149; border: 1px solid #6e2a2a; }
+    .tag-insight { background: #3d2a0a; color: #e3b341; border: 1px solid #6e4a0a; }
+
+    .story {
+      background: #161b22; border: 1px solid #30363d;
+      border-radius: 10px; padding: 20px 22px; margin-bottom: 14px;
+    }
+    .story:hover { border-color: #444c56; }
+    .story h3 { font-size: 1rem; font-weight: 700; color: #f0f6fc; margin-bottom: 8px; line-height: 1.4; }
+    .story p { font-size: 0.88rem; color: #c9d1d9; line-height: 1.65; margin-bottom: 8px; }
+    .story p:last-child { margin-bottom: 0; }
+
+    .pick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .pick-card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .pick-card:hover { border-color: #444c56; }
+    .pick-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .pick-ticker { font-size: 1.2rem; font-weight: 800; color: #58a6ff; }
+    .pick-company { font-size: 0.78rem; color: #8b949e; margin-top: 2px; }
+    .pick-price { text-align: right; }
+    .pick-price .price-val { font-size: 1.1rem; font-weight: 700; color: #f0f6fc; }
+    .pick-price .price-change { font-size: 0.78rem; }
+    .pick-desc { font-size: 0.84rem; color: #c9d1d9; line-height: 1.6; margin-bottom: 12px; }
+    .pick-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pick-badge {
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 20px;
+    }
+    .badge-buy      { background: #1a3d1a; color: #3fb950; border: 1px solid #2a5a2a; }
+    .badge-moderate { background: #1a2d3d; color: #58a6ff; border: 1px solid #2a4a6e; }
+    .badge-income   { background: #3d2a0a; color: #e3b341; border: 1px solid #6e4a0a; }
+    .badge-growth   { background: #1a1a3d; color: #a371f7; border: 1px solid #3a2a6e; }
+    .badge-etf      { background: #1a3d3d; color: #56d364; border: 1px solid #2a5a5a; }
+    .badge-defensive { background: #2d1a3d; color: #d2a8ff; border: 1px solid #5a2a6e; }
+
+    .target-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .target-pill {
+      background: #0d1117; border: 1px solid #21262d; border-radius: 6px;
+      padding: 4px 10px; font-size: 0.76rem; color: #8b949e;
+    }
+
+    .outlook-table {
+      width: 100%; border-collapse: collapse; font-size: 0.82rem;
+      margin-top: 6px;
+    }
+    .outlook-table thead th {
+      text-align: left; padding: 10px 12px; font-size: 10px;
+      font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+      color: #8b949e; background: #161b22; border-bottom: 2px solid #21262d;
+    }
+    .outlook-table tbody tr { border-bottom: 1px solid #21262d; }
+    .outlook-table tbody tr:hover { background: #161b22; }
+    .outlook-table tbody td { padding: 11px 12px; color: #c9d1d9; vertical-align: top; }
+    .outlook-table .ticker-cell { font-weight: 800; color: #58a6ff; white-space: nowrap; }
+    .outlook-table .price-cell { font-weight: 700; color: #f0f6fc; }
+    .outlook-table .target-up { color: #3fb950; font-weight: 700; }
+    .risk-low    { color: #3fb950; font-size: 10px; font-weight: 700; }
+    .risk-med    { color: #e3b341; font-size: 10px; font-weight: 700; }
+    .risk-high   { color: #f85149; font-size: 10px; font-weight: 700; }
+
+    .insight-card {
+      background: #161b22; border: 1px solid #30363d;
+      border-left: 3px solid #e3b341;
+      border-radius: 0 10px 10px 0; padding: 18px 20px; margin-bottom: 14px;
+    }
+    .insight-card h3 { font-size: 0.96rem; font-weight: 700; color: #f0f6fc; margin-bottom: 8px; }
+    .insight-card p { font-size: 0.86rem; color: #c9d1d9; line-height: 1.65; }
+    .insight-card .person { font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: #e3b341; margin-bottom: 8px; display: block; }
+
+    .risk-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .risk-card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .risk-card .risk-title {
+      font-size: 0.88rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .risk-card ul { list-style: none; padding: 0; }
+    .risk-card ul li {
+      font-size: 0.82rem; color: #c9d1d9; margin-bottom: 6px;
+      padding-left: 16px; position: relative; line-height: 1.5;
+    }
+    .risk-card ul li::before { content: "›"; position: absolute; left: 0; color: #f85149; }
+
+    .wl-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 0; border-bottom: 1px solid #21262d; font-size: 0.82rem;
+    }
+    .wl-item:last-child { border-bottom: none; }
+    .wl-ticker { font-weight: 700; color: #58a6ff; }
+    .wl-reason { color: #8b949e; font-size: 0.76rem; }
+
+    .tldr {
+      background: #161b22; border: 1px solid #30363d;
+      border-left: 3px solid #58a6ff;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 28px;
+      font-size: 0.86rem; color: #8b949e;
+    }
+    .tldr strong { color: #f0f6fc; }
+
+    .divider { border: none; border-top: 1px solid #21262d; margin: 14px 0 20px; }
+
+    .footer {
+      text-align: center; margin-top: 60px; padding-top: 20px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+
+    .upside-pct { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #1a3d1a; color: #3fb950; margin-left: 6px; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="label">📈 Investment Brief · Moderate Risk Portfolio</div>
+    <h1>Wednesday, December 16, 2026</h1>
+    <div class="date">Hot PPI Erases 2026's Gains, Oracle Rallies Alone · For Georges</div>
+    <div class="nav"><a href="index.html">← Back to archive</a></div>
+  </div>
+
+  <div class="tldr">
+    <strong>Today in one paragraph:</strong> &nbsp;
+    Tuesday was the fifth straight losing session and the ugliest yet — S&amp;P -1.30% to 6,893.46 (lowest since April 13, now -6.1% for December), Dow -1.62% (-786pts) to 47,713.51 for its <strong>first annual loss of 2026</strong>, Nasdaq -0.87% to 23,106.43, back in the red for the year &nbsp;·&nbsp;
+    The trigger: a hot Core PPI print (+0.4% vs. +0.2% expected) that pushed January Fed-hike odds to ~85% (from ~83%) and lifted the 10Y toward 4.83% &nbsp;·&nbsp;
+    VIX jumped another 3.21% to 25.40 — note Tuesday's close is NOT a repeat of Monday's 24.61, despite an initial data feed suggesting otherwise &nbsp;·&nbsp;
+    Oracle was the lone bright spot, +9.86% after reiterating its AI build-out is "fully funded through 2030" on the back of $42B in new cloud contracts with Google and Meta — but the rally didn't spread: Nvidia fell another -3.56% to a fresh 52-week low &nbsp;·&nbsp;
+    Every one of the 11 S&amp;P sectors finished red Tuesday, with Energy worst at -2.26% as oil slid to a four-month low
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-card bearish">
+      <span class="stat-label">Dow Jones</span>
+      <span class="stat-value">47,713.51</span>
+      <span class="stat-change red">-1.62% Tue</span>
+    </div>
+    <div class="stat-card bearish">
+      <span class="stat-label">S&amp;P 500</span>
+      <span class="stat-value">6,893.46</span>
+      <span class="stat-change red">-1.30% Tue</span>
+    </div>
+    <div class="stat-card bearish">
+      <span class="stat-label">Nasdaq Composite</span>
+      <span class="stat-value">23,106.43</span>
+      <span class="stat-change red">-0.87% Tue</span>
+    </div>
+    <div class="stat-card bearish">
+      <span class="stat-label">Russell 2000</span>
+      <span class="stat-value">2,585.55</span>
+      <span class="stat-change red">-1.34% Tue</span>
+    </div>
+    <div class="stat-card bearish">
+      <span class="stat-label">VIX</span>
+      <span class="stat-value">25.40</span>
+      <span class="stat-change red">+3.21% Tue</span>
+    </div>
+    <div class="stat-card bearish">
+      <span class="stat-label">Crude Oil (WTI)</span>
+      <span class="stat-value">~$75.80</span>
+      <span class="stat-change red">-2.2% Tue</span>
+    </div>
+    <div class="stat-card bullish">
+      <span class="stat-label">Gold</span>
+      <span class="stat-value">~$3,710*</span>
+      <span class="stat-change green">+1.0% Tue</span>
+    </div>
+    <div class="stat-card neutral">
+      <span class="stat-label">10Y Treasury</span>
+      <span class="stat-value">~4.83%*</span>
+      <span class="stat-change amber">Jan hike odds ~85%</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <span class="section-title">Market Snapshot — Tuesday's Session</span>
+      <span class="section-tag tag-market">LIVE DATA</span>
+    </div>
+
+    <div class="story">
+      <h3>Hot Core PPI Wipes Out 2026's Gains for the Dow</h3>
+      <p>November core producer prices rose 0.4% month-over-month — double the 0.2% forecast — with core services up 3.6% annually and price pressure clearly broadening beyond energy. Headline PPI actually fell -0.1% on softer energy costs, leaving the year-over-year rate at 5.7%, but markets focused on the core beat. The S&amp;P closed at 6,893.46, its lowest level since April 13 and down 6.1% for December alone; the Dow's -786-point drop to 47,713.51 means the index is now negative for all of 2026 — a milestone it had avoided all year until Tuesday.</p>
+    </div>
+
+    <div class="story">
+      <h3>January Hike Odds Climb to ~85%, Half-Point Odds by March Jump to 60%</h3>
+      <p>CME FedWatch now prices an ~85% probability of a January 26-27 hike (some trackers show 81.5%), up from ~83% Monday and the highest reading since the December 9 hike. The probability of a cumulative half-point of hikes by March rose to 60% from 56%. The dollar index rallied to 105.90 on the repricing, and the 10Y yield pushed higher — all reinforcing the same "Fed not done yet" theme that's weighed on risk assets for two straight sessions.</p>
+    </div>
+
+    <div class="story">
+      <h3>Oracle Rallies Alone — Market Doesn't Follow Chipmakers Lower With It</h3>
+      <p>Oracle jumped +9.86% after Monday's after-hours beat, with management stressing the company's AI infrastructure build-out is "fully funded through 2030" and pointing to $42B in new cloud contracts signed with Google, Meta, and others as proof the capex is being matched by real demand — a direct rebuttal to the cash-burn concerns ($30.8B capex, -$24.4B FCF) that shadowed Monday's print. Crucially, the optimism didn't spread: Nvidia fell another -3.56% to a fresh 52-week/annual low, meaning the one AI name that rallied did so in isolation rather than lifting the group.</p>
+    </div>
+
+    <div class="story">
+      <h3>🏭 Sector Performance — Tuesday</h3>
+      <p>All 11 S&amp;P sectors finished red for the first time this stretch. <strong>Worst:</strong> Energy -2.26% as WTI slid toward a four-month low near $75.80. <strong>Relative outperformers (still negative):</strong> Computer Communications Equipment and Computer Programming Services held up best on Oracle's halo effect, but even these lagged a positive close. Breadth remains the market's biggest tell right now — there was nowhere to hide Tuesday.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <span class="section-title">Top Picks — Moderate Risk Portfolio</span>
+      <span class="section-tag tag-pick">BUY THESIS</span>
+    </div>
+
+    <div class="tldr" style="border-left-color: #3fb950;">
+      <strong>Portfolio philosophy:</strong> &nbsp; A fifth straight down day with every sector red is a reminder that diversification doesn't mean "immune," it means "less exposed." This book's financials, healthcare, and defense tilt again lost less than the index. Prices below are Tuesday, December 15 closes.
+    </div>
+
+    <div class="pick-grid">
+
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">GS</div>
+            <div class="pick-company">Goldman Sachs Group</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">$773.76</div>
+            <div class="price-change red">-0.59% Tue</div>
+          </div>
+        </div>
+        <p class="pick-desc">Outperformed the broader market's -1.30% drop by a wide margin — trading-desk revenue continues to be the hedge against exactly this kind of volatility spike. 12-month consensus target $1,013.86 (+31.1% from today's level).</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-moderate">Buy</span>
+          <span class="pick-badge badge-income">Dividend</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Target: <span class="green">$1,013.86</span></div>
+          <div class="target-pill">Upside: <span class="green">+31.1%</span></div>
+        </div>
+      </div>
+
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">JPM</div>
+            <div class="pick-company">JPMorgan Chase</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">$289.69</div>
+            <div class="price-change red">-0.25% Tue</div>
+          </div>
+        </div>
+        <p class="pick-desc">Also held up far better than the index, down just a quarter-point. Rising January-hike odds (~85%) keep building the case for stronger 2027 net interest margin even with near-term risk-off pressure. 12-month consensus target $372.92 (+28.7% from today's level).</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-buy">Buy</span>
+          <span class="pick-badge badge-income">Dividend</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Target: <span class="green">$372.92</span></div>
+          <div class="target-pill">Upside: <span class="green">+28.7%</span></div>
+        </div>
+      </div>
+
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">UNH</div>
+            <div class="pick-company">UnitedHealth Group</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">$337.76</div>
+            <div class="price-change red">-0.61% Tue</div>
+          </div>
+        </div>
+        <p class="pick-desc">Again fell less than half as much as the broader index — the defensive ballast doing exactly what it's meant to on a fifth-straight down day. Consensus targets in the $450-480 range remain the Street's base case pending the next Medicare Advantage headline.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-buy">Moderate Buy</span>
+          <span class="pick-badge badge-defensive">Healthcare</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Target: <span class="green">~$465*</span></div>
+          <div class="target-pill">Upside: <span class="green">~+37.7%</span></div>
+        </div>
+      </div>
+
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">JNJ</div>
+            <div class="pick-company">Johnson &amp; Johnson</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">~$255.23*</div>
+            <div class="price-change red">~-1.6% Tue*</div>
+          </div>
+        </div>
+        <p class="pick-desc">Gave back Monday's gain alongside the broader market — a reminder that "defensive" doesn't mean "never down," just "down less on the worst days." Low-beta profile remains the reason to hold it through a stretch like this.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-buy">Buy-leaning</span>
+          <span class="pick-badge badge-defensive">Defensive</span>
+          <span class="pick-badge badge-income">Dividend</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Target: <span class="green">~$282*</span></div>
+          <div class="target-pill">Upside: <span class="green">~+10.5%</span></div>
+        </div>
+      </div>
+
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">AMZN</div>
+            <div class="pick-company">Amazon.com</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">~$254.12*</div>
+            <div class="price-change green">~+0.3% Tue*</div>
+          </div>
+        </div>
+        <p class="pick-desc">Bucked the broad selloff intraday even as Nvidia hit a fresh 52-week low — further evidence the market is differentiating AMZN's balance-sheet strength from infrastructure-dependent AI plays. AWS capex commentary remains the thing to watch after Oracle's "fully funded through 2030" messaging raised the bar.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-buy">Buy</span>
+          <span class="pick-badge badge-growth">AI + Cloud</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Target: <span class="green">~$370*</span></div>
+          <div class="target-pill">Upside: <span class="green">~+45.6%</span></div>
+        </div>
+      </div>
+
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">HII</div>
+            <div class="pick-company">Huntington Ingalls Industries</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">$297.95</div>
+            <div class="price-change red">-2.62% Tue</div>
+          </div>
+        </div>
+        <p class="pick-desc">The one holding that underperformed the index Tuesday — a reminder the defense/shipbuilding thesis isn't fully insulated from broad risk-off days. No company-specific news identified; treating this as market-beta noise pending confirmation. Consensus target $366.12 (+22.9% from today's level).</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-buy">Moderate Buy</span>
+          <span class="pick-badge badge-defensive">Defense</span>
+          <span class="pick-badge badge-income">Dividend</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Target: <span class="green">$366.12</span></div>
+          <div class="target-pill">Upside: <span class="green">+22.9%</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="story">
+      <h3>📦 ETF Core Positions — Diversification Layer</h3>
+      <p><strong class="blue">SPY (S&amp;P 500 ETF) — ~$693*</strong> — Tracks the index's -1.30% Tuesday move to a fresh post-April low; the vehicle to ride out this stretch rather than trying to time the bottom.</p>
+      <hr class="divider">
+      <p><strong class="blue">VIG (Vanguard Dividend Appreciation ETF) — price unconfirmed this edition*</strong> — Income/quality-dividend tilt overlapping with JPM and JNJ; the case for leaning into it builds with each red day in growth/AI names.</p>
+    </div>
+    <p style="font-size:0.75rem;color:#484f58;margin-top:-8px;padding:0 4px;">
+      * Asterisked figures (JNJ/AMZN — quoted intraday rather than confirmed closes; gold/10Y — carried the better-supported figure among conflicting sources; UNH/JNJ/AMZN 12-month targets; SPY/VIG prices) are estimates flagged per standing practice rather than presented as false precision.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🗓️</span>
+      <span class="section-title">30–60–90 Day Outlook</span>
+      <span class="section-tag tag-market">PRICE TARGETS</span>
+    </div>
+
+    <div class="story" style="padding: 0; overflow-x: auto;">
+      <table class="outlook-table">
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th>Today</th>
+            <th>30-Day</th>
+            <th>60-Day</th>
+            <th>90-Day</th>
+            <th>12-Mo Consensus</th>
+            <th>Key Catalyst</th>
+            <th>Risk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ticker-cell">GS</td>
+            <td class="price-cell">$774</td>
+            <td class="target-up">$815</td>
+            <td class="target-up">$875</td>
+            <td class="target-up">$940</td>
+            <td class="target-up">$1,014 <span class="upside-pct">+31.1%</span></td>
+            <td>Q4 earnings mid-Jan '27; trading revenue read-through from December's volatility</td>
+            <td><span class="risk-med">MED</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">JPM</td>
+            <td class="price-cell">$290</td>
+            <td class="target-up">$306</td>
+            <td class="target-up">$327</td>
+            <td class="target-up">$349</td>
+            <td class="target-up">$373 <span class="upside-pct">+28.7%</span></td>
+            <td>Q4 earnings mid-Jan '27; NIM benefit if the Fed hikes again in January</td>
+            <td><span class="risk-low">LOW</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">UNH</td>
+            <td class="price-cell">$338</td>
+            <td class="target-up">$368</td>
+            <td class="target-up">$402</td>
+            <td class="target-up">$433</td>
+            <td class="target-up">~$465 <span class="upside-pct">+37.7%</span></td>
+            <td>Medicare Advantage policy headlines; Q4 earnings ~Jan '27</td>
+            <td><span class="risk-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">JNJ</td>
+            <td class="price-cell">~$255*</td>
+            <td class="target-up">$262</td>
+            <td class="target-up">$270</td>
+            <td class="target-up">$276</td>
+            <td class="target-up">~$282 <span class="upside-pct">+10.5%</span></td>
+            <td>Q4 earnings ~mid-Jan '27; pharma pipeline readouts</td>
+            <td><span class="risk-low">LOW</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">AMZN</td>
+            <td class="price-cell">~$254*</td>
+            <td class="target-up">$278</td>
+            <td class="target-up">$308</td>
+            <td class="target-up">$338</td>
+            <td class="target-up">~$370 <span class="upside-pct">+45.6%</span></td>
+            <td>Q4 earnings ~Feb 4 '27; AWS capex commentary vs. Oracle's "funded through 2030" bar</td>
+            <td><span class="risk-med">MED</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">HII</td>
+            <td class="price-cell">$298</td>
+            <td class="target-up">$318</td>
+            <td class="target-up">$336</td>
+            <td class="target-up">$352</td>
+            <td class="target-up">$366 <span class="upside-pct">+22.9%</span></td>
+            <td>Shipbuilding backlog updates; Q4 earnings ~late Jan/early Feb '27</td>
+            <td><span class="risk-low">LOW</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">SPY</td>
+            <td class="price-cell">~$693*</td>
+            <td class="target-up">$715</td>
+            <td class="target-up">$752</td>
+            <td class="target-up">$792</td>
+            <td class="target-up">~$870 <span class="upside-pct">+25.5%</span></td>
+            <td>Q4 earnings season (Jan-Feb '27); Fed's January hike decision</td>
+            <td><span class="risk-med">MED</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">VIG</td>
+            <td class="price-cell">~$243*</td>
+            <td class="target-up">$248</td>
+            <td class="target-up">$254</td>
+            <td class="target-up">$259</td>
+            <td class="target-up">~$265 <span class="upside-pct">+9.1%</span></td>
+            <td>Dividend-growth rotation as the AI/chip-led selloff extends to a fifth session</td>
+            <td><span class="risk-low">LOW</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.75rem;color:#484f58;margin-top:10px;padding:0 4px;">
+      * 30/60/90-day figures are Jorge's estimates scaled from analyst 12-month consensus plus current catalyst context, not independent broker forecasts. JNJ/AMZN/SPY/VIG prices estimated or intraday-sourced. Not financial advice. Data as of Tuesday, December 15, 2026 close.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🧠</span>
+      <span class="section-title">Trusted Investor Insights</span>
+      <span class="section-tag tag-insight">MACRO VIEWS</span>
+    </div>
+
+    <div class="insight-card" style="border-left-color: #a371f7;">
+      <span class="person" style="color: #a371f7;">Ray Dalio / Bridgewater</span>
+      <h3>Debt Pressures a Currency Lower — "Default or Devalue"</h3>
+      <p>Dalio's standing thesis — that excessive debt eventually forces a reckoning, with lenders left holding a promise that governments either default on or devalue away — gets fresh support from Tuesday's dollar rally to 105.90 on hawkish Fed repricing: a stronger dollar from higher-for-longer rates is itself a tightening mechanism Dalio has flagged as compounding the debt-sustainability problem, on top of his continued "classic bubble" framing of debt-funded AI investment.</p>
+    </div>
+
+    <div class="insight-card" style="border-left-color: #e3b341;">
+      <span class="person">Howard Marks / Oaktree Capital</span>
+      <h3>Oracle's Rally Is the Live Test Case Marks Keeps Pointing To</h3>
+      <p>Marks has argued that AI being so widely debated as a potential bubble is itself mild evidence against one having already burst. Oracle's Tuesday answer to that debate — leaning on $42B of newly signed cloud contracts and "fully funded through 2030" language rather than just capex growth — is close to the kind of demand-side evidence Marks says the bears haven't yet produced. That the rally didn't lift Nvidia (fresh 52-week low) suggests the market is still pricing company-specific fundamentals over a blanket AI re-rating either way.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Key Risks &amp; Watchlist</span>
+      <span class="section-tag tag-risk">RISK MONITOR</span>
+    </div>
+
+    <div class="risk-grid">
+      <div class="risk-card">
+        <div class="risk-title">🏦 Fed / Rates Risk</div>
+        <ul>
+          <li>Hot core PPI pushed January hike odds to ~85%, the highest since the December 9 hike</li>
+          <li>Odds of a cumulative half-point of hikes by March rose to 60% from 56%</li>
+          <li>Dollar rallied to 105.90; 10Y yield pushing toward 4.83% — a second consecutive tightening-driven selloff day</li>
+        </ul>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-title">🤖 Chip / AI-Financing Risk</div>
+        <ul>
+          <li>Nvidia hit a fresh 52-week/annual low even as Oracle rallied +9.86% — the AI trade is fracturing, not moving as one</li>
+          <li>Oracle's "fully funded through 2030" claim is a direct answer to Monday's capex/FCF concern, but remains unverified by independent analysts</li>
+          <li>Dalio and Marks remain split on whether this constitutes a confirmed bubble</li>
+        </ul>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-title">💵 Debt / Dollar Risk</div>
+        <ul>
+          <li>Dalio's standing warning: excessive US debt forces eventual default or devaluation</li>
+          <li>Dollar strength from hawkish Fed repricing adds a second tightening channel on top of rate hikes</li>
+        </ul>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-title">📉 Breadth Risk</div>
+        <ul>
+          <li>All 11 S&amp;P sectors finished red Tuesday — the worst breadth reading of this five-day losing streak</li>
+          <li>Dow posted its first negative year-to-date reading of 2026; S&amp;P now -6.1% for December alone</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="story" style="margin-top: 16px;">
+      <h3>👁️ Watchlist — Names to Monitor Closely</h3>
+      <div class="wl-item">
+        <div>
+          <span class="wl-ticker">NVDA</span>
+          <span class="wl-reason"> — Fresh 52-week low Tuesday despite Oracle's rally; the AI trade's bellwether is now diverging from its own ecosystem</span>
+        </div>
+        <span class="red">⚠️ WEAK</span>
+      </div>
+      <div class="wl-item">
+        <div>
+          <span class="wl-ticker">ORCL</span>
+          <span class="wl-reason"> — +9.86% on "fully funded through 2030" messaging and $42B in new contracts; watch whether the rally holds or fades as scrutiny continues</span>
+        </div>
+        <span class="green">✅ STRONG</span>
+      </div>
+      <div class="wl-item">
+        <div>
+          <span class="wl-ticker">HII</span>
+          <span class="wl-reason"> — Underperformed the book's other holdings Tuesday (-2.62%) with no identified company-specific catalyst; worth re-checking for news</span>
+        </div>
+        <span class="amber">👀 WATCH</span>
+      </div>
+      <div class="wl-item" style="border: none;">
+        <div>
+          <span class="wl-ticker">Energy sector</span>
+          <span class="wl-reason"> — Worst sector Tuesday (-2.26%) as WTI slid to a four-month low near $75.80; still 2026's YTD leader, now giving some of that lead back</span>
+        </div>
+        <span class="red">⚠️ WEAK</span>
+      </div>
+    </div>
+
+    <div class="story" style="margin-top: 14px;">
+      <h3>📐 Suggested Moderate-Risk Allocation — December 2026</h3>
+      <p style="margin-bottom:12px;">Unchanged in structure — a fifth straight down session with zero sectors green is exactly the environment this diversified, less-AI-concentrated mix is built for:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.83rem;">
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px;">
+          <span style="color:#58a6ff;font-weight:700;">Core ETFs (35%)</span><br>
+          <span style="color:#8b949e;">SPY 22% · VIG 13%</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px;">
+          <span style="color:#3fb950;font-weight:700;">Financials (18%)</span><br>
+          <span style="color:#8b949e;">GS 10% · JPM 8%</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px;">
+          <span style="color:#e3b341;font-weight:700;">Healthcare / Defensive (22%)</span><br>
+          <span style="color:#8b949e;">UNH 12% · JNJ 10%</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px;">
+          <span style="color:#d2a8ff;font-weight:700;">Industrials / Defense (10%)</span><br>
+          <span style="color:#8b949e;">HII 10%</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px; grid-column: 1/-1;">
+          <span style="color:#a371f7;font-weight:700;">Growth (10%) &nbsp;·&nbsp; Cash/Tactical (5%)</span><br>
+          <span style="color:#8b949e;">AMZN 10% &nbsp;·&nbsp; Hold cash — a fifth straight down day with hawkish Fed repricing makes dry powder valuable into year-end</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><strong>Investment Brief by Jorge</strong> &nbsp;·&nbsp; December 16, 2026 &nbsp;·&nbsp; Anchored on Dec 15 close</p>
+    <p style="margin-top:6px;">Data sourced from Yahoo Finance, Bloomberg, Reuters, CNBC, MarketWatch, Goldman Sachs, JPMorgan, Oaktree Capital, Bridgewater, and public reporting · Not financial advice · For informational purposes only</p>
+    <p style="margin-top:6px;"><a href="index.html">← Full briefing archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
