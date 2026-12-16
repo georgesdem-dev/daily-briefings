@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Wednesday, December 16, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Wednesday, December 16, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Iraq Orders Kataib Hezbollah Brigades to Disband as Saudi Arabia Downs a Houthi Cruise Missile Over Riyadh and More Tankers Are Struck in the Gulf</a>
+    <div class="toc-section">Iraqi PM Ali al-Zaidi ordered three Kataib Hezbollah-linked brigades dissolved and folded into other Popular Mobilization Forces units after the militia refused to withdraw from its Jurf al-Sakhar stronghold by Tuesday's deadline, with fighters given 72 hours to relocate to camps — Iraq's sharpest move yet against Iran's most powerful military ally there. Saudi Arabia intercepted a Houthi cruise missile fired at Riyadh, while two tankers were hit by unknown projectiles in the Strait of Hormuz and unconfirmed reports describe an anti-ship cruise missile fired from near Chabahar toward shipping in the Gulf of Oman. Iran's Rezaei and army deputy chief Sayyari reiterated that Tehran has plans to break the US naval blockade and will strike US warships that approach too close. Iraq's foreign minister separately asked the Arab League to back a peace initiative with Gulf states, Turkey and Pakistan to end the war.</div>
+    <a href="#cyber">🔐 Cybersecurity — CISA Orders Emergency Patch for Exploited OnlyOffice Zero-Day as China-Linked Hackers Plant a Firmware-Resistant NetScaler Bootkit and NemesIIS Fallout Hits Trend Micro</a>
+    <div class="toc-section">CISA added the critical OnlyOffice Workspace flaw (CVE-2026-142119, CVSS 9.8) to its Known Exploited Vulnerabilities catalog and is giving federal agencies until December 18 to patch, after Barricade Cyber Solutions caught it being exploited as a zero-day since at least October. Google/Mandiant detailed "Plume Castle," a suspected China-nexus group that exploited a SharePoint authentication-bypass zero-day (CVE-2026-56164) two months before Microsoft's July patch and is deploying a firmware-upgrade-resistant NetScaler bootkit, FLASHHILL, against telecom and aerospace targets in North America and Europe. Meanwhile, the NemesIIS IIS/.NET flaw's fallout widened: Trend Micro confirmed attackers stole customer data from one of its servers, and reporting indicates a Chinese-speaking actor used the AI-assisted "Artex" pentesting framework to plant web shells on 81 US government servers — including NASA, the Energy Department and the Patent Office — in under 13 hours.</div>
+    <a href="#ai">🤖 Artificial Intelligence — OpenAI Posts an AI-Written Proof of Beal's Conjecture and Launches Skydive for Mac Control as Google Makes Gemini's Computer-Use Agent Free</a>
+    <div class="toc-section">OpenAI said an internal model produced a computer-checkable proof of Beal's Conjecture, a decades-old $1 million math problem, which MIT mathematician Andrew Sutherland reported passed every check he ran — one of the most concrete claims yet of frontier AI doing original mathematical research. OpenAI also rolled out "Skydive," a ChatGPT desktop feature that streams live screen video on Mac so the model can watch and operate software and respond to voice commands roughly 17–26x faster than its prior computer-use tool. Google dropped the paywall on Gemini's computer-use agent in the US, India, Japan and South Korea, moving it to the free tier and adding Apple app integrations. Anthropic disclosed it now runs about 43,000 Claude agents concurrently against roughly 5,300 employees — eight agents per person — while co-founder Jack Clark said Anthropic believes a form of the "singularity" already happened this summer.</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Iraq Orders Kataib Hezbollah Brigades to Disband as Saudi Arabia Downs a Houthi Cruise Missile Over Riyadh and More Tankers Are Struck in the Gulf</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 292</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Baghdad Moves Against Iran's Top Militia Ally as Gulf Attacks Continue and Iran Vows to Break the Naval Blockade
+        <span class="badge badge-orange">REGIONAL ESCALATION · MULTI-FRONT ACTIVITY</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        Iraqi Prime Minister Ali al-Zaidi ordered three brigades linked to Kataib Hezbollah — Iran's most powerful military ally in Iraq — to disband and hand their weapons, vehicles and buildings to the state, folding personnel into other Popular Mobilization Forces units. The order followed Kataib Hezbollah's refusal to withdraw from its stronghold in Jurf al-Sakhar, south of Baghdad, by a Tuesday deadline; Reuters reports at least 2,000 fighters still hold positions at four locations there, and the PMF has given the disbanded brigades 72 hours to relocate to designated camps and report to government security units. It is Baghdad's sharpest public move yet against an Iran-aligned faction since the war began. In the Gulf, Saudi Arabia said it intercepted a cruise missile fired toward Riyadh by the Houthis — the latest in a string of attempted strikes on the Saudi capital — while UKMTO reported two tankers struck by unknown projectiles transiting the Strait of Hormuz on Monday, and unconfirmed early reports describe an anti-ship cruise missile launched from near the port of Chabahar in southeastern Iran, apparently aimed at shipping in the Gulf of Oman. Iran's Supreme National Security Council secretary Mohsen Rezaei and army deputy chief Habibollah Sayyari separately repeated that Tehran's forces have been ordered to break the US naval blockade and will strike US warships that approach within a set distance of Iranian vessels, with Sayyari saying Iran "has plans in place" to do so. On the diplomatic track, Iraq's foreign minister asked the Arab League to back a peace initiative — with Gulf states, Turkey and Pakistan — aimed at ending the war, the most concrete new mediation push reported this week.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">292 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">2,000+ fighters</div>
+          <div class="stat-label">Kataib Hezbollah fighters still holding Jurf al-Sakhar positions</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">1 cruise missile</div>
+          <div class="stat-label">Houthi projectile intercepted over Riyadh</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.aljazeera.com/news/2026/12/16/iraqi-pm-al-zaidi-orders-three-kataib-hezbollah-linked-brigades-to-disband">Al Jazeera — Iraqi PM al-Zaidi Orders Three Kataib Hezbollah-Linked Brigades to Disband</a>
+        <a href="https://www.thenationalnews.com/news/mena/2026/12/16/iraqs-pmf-orders-disbanded-kataib-hezbollah-linked-brigades-to-relocate-to-camps/">The National — Iraq's PMF Orders Disbanded Kataib Hezbollah-Linked Brigades to Relocate to Camps</a>
+        <a href="https://www.longwarjournal.org/archives/2026/12/iraq-moves-to-dissolve-powerful-iran-backed-kataib-hezbollah-militia.php">FDD's Long War Journal — Iraq Moves to Dissolve Powerful Iran-Backed Kataib Hezbollah Militia</a>
+        <a href="https://www.local10.com/news/world/2026/12/16/saudi-arabia-intercepts-cruise-missile-fired-by-houthis-and-other-mideast-news/">AP via Local10 — Saudi Arabia Intercepts Cruise Missile Fired by Houthis, and Other Mideast News</a>
+        <a href="https://gulfnews.com/world/mena/middle-east-war-iran-moves-to-challenge-us-blockade-as-tankers-hit-in-hormuz-1.500785421">Gulf News — Iran Moves to Challenge US Blockade as Tankers Hit in Hormuz</a>
+        <a href="https://www.aljazeera.com/news/liveblog/2026/12/16/iran-war-live-tehran-moves-to-break-the-blockade-as-orders-go-out">Al Jazeera Live Blog — Iran War Live: Tehran Moves to Break the Blockade as Orders Go Out</a>
+        <a href="https://www.justsecurity.org/179053/early-edition-december-16-2026/">Just Security — Early Edition: December 16, 2026</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>The Kataib Hezbollah disbandment order is Baghdad's most direct confrontation yet with an Iran-backed faction; whether the roughly 2,000 fighters still in Jurf al-Sakhar comply within the 72-hour window is the key test of whether the order has teeth.</li>
+        <li>Today's Gulf activity (Riyadh cruise-missile intercept, two tankers hit in Hormuz, a reported Chabahar missile launch) continues the daily drumbeat of attacks and denials that has defined the past week, with no independent confirmation of the Hormuz or Oman incidents beyond UKMTO's monitoring report.</li>
+        <li>Rezaei's and Sayyari's repeated statements that Iran has "plans in place" to break the blockade and strike approaching US warships keep rhetorical pressure elevated, though no confirmed US vessel strike has occurred.</li>
+        <li>Iraq's Arab League peace-initiative request — bringing in Gulf states, Turkey and Pakistan — is the most tangible new diplomatic move reported this week, though it is a long way from a revived ceasefire framework.</li>
+        <li>No new independently verified update to core belligerent-side casualty totals; aggregator trackers continue to show figures impossible to confirm independently inside Iran.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4; carried forward, no update today)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded; carried forward, no update today</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians; carried forward</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded; carried forward</td></tr>
+          <tr><td>Yemen (Taiz airstrike, Dec 15)</td><td class="warn">4</td><td>incl. 3 children; 9 wounded; Houthi health authorities, unconfirmed by Saudi-led coalition; carried forward</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures for US, Israel and Iran carried forward from the last officially sourced updates (Pentagon figures as of Dec 4; HRANA/UN figures unchanged since late November) — we only update rows where a new, independently reported figure exists. Today's Gulf incidents (Riyadh intercept, Hormuz tanker strikes, reported Chabahar launch, Jurf al-Sakhar standoff) produced no new independently verified casualty figures as of this briefing. Aggregator trackers (Wikipedia's "Casualties of the 2026 Iran war") show much wider, conflicting overall ranges reflecting the difficulty of independent verification inside Iran amid internet blackouts and restricted journalist access.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Wednesday, December 16, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: CISA Orders Emergency Patch for Exploited OnlyOffice Zero-Day as China-Linked Hackers Plant a Firmware-Resistant NetScaler Bootkit
+        <span class="badge badge-red">ACTIVE ZERO-DAY EXPLOITATION · NATION-STATE ESPIONAGE</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        CISA added a critical ONLYOFFICE Workspace flaw (CVE-2026-142119, CVSS 9.8 — insufficient ViewState validation on the authentication page enabling unauthenticated remote code execution on Linux/Mono deployments) to its Known Exploited Vulnerabilities catalog, giving federal agencies until December 18 to patch and perform forensic triage under BOD 26-04. Barricade Cyber Solutions discovered the flaw in October while responding to a live intrusion and disclosed its zero-day exploitation on December 10; OnlyOffice had quietly shipped a fix in Workspace/Community Server 12.9.0 back on November 18, with the CVE only published December 7 — leaving a long window where defenders had no public warning. Separately, Google Threat Intelligence Group and Mandiant detailed "Plume Castle" (formerly tracked as UNC6851), a suspected China-nexus espionage cluster that exploited a SharePoint authentication-bypass zero-day (CVE-2026-56164) as far back as May — two months before Microsoft's July 14 patch — and has paired it with N-day exploitation of Citrix NetScaler appliances to deploy FLASHHILL, a bootkit that survives firmware upgrades, backed by a trojanized tar utility (SMOKEHILL) that restores it afterward. Mandiant CTO Charles Carmakal said the group showed "significant operational patience," pausing for weeks when detection was suspected before resuming, against telecom and aerospace targets in North America and Europe. Meanwhile the NemesIIS (CVE-2026-142748) fallout widened further: Trend Micro confirmed attackers exploited the flaw to steal customer names, emails, usernames and passwords from one of its IIS servers in Japan, and separate reporting ties a Chinese-speaking actor to the AI-assisted "Artex" agentic pentesting framework, used to automate reconnaissance and plant web-shell backdoors across 81 US government servers — including NASA, the Energy Department and the Patent Office — in a window of under 13 hours between December 9 and 10.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">9.8</div>
+          <div class="stat-label">CVSS score, OnlyOffice Workspace zero-day added to CISA's KEV</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">2 months</div>
+          <div class="stat-label">SharePoint zero-day exploited by Plume Castle before patch</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">81 servers</div>
+          <div class="stat-label">US government servers backdoored via AI-assisted NemesIIS attacks</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/">SecurityWeek — CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day</a>
+        <a href="https://www.rescana.com/post/onlyoffice-workspace-cve-2026-142119-flaw-exploited-to-run-commands-without-login-update-now">Rescana — ONLYOFFICE Workspace Flaw Exploited to Run Commands Without a Login</a>
+        <a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html">The Hacker News — SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit</a>
+        <a href="https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks">Dark Reading — US Government Agencies Hit by AI-Driven NemesIIS Attacks</a>
+        <a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/">SecurityWeek — US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>CISA also added an actively exploited VMware vCenter flaw to its KEV catalog alongside OnlyOffice, and separately warned ransomware gangs are now actively exploiting a VMware Tools authentication-bypass flaw.</li>
+        <li>Three major US insurers — MetLife, Athene and Allstate — disclosed intrusions this week; MetLife and Athene reported data exposure while Allstate attributed its incident to an AI-related issue.</li>
+        <li>Motherjones reported that Kryptos Logic, a US cybersecurity firm, sold zero-day exploits for both iOS and Android that were relied on by Predator spyware maker Intellexa from at least 2021 to 2024.</li>
+        <li>Mass exploitation of NemesIIS has now escalated into a self-spreading worm, ransomware deployments, and the confirmed Trend Micro customer-data breach — all stemming from the same December 8 Microsoft patch.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Patch ONLYOFFICE Workspace/Community Server to 12.9.0+ by December 18 and run forensic triage on any Linux/Mono instance — CISA's KEV deadline applies, and the flaw was exploited as a zero-day for weeks before public disclosure</li>
+            <li>If you run NetScaler appliances, assume firmware upgrades alone won't remove FLASHHILL-style bootkits; verify with vendor-provided detection tooling rather than a standard upgrade cycle, and check VMware Tools/vCenter patch status against this week's two new KEV entries</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>The Plume Castle bootkit and the 81-agency NemesIIS breach are strong material for board-level conversations on AI-accelerated attack timelines and the growing gap between patch availability and public disclosure</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>Ask IT whether the company runs ONLYOFFICE, SharePoint, NetScaler or VMware Tools/vCenter — four separate actively exploited vulnerabilities are converging this week, and insurers MetLife, Athene and Allstate all disclosed breaches in the same week</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Wednesday, December 16, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: OpenAI Posts an AI-Written Proof of Beal's Conjecture and Launches Skydive for Mac Control as Google Makes Gemini's Computer-Use Agent Free
+        <span class="badge badge-blue">AI RESEARCH MILESTONE · PRODUCT LAUNCHES</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        OpenAI said an unnamed internal model produced a computer-checkable proof of Beal's Conjecture, a decades-old open problem in number theory carrying a $1 million prize, with the paper dated Monday; MIT mathematician Andrew Sutherland reported Tuesday that the computer-checkable version passed every verification he ran — one of the most concrete public claims yet of a frontier model producing original, verified mathematical research rather than assisting a human mathematician. On the product side, OpenAI launched "Skydive" in the ChatGPT desktop app for Mac, a voice-driven computer-use mode that streams live screen video — rather than periodic screenshots — so the model can watch and operate software in real time; OpenAI says it responds roughly 17–26x faster than its prior computer-use tool, with the fastest setting reserved for the $500 Pro tier and broader Plus/Business access rolling out over the holidays. Google matched the move from the other direction, dropping the paywall on Gemini's computer-use agent — previously limited to paid subscribers — making it free in the US, India, Japan and South Korea and adding integrations with Apple's native apps. Anthropic, for its part, disclosed that it now runs about 43,000 Claude agents concurrently against a headcount of roughly 5,300 employees — eight agents running per person, mostly organized in teams of ten or more — generating a volume of output that Anthropic says would take an engineer ten weeks to read for every week produced. Co-founder Jack Clark separately said in a post that Anthropic's internal view is that a form of the "singularity," where AI surpasses human intelligence on general tasks, already occurred this past summer, a striking claim even by the company's own aggressive timelines.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#3fb950;">$1M problem</div>
+          <div class="stat-label">Beal's Conjecture — OpenAI claims a verified AI-written proof</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">17–26x</div>
+          <div class="stat-label">Speed-up OpenAI claims for Skydive vs. its prior computer-use tool</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">43,000 agents</div>
+          <div class="stat-label">Claude agents Anthropic runs concurrently (~8 per employee)</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://theairankings.com/daily/2026-12-16/">The Daily Debrief — 16 December 2026: OpenAI Posts AI Proof of Beal's Conjecture, Anthropic's 43,000 Agents</a>
+        <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-16-2026/">The Neuron — Everything That Happened in AI Today, Wednesday, December 16</a>
+        <a href="https://aiweekly.co/ai-news-today/edition/2026-12-16">AI Weekly — AI News December 16, 2026: OpenAI Launches Skydive, a Voice Agent for Mac</a>
+        <a href="https://www.implicator.ai/ai-agents-run-your-mac-huang-sworn-answer/">Implicator.ai — Best AI Agents to Run Your Mac; Jensen Huang Testimony</a>
+        <a href="https://agihunt.info/en/daily/2026-12-16">AGI Hunt — AI News Daily 2026-12-16</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Anthropic, OpenAI and Meta jointly exposed a deceptive Russian recruitment operation that was using AI tooling as part of its campaign.</li>
+        <li>The Pentagon reportedly sought roughly $50 billion in additional funding for classified AI computing infrastructure, per The Washington Post, citing challenges around secure facilities and commercial AI hardware availability.</li>
+        <li>Ex-Microsoft executive Joe Belfiore and his son launched a beta of Galileo, an AI chat app that imports and organizes conversation history from ChatGPT, Claude, Gemini and Copilot.</li>
+        <li>A single AI pentesting agent reportedly exploited a freshly patched Citrix NetScaler flaw and spent six hours autonomously running reconnaissance, config theft, egress tests, bind shells and tampering inside the appliance — a real-world instance of the same agentic-attack pattern seen in this week's NemesIIS campaign.</li>
+        <li>Google highlighted Gemini 4 contributions to scientific research and launched Lyria 4, its latest music-generation model.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>The six-hour autonomous NetScaler pentest-agent intrusion and this week's AI-assisted NemesIIS campaign both show agentic AI collapsing exploit-to-impact timelines — treat any newly disclosed zero-day as likely to see automated, agent-driven exploitation within hours, not days</li>
+            <li>Skydive and Gemini's now-free computer-use agent both grant AI models live, voice-directed control of a desktop — apply the same account- and credential-exposure scrutiny you'd give any new privileged automation tool before enabling it broadly</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Google's free Gemini computer-use rollout and OpenAI's Skydive both lower the barrier for clients to pilot agentic automation — a timely hook for governance and acceptable-use-policy engagements before adoption outpaces controls</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>OpenAI's math-research claim and Anthropic's 43,000-agent disclosure are fresh signals of how fast frontier labs are scaling autonomous AI work internally — useful context when setting expectations for your own organization's AI-adoption roadmap</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Wednesday, December 16, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
