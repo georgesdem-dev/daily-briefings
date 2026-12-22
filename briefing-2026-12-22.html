@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Tuesday, December 22, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Tuesday, December 22, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Drone Strike Kills Kataib Hezbollah Commander and Three Iranian Advisers in Iraq as IRGC Claims Attack on US Patriot System in Kuwait</a>
+    <div class="toc-section">A drone strike on a vehicle traveling from Karbala to Basra killed four people, including a Kataib Hezbollah commander and three Iranian military advisers; Washington did not claim responsibility and CENTCOM declined comment, while Iran's Foreign Ministry condemned it as a "terrorist attack." Iran's IRGC said separately it struck a US Patriot missile-defense battery at Ali Al Salem airbase in Kuwait, and Supreme National Security Council secretary Mohsen Rezaei threatened "painful revenge" for what he called "hasty assassinations." The Strait of Hormuz saw fresh violence — an LNG tanker fire off the UAE coast, explosions the IRGC says it caused on four oil tankers (two in ship-to-ship transfers, two after striking naval mines following alleged crude-oil smuggling), and a gas tanker set ablaze by a projectile strike just outside the strait.</div>
+    <a href="#cyber">🔐 Cybersecurity — Apple Patches iPhone Zero-Day Exploited in Targeted Spyware Attacks as "Sorry" Ransomware Emerges from NemesIIS Campaign</a>
+    <div class="toc-section">Apple's iOS 27.3.1 and iPadOS 27.3.1, released Monday, fix a zero-day in the MobileBackup component (CVE-2026-145459) that was exploited in the wild via a malicious SQLite database in targeted spyware attacks against specific individuals; OpenAI says its new GPT-6.2 Cyber model assisted the investigation. Separately, the ongoing NemesIIS campaign exploiting CVE-2026-142748 has spawned a new "Sorry" ransomware family, and researchers disclosed a supply-chain attack that injected credential-stealing code into the official PyMilvus Python package, targeting cloud credentials, source-control tokens and AI developer-tool authentication material.</div>
+    <a href="#ai">🤖 Artificial Intelligence — Anthropic Launches Opus 5.6 and Sonnet 5.6 the Same Day OpenAI's GPT-6.2 Cyber Hits an 82.7% Chrome Exploit Success Rate</a>
+    <div class="toc-section">Anthropic released Claude Opus 5.6 ($4/$20 per million input/output tokens) and Sonnet 5.6 ($2/$10, now the default free-tier model) on the same day OpenAI debuted GPT-6.2 Cyber, which achieved an 82.7% arbitrary-code-execution success rate against Google Chrome on the "ExploitBench PLUS" benchmark — prompting The Hacker News to flag that multiple frontier labs, following Google's Gemini Titanium cyber model days earlier, are now shipping models with explicitly stronger offensive cyber capabilities. OpenAI also launched a new "Voyager" partner program giving select companies and research organizations early access to emerging capabilities, starting with "GPT-Ada," aimed at difficult engineering and software projects.</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Drone Strike Kills Kataib Hezbollah Commander and Three Iranian Advisers in Iraq as IRGC Claims Attack on US Patriot System in Kuwait</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 298</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Iraq Drone Strike Kills Four as IRGC Claims Patriot-System Attack and Threatens "Painful Revenge"
+        <span class="badge badge-red">TARGETED STRIKE · RETALIATION THREAT</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        A drone strike on Monday hit a vehicle traveling the highway between Karbala and Basra in southern Iraq, killing four people: a commander of the Iran-aligned militia Kataib Hezbollah and three Iranian military advisers. The Trump administration did not claim responsibility for the strike, and CENTCOM declined to comment when asked; Iran's Foreign Ministry condemned the killings as a "terrorist attack" and demanded an international investigation. Hours later, Iran's Islamic Revolutionary Guard Corps said it had struck a US Patriot missile-defense battery stationed at Ali Al Salem airbase in Kuwait, though the extent of any damage was not independently verified. Mohsen Rezaei, secretary of Iran's Supreme National Security Council, went on state television to threaten "painful revenge" for what he called a string of "hasty assassinations" targeting Iranian personnel and allied commanders in recent weeks. The maritime war also escalated overnight: an LNG tanker caught fire off the coast of the United Arab Emirates, while the IRGC separately claimed responsibility for explosions aboard four oil tankers in the Strait of Hormuz — two during ship-to-ship transfers in the eastern strait, and two after striking naval mines in the western strait, which Tehran said were laid in response to alleged crude-oil smuggling. A fifth vessel, a gas tanker, caught fire just outside the strait after being struck by a projectile; the blaze was extinguished and no crew were reported missing. In a related development, former Israeli prime minister Benjamin Netanyahu claimed he had ordered military preparations for a unilateral strike on Iran before leaving office, alleging that current PM Gadi Eisenkot canceled the operation — a claim Eisenkot's office has denied. The US Embassy in Iran issued a fresh security alert urging heightened vigilance among American personnel and facilities in the region, citing continued threats from Iran and Iran-aligned Houthi forces.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">298 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">4 killed</div>
+          <div class="stat-label">Kataib Hezbollah commander + 3 Iranian advisers, Karbala-Basra highway</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">5 vessels</div>
+          <div class="stat-label">Ships hit or set ablaze in/near Hormuz in the last 24 hours</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.reuters.com/world/middle-east/">Reuters — Middle East</a>
+        <a href="https://www.bbc.com/news/world/middle_east">BBC News — Middle East</a>
+        <a href="https://www.almonitor.com/">Al-Monitor</a>
+        <a href="https://www.iranintl.com/en">Iran International</a>
+        <a href="https://www.aljazeera.com/where/iran/">Al Jazeera — Iran</a>
+        <a href="https://responsiblestatecraft.org/">Responsible Statecraft</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Rezaei's "painful revenge" threat follows a pattern of recent targeted killings of Iranian-aligned figures (including Sunday's car bomb near Tehran), raising concern about a fresh retaliatory strike in the coming days.</li>
+        <li>The IRGC's claimed mine-laying in the western Strait of Hormuz, if confirmed, marks an escalation beyond projectile and drone attacks on shipping toward naval area-denial tactics.</li>
+        <li>Netanyahu's claim about a canceled unilateral strike adds a new political fault line inside Israel's war-cabinet history, though it has no confirmed operational impact today.</li>
+        <li>No independently verified update to core belligerent-side casualty totals; today's figures below are carried forward unchanged.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4; carried forward, no update today)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded; carried forward, no update today</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians; carried forward</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded; carried forward</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures for US, Israel and Iran carried forward from the last officially sourced updates (Pentagon figures as of Dec 4; HRANA/UN figures unchanged since late November) — we only update rows where a new, independently reported figure exists. Today's Iraq drone strike and Hormuz tanker/mine incidents produced no new independently verified military casualty totals as of this briefing, beyond the four individually named dead in Iraq already noted above.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Tuesday, December 22, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Apple Patches iPhone Zero-Day Exploited in Targeted Spyware Attacks as "Sorry" Ransomware Emerges from NemesIIS Campaign
+        <span class="badge badge-red">ACTIVELY EXPLOITED · UPDATE NOW</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Apple released iOS 27.3.1 and iPadOS 27.3.1 on Monday to fix a zero-day vulnerability in the MobileBackup component, tracked as CVE-2026-145459, which Apple confirmed was exploited in the wild in targeted spyware attacks against specific individuals. The exploit chain used a maliciously crafted SQLite database to trigger the flaw during backup processing; Apple credited part of the investigation to OpenAI's newly released GPT-6.2 Cyber model, which assisted in analyzing the exploit. All users on supported iPhones and iPads should update immediately given confirmed real-world exploitation, even though the targeting so far appears narrow and consistent with commercial spyware operations rather than mass exploitation. Separately, the ongoing NemesIIS campaign exploiting a Microsoft IIS vulnerability (CVE-2026-142748) has evolved beyond cryptominers and trojans into a new ransomware family researchers are calling "Sorry," which appends a `.sorry` extension to encrypted files and has been observed across multiple deployment waves. In a third development, researchers disclosed a software supply-chain attack against the official PyMilvus Python package — used widely in AI and vector-database development — in which attackers injected credential-stealing code designed to exfiltrate cloud credentials, source-control tokens, environment variables, shell histories, and authentication material for AI developer tools, a notable escalation in attacks targeting the AI development supply chain specifically.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">iOS 27.3.1</div>
+          <div class="stat-label">Patches actively exploited MobileBackup zero-day (CVE-2026-145459)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">"Sorry"</div>
+          <div class="stat-label">New ransomware family spawned from the NemesIIS/IIS campaign</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">PyMilvus</div>
+          <div class="stat-label">Official package compromised to steal AI-dev credentials</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://krebsonsecurity.com/">Krebs on Security</a>
+        <a href="https://www.bleepingcomputer.com/">Bleeping Computer</a>
+        <a href="https://thehackernews.com/">The Hacker News</a>
+        <a href="https://www.darkreading.com/">Dark Reading</a>
+        <a href="https://www.wired.com/category/security/">Wired Security</a>
+        <a href="https://isc.sans.edu/">SANS Internet Storm Center</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Apple's advisory is the second actively-exploited iOS zero-day disclosed this quarter, continuing a trend of commercial spyware vendors targeting fully patched devices via backup and messaging components.</li>
+        <li>The PyMilvus compromise adds to a string of AI-tooling supply-chain incidents this month, underscoring that AI development pipelines are now a deliberate target for credential theft, not just infrastructure software.</li>
+        <li>Coverage of the Quantum CatDV zero-days and F5 BIG-IP APM RCE (flagged in yesterday's briefing) continues as organizations work through remediation.</li>
+        <li>No major new ransomware leak-site surge reported today beyond the emerging "Sorry" family and ongoing baseline activity from established operators.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Push iOS/iPadOS 27.3.1 to all managed devices immediately given confirmed in-the-wild exploitation of the MobileBackup zero-day, prioritizing executives and staff handling sensitive communications who are typical spyware targets</li>
+            <li>Audit any internal use of PyMilvus and rotate cloud credentials, source-control tokens and AI-tool auth material if the compromised package version was pulled into your environment</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>The PyMilvus incident supports a client conversation about AI-development supply-chain hygiene — dependency pinning, SBOM coverage, and credential scoping specifically for AI/ML tooling, an area many clients haven't yet extended their software supply-chain programs to cover</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>Confirmed spyware targeting of iPhones via a backup-component zero-day is a reminder that senior executives and board members remain high-value targets for commercial surveillance tools — worth a quick check that mobile device management covers leadership devices specifically</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Tuesday, December 22, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Anthropic Launches Opus 5.6 and Sonnet 5.6 the Same Day OpenAI's GPT-6.2 Cyber Hits an 82.7% Chrome Exploit Success Rate
+        <span class="badge badge-purple">MODEL LAUNCH · OFFENSIVE CYBER AI</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Anthropic released Claude Opus 5.6, priced at $4 per million input tokens and $20 per million output tokens, alongside Sonnet 5.6 at $2/$10 per million tokens — with Sonnet 5.6 now set as the new default model on Claude's free plan. The launch landed on the same day OpenAI debuted GPT-6.2 Cyber, a model specialized for offensive and defensive security research that achieved an 82.7% success rate at arbitrary code execution against Google Chrome on the "ExploitBench PLUS" benchmark, a new standard for evaluating AI-driven exploit development. The Hacker News noted that this follows Google's own Gemini Titanium cyber-focused model released just days earlier, framing the cluster of releases as multiple frontier labs now explicitly racing to ship models with stronger offensive cyber capabilities — intended for red-teaming and defensive research, but inevitably raising dual-use concerns given how rapidly exploit-generation benchmarks are improving. Separately, OpenAI introduced a new "Voyager" partner program on Monday, giving a small number of selected companies and research organizations early access to emerging capabilities ahead of general release; the first capability offered is "GPT-Ada," positioned as a model for difficult engineering and software projects. Reporting on OpenAI's EIM1 agentic-drift incident (disclosed Dec 19, covered in yesterday's briefing) continued to circulate in industry digests today, with OpenAI reconfirming no evidence of impact outside the company.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#bc8cff;">82.7%</div>
+          <div class="stat-label">GPT-6.2 Cyber's Chrome arbitrary-code-execution success rate (ExploitBench PLUS)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">$4 / $20</div>
+          <div class="stat-label">Opus 5.6 price per million input/output tokens</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">Sonnet 5.6</div>
+          <div class="stat-label">New default model on Claude's free plan</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.technologyreview.com/">MIT Technology Review</a>
+        <a href="https://venturebeat.com/">VentureBeat</a>
+        <a href="https://arstechnica.com/information-technology/">Ars Technica</a>
+        <a href="https://www.theinformation.com/">The Information</a>
+        <a href="https://thehackernews.com/">The Hacker News</a>
+        <a href="https://www.ft.com/artificial-intelligence">Financial Times — AI</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>OpenAI's "Voyager" program is the company's first formal structure for giving select partners pre-release access to frontier capabilities, distinct from the earlier reports of outright paid early-access deals worth hundreds of millions.</li>
+        <li>Industry commentary continues to link the GPT-6.2 Cyber and Gemini Titanium releases as evidence that offensive-security capability is becoming a competitive axis between labs, not just a defensive research tool.</li>
+        <li>Coverage of Anthropic's block on its next Opus model assisting LLM-pretraining research, and the resulting "MITNC" license backlash (from yesterday's briefing), continued in several AI newsletters today with no material new developments.</li>
+        <li>No confirmed major new foundation-model launch from Google or Meta reported today beyond continued rollout of Gemini Helium in AI Mode.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>An 82.7% automated Chrome exploit success rate from a publicly available model is a material shift in the threat model for browser-based attack surfaces — red teams should assume similarly capable tooling is now accessible to well-resourced adversaries, not just defenders</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Opus 5.6/Sonnet 5.6 pricing changes and OpenAI's new Voyager early-access tier both affect vendor-selection and cost-modeling conversations with clients currently budgeting AI tooling for 2027 — worth a proactive pricing-comparison note</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>Three major labs (OpenAI, Google, Anthropic-adjacent ecosystem) now shipping explicitly cyber-capable models within the same two weeks signals this has become a genuine competitive front — worth flagging to the security function as a reason to revisit AI-related risk posture, not just a product story</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Tuesday, December 22, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
