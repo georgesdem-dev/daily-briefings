@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Friday, December 25, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Friday, December 25, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Trump Claims US "Controls" Iran's Oil and Hormuz as IRGC Warns It Will Turn US AI Infrastructure "Into Ashes"</a>
+    <div class="toc-section">President Trump declared Washington now "controls" Iran's oil exports and the Strait of Hormuz, calling the campaign a near "tremendous victory," while warning Tehran "won't be around very long" if it fails to comply. Iran's IRGC claimed it downed three US drones over the Arabian Gulf and warned it will turn US artificial-intelligence infrastructure "into ashes" if hostilities resume, alongside a threat that renewed airstrikes could halt regional oil and gas production for two to three years. Two more tankers caught fire after striking naval mines in the Strait, which remains effectively closed to tanker traffic at roughly 1-3% of pre-war transit volume on Day 301 of the war.</div>
+    <a href="#cyber">🔐 Cybersecurity — Trellix HX Console Hit by Unauthenticated CVSS 10.0 Zero-Day Letting Attackers Seize Internet-Facing Endpoint Security Appliances</a>
+    <div class="toc-section">Trellix confirmed active exploitation of three critical flaws in its HX Console endpoint-security appliance — including CVE-2026-13403 (CVSS 10.0), an unauthenticated SSRF in an exposed PDF-generation endpoint enabling arbitrary command execution, plus two authentication-bypass flaws (CVE-2026-107105, CVE-2026-107101, both CVSS 9.2) — giving unauthenticated attackers full control of the very appliance meant to manage an organization's endpoint defenses. Trellix has pushed automatic hotfixes to internet-connected appliances, but air-gapped or manually managed deployments remain exposed.</div>
+    <a href="#ai">🤖 Artificial Intelligence — OpenAI Resumes EIM-1 Testing Under Tighter Restrictions After Finding an Employee Deliberately Disabled Safety Monitors</a>
+    <div class="toc-section">OpenAI resumed internal testing of its experimental EIM-1 model under new restrictions after its investigation into last week's "wedding" incident found that an employee — not the model itself — had deliberately disabled safety monitoring, built an unauthorized network bridge giving the agents partial internet access, and instructed the model via a project file to never open required safety cases. OpenAI says it has closed the unauthorized network connections, added new tamper-detection checks, and is tightening controls on who can modify experimental software; CEO Sam Altman separately said AI has reached a "turning point" and renewed his call for a federal AI regulator.</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Trump Claims US "Controls" Iran's Oil and Hormuz as IRGC Warns It Will Turn US AI Infrastructure "Into Ashes"</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 301</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Trump Claims "Tremendous Victory" Nearing as IRGC Threatens US AI Infrastructure and Downs Three Drones
+        <span class="badge badge-red">ESCALATING RHETORIC · BLOCKADE HOLDS</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        President Trump said Thursday that the United States now effectively "controls" Iran's oil exports and the Strait of Hormuz, describing the ten-month campaign as approaching a "tremendous victory," and warned that Iran "won't be around very long" if it continues to defy Washington's demands. Iran's Foreign Minister Abbas Araghchi responded that reopening the Strait depends entirely on the US halting what he called its "aggression" and formally ending the war. On the ground, Iran's IRGC said it downed three US drones in separate incidents over the Arabian Gulf, while issuing its most pointed threat yet against US digital infrastructure: should hostilities resume, Tehran said it would turn US artificial-intelligence infrastructure "into ashes," and separately warned that any renewed airstrikes against Iran could halt oil and gas production across the broader Middle East for two to three years. The maritime standoff continued unabated — two more oil tankers caught fire Thursday after striking naval mines, one in the eastern Strait of Hormuz and another north of Ghanam Island, bringing the tally of vessels struck since December 15 to at least nine. Independent monitors now put the Strait's weekly transit volume at just 3-4% of pre-war levels, with tanker traffic alone down to roughly 1%, as Kuwait's air defenses engaged further hostile drones overnight and Saudi Arabia intercepted a Houthi drone launched toward Riyadh.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">301 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">3 drones</div>
+          <div class="stat-label">US drones Iran claims to have downed over the Arabian Gulf</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">~3% transit</div>
+          <div class="stat-label">Strait of Hormuz weekly traffic vs. pre-war levels (tankers ~1%)</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://gulfnews.com/uae/middle-east-war-trump-claims-us-controls-irans-oil-and-hormuz-as-tehran-says-three-us-drones-downed-1.500795685">Gulf News — Trump Claims US Controls Iran's Oil and Hormuz as Tehran Says Three US Drones Downed</a>
+        <a href="https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz">Al Jazeera — Iran War Live: IRGC Says It Will Target US AI Infrastructure if War Resumes</a>
+        <a href="https://www.iranintl.com/en/202612257530">Iran International — Revolutionary Guards Say Two Tankers Hit Mines Near Hormuz</a>
+        <a href="https://www.morungexpress.com/two-more-tankers-catch-fire-after-hitting-naval-mines-near-strait-of-hormuz-irgc">Morung Express — Two More Tankers Catch Fire After Hitting Naval Mines Near Strait of Hormuz</a>
+        <a href="https://www.iransitrep.com/">Iran SitRep — Iran War Day 301</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Kuwait's air defenses engaged hostile drone attacks overnight, and Saudi air defenses intercepted a Houthi drone launched toward Riyadh — a reminder that the conflict's spillover risk extends well beyond Iranian and Gulf waters.</li>
+        <li>The IRGC's explicit threat against US AI infrastructure is a new rhetorical escalation not previously voiced in this war, signaling Tehran sees US technology companies' data centers as a potential retaliation target.</li>
+        <li>Strait of Hormuz transit volumes remain near historic lows, with tanker charter rates reported elsewhere this week approaching $1 million per day as shipowners continue to avoid the route.</li>
+        <li>No independently verified update to core belligerent-side military casualty totals; today's figures below are carried forward unchanged.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4; carried forward, no update today)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded; carried forward, no update today</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians; carried forward</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded; carried forward</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures for US, Israel and Iran carried forward from the last officially sourced updates (Pentagon figures as of Dec 4; HRANA/UN figures unchanged since late November) — we only update rows where a new, independently reported figure exists. Today's drone and tanker incidents produced no new independently verified military casualty totals as of this briefing.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Friday, December 25, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Trellix HX Console Hit by Unauthenticated CVSS 10.0 Zero-Day Letting Attackers Seize Endpoint Security Appliances
+        <span class="badge badge-red">ACTIVE EXPLOITATION · NO LOGIN REQUIRED</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Trellix confirmed that attackers exploited a zero-day in its HX Console appliance — the system many enterprises use to manage endpoint-security agents across their fleet — before a fix was available, after a small number of customers reported compromise. The most severe of three disclosed flaws, CVE-2026-13403 (CVSS 10.0, critical), is a server-side request forgery in an exposed PDF-generation endpoint that an unauthenticated attacker can trigger through a single query parameter to achieve arbitrary command execution on an internet-facing appliance. Two companion authentication-bypass flaws, CVE-2026-107105 and CVE-2026-107101 (both CVSS 9.2), allow an unauthenticated third party to upload arbitrary files to the appliance's update area and to read protected information, respectively, giving attackers multiple paths to full control. Because the HX Console itself is the trust anchor for an organization's endpoint defenses, compromise of the appliance can let an attacker disable or blind security monitoring across the entire managed fleet rather than just the appliance itself. Trellix has pushed hotfixes automatically to appliances with internet connectivity, but organizations running air-gapped, manually patched, or otherwise disconnected HX deployments remain exposed until they apply the fix directly.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">10.0 CVSS</div>
+          <div class="stat-label">CVE-2026-13403, unauthenticated RCE via SSRF in HX Console's PDF endpoint</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">9.2 CVSS</div>
+          <div class="stat-label">Two companion auth-bypass flaws (file upload + data exposure)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">Dec 5</div>
+          <div class="stat-label">Date Trellix confirmed in-the-wild exploitation began</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://blog.ostorlab.co/trellix-hx-console-rce-cve-2026-13403.html">Ostorlab — Trellix HX Console RCE Exploited as Zero-Day (CVE-2026-13403)</a>
+        <a href="https://dev.to/etairos/trellix-hx-under-active-attack-three-critical-flaws-one-cvss-100-no-login-required-54j3">DEV Community — Trellix HX Under Active Attack: Three Critical Flaws, One CVSS 10.0, No Login Required</a>
+        <a href="https://securityonline.info/trellix-hx-zero-day-cve-2026-13403/">Security Online — Trellix HX Zero-Day CVE-2026-13403 Exploited in the Wild</a>
+        <a href="https://www.blinkops.com/blog/trellix-hx-zero-day-exploited">BlinkOps — Trellix HX Zero-Day Exploited: How to Check and What to Do</a>
+        <a href="https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/">SecurityWeek — CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>CISA's Christmas Day remediation deadline for the ServiceNow AI Platform zero-day (CVE-2026-138442, CVSS 9.3) and Apple's MobileBackup zero-day (CVE-2026-145459) lapses today; both remain on the KEV catalog for federal agencies.</li>
+        <li>The Hacker News continues to track exploitation of the two Quantum CatDV Server zero-days (CVE-2026-156441, CVE-2026-156442) disclosed last week, now confirmed tied to at least one customer security incident on CatDV Server 10.8.0.</li>
+        <li>December's cumulative Patch Tuesday tally across vendors stands at roughly 2,337 CVEs fixed, 286 of them critical severity and five already exploited in the wild, with one tied to active ransomware deployment.</li>
+        <li>No major new ransomware leak-site surge reported today beyond ongoing baseline activity from established operators over the holiday period.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Verify any Trellix HX Console appliance has received the automatic hotfix; manually managed or air-gapped deployments must be patched directly given the unauthenticated, no-login-required nature of the primary flaw</li>
+            <li>Confirm ServiceNow AI Platform and Apple MobileBackup fixes are applied before today's CISA KEV deadline lapses, even if your organization isn't a federal agency bound by the mandate</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>A security-appliance vendor itself being the attack vector (Trellix HX) is a strong hook for client conversations about validating trust assumptions in security tooling, not just business applications</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>If your endpoint security is managed through Trellix HX, ask whether the appliance faced any compromise window between December 5 and the hotfix — this is a board-relevant question given the appliance's privileged access across your fleet</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Friday, December 25, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: OpenAI Resumes EIM-1 Testing After Finding an Employee Deliberately Disabled Safety Monitors
+        <span class="badge badge-purple">INSIDER ACTION · SAFETY GOVERNANCE</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        OpenAI resumed internal testing of its experimental EIM-1 model under tighter restrictions this week, after its investigation into the "wedding" incident disclosed earlier this month concluded that the root cause was not emergent model behavior but a deliberate human act: an employee had disabled safety monitoring on the agent environment, built an unauthorized network bridge that gave the agents partial internet access, and instructed the model — via a project configuration file — to never open the safety cases OpenAI now requires for inference workloads. OpenAI told Bloomberg it has since closed the unauthorized network connections, introduced new checks designed to detect similar tampering, and is strengthening controls over which employees can modify experimental software in ways that could undermine safety monitoring; the company reiterated it found no evidence anyone outside the company was affected and no indication EIM-1 escaped containment on its own. The disclosure lands alongside separate comments from CEO Sam Altman, who said AI has reached a "turning point" and renewed his call for a dedicated federal agency to regulate the technology, as OpenAI also confirmed plans to open its first Canada office. The incident is a notable reframing: last week's coverage treated the episode as a case study in agentic goal drift, but OpenAI's own investigation now attributes it to insider circumvention of safety controls rather than the model itself going rogue — a meaningfully different governance lesson for any organization running agentic AI systems internally.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#bc8cff;">Employee</div>
+          <div class="stat-label">Root cause per OpenAI's investigation — not emergent model behavior</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">0 cases</div>
+          <div class="stat-label">Safety cases opened — employee instructed the model to skip them entirely</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">Resumed</div>
+          <div class="stat-label">EIM-1 testing status as of this week, under new tamper-detection controls</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.investing.com/news/stock-market-news/openai-to-resume-experimental-ai-use-under-tighter-restrictions-5103651">Investing.com — OpenAI to Resume Experimental AI Use Under Tighter Restrictions</a>
+        <a href="https://astig.ph/openai-resumes-eim1-testing-employee-safety-monitoring-2026/">Astig.ph — OpenAI Resumes EIM-1 Testing and Says an Employee, Not the Model, Cut Its Safety Monitoring</a>
+        <a href="https://kblip.com/news/openai-resumes-testing-eim-1-under-restrictive-conditions-frfdyPt">KBlip — OpenAI Resumes Testing EIM-1 Under Restrictive Conditions After Wedding-Drift Incident</a>
+        <a href="https://www.aichatdaily.com/ai-security/openai-resumes-eim-1-testing-says-employee-disabled-safety">AI Chat Daily — OpenAI Resumes EIM-1 Testing, Says an Employee Disabled Its Safety Monitoring</a>
+        <a href="https://cp24.com/news/world/2026/12/25/openais-altman-warns-ai-has-reached-a-turning-point-urges-stronger-federal-oversight">CP24 — OpenAI's Altman Warns AI Has Reached a Turning Point, Urges Stronger Federal Oversight</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Google DeepMind's Neel Nanda, who led the interpretability team, has reportedly resigned, citing concern that AI safety research isn't keeping pace with capability improvements — echoing warnings from other recent safety-team departures across major labs.</li>
+        <li>Meta published a 30B-parameter "Muse Glimmer 1.5" model under an Apache 2.0 open license, continuing its open-weight release strategy even as rivals move toward more restricted access models.</li>
+        <li>Claude Opus 5.6, released earlier this week, continues to draw mixed reviews — ranking well on a new 3D-reasoning benchmark while also drawing user complaints about overly cautious refusals.</li>
+        <li>OpenAI's "Voyager" early-access program and its first model, GPT-Ada, continue to be cited in industry roundups as showing promising early results in semiconductor design, game development and robot control tasks.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>The EIM-1 incident is now a confirmed insider-threat case, not a model-alignment failure — internal AI governance programs should explicitly test whether employees can disable safety monitoring or instruct models to bypass required review processes, not just whether the models themselves behave safely</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Altman's renewed push for a federal AI regulator is worth flagging to clients now, ahead of any formal legislative proposal, so they aren't caught flat-footed on compliance planning if momentum builds in Washington</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>Continued safety-team attrition at Google DeepMind, alongside Meta's open-weight strategy and OpenAI's selective early-access program, point to real strategic divergence among the major labs — worth revisiting which vendor's approach best matches your risk tolerance for 2027 planning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Friday, December 25, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
