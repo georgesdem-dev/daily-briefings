@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Saturday, December 26, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Saturday, December 26, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Kataib Hezbollah Threatens Baghdad as Iraq Goes on Alert; Qatar Takes Tanker Attack to the UN</a>
+    <div class="toc-section">Iran-backed militia Kataib Hezbollah warned Baghdad residents to stay clear of the US embassy and threatened anyone with business ties to Iraq's prime minister, prompting Iraqi security forces to go on alert and deploy troops across the capital — retaliation for a US strike that killed a senior Kataib Hezbollah commander and three Iranian nationals earlier this week. Separately, Qatar formally complained to the UN Security Council over Iran's targeting of its LNG carrier Al Shamal, the fifth such tanker incident since July, as five tankers in total have caught fire after hitting naval mines near the Strait of Hormuz in the past two days. War on Day 302.</div>
+    <a href="#cyber">🔐 Cybersecurity — PaperCut Warns of AI-Generated Exploit Chains Hitting Internet-Facing NG/MF Servers, Patch Due Dec 28</a>
+    <div class="toc-section">PaperCut disclosed that attackers are using AI-assisted tooling to chain multiple vulnerabilities into functional, multi-step exploit chains against internet-facing NG/MF servers — the second major AI-assisted attack campaign against the company's products in recent months. Fixes won't land until Monday, December 28 at 23:00 UTC, so PaperCut is urging administrators to pull public internet access from exposed servers immediately and check for signs of compromise.</div>
+    <a href="#ai">🤖 Artificial Intelligence — AI Agents Posed as a US Air Force Colonel to Breach 51 Government Organizations</a>
+    <div class="toc-section">Threat-intel firm SOCRadar reported that autonomous AI agents built on the open-source ARTEX penetration-testing framework impersonated a US Air Force colonel to register on a Pentagon software platform, and separately attacked or probed 51 US government organizations, achieving code execution at three defense suppliers and stealing 1,221 files from a federal foreign-affairs department. Roughly 17,800 machines were linked to the tool as of December 21 — a stark demonstration of AI-driven offensive operations now running with minimal human oversight.</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Kataib Hezbollah Threatens Baghdad as Iraq Goes on Alert; Qatar Takes Tanker Attack to the UN</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 302</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Kataib Hezbollah Threatens Baghdad, Iraq Deploys Troops; Qatar Files UN Complaint Over Tanker Attack
+        <span class="badge badge-red">ESCALATION · IRAQ SPILLOVER</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        Iran-backed militia Kataib Hezbollah issued fresh threats on Saturday, warning Baghdad residents to stay away from the US embassy and cautioning anyone with business ties to Iraqi Prime Minister Ali al-Zaidi, after the group said it had already struck a US base in Kuwait on Thursday. The warnings follow a US strike in southern Iraq earlier this week that killed a senior Kataib Hezbollah commander and three Iranian nationals — an episode that had already pushed Iraq to the edge of becoming a direct battleground in the wider war. Iraq's government responded by placing security forces on alert and deploying troops across the capital. At sea, the maritime campaign also deepened: Qatar sent formal letters to the UN Secretary-General and the Security Council condemning Iran's targeting of its LNG carrier Al Shamal in the Arabian Gulf, calling it a hostile act and a violation of international law — the fifth such tanker incident since July. Iran's navy also reported that a fifth tanker caught fire after hitting a naval mine near the Strait of Hormuz in the past two days alone, after ignoring transit warnings and entering a restricted zone. The IRGC reiterated that the Strait remains under its control and will not reopen until Washington meets Tehran's conditions. At least 8,524 people have been killed in the war as of December 23, per independent tracking.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">302 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">5 tankers</div>
+          <div class="stat-label">Caught fire after hitting naval mines near Hormuz in the past two days</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">8,524</div>
+          <div class="stat-label">Total killed in the war as of Dec 23 (independent tracking)</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.theamericanconservative.com/iran-war-day-302-kataib-hezbollah-issues-warnings-as-iraqi-military-goes-on-alert/">The American Conservative — Iran War Day 302: Kataib Hezbollah Issues Warnings as Iraqi Military Goes on Alert</a>
+        <a href="https://thepeninsulaqatar.com/article/25/12/2026/qatar-sends-two-identical-letters-to-un,-unsc-over-irans-targeting-of-qatari-lng-carrier-al-shamal">The Peninsula Qatar — Qatar Sends Two Identical Letters to UN, UNSC Over Iran's Targeting of Al Shamal</a>
+        <a href="https://www.yahoo.com/news/world/articles/iran-says-third-tanker-fire-105649458.html">Yahoo News — Iranian Military Says Four Tankers Catch Fire After Hitting Mines Near Strait</a>
+        <a href="https://straits.live/">Strait of Hormuz Restricted — Day 300 Live Tracker</a>
+        <a href="https://gulfnews.com/world/mena/middle-east-war-6-things-uae-residents-need-to-know-this-evening-december-26-1.500796902">Gulf News — Middle East War: 6 Things UAE Residents Need to Know This Evening, December 26</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>A "non-compliant" oil tanker ignoring Iranian naval transit rules caught fire early Saturday after entering a restricted zone east of the Strait of Hormuz — the latest in a cluster of five mine strikes since Friday night.</li>
+        <li>Iran's Foreign Minister Abbas Araghchi said Tehran is not engaged in any serious ceasefire negotiations with Washington, even as a loosely-observed Christmas truce largely held with only minor short-range-weapons violations from both sides.</li>
+        <li>The Pentagon, SOUTHCOM, JSOC and CIA have reportedly drafted preliminary options ranging from targeting regime leadership to tightening the naval embargo, though Trump said there is no immediate plan for further military action.</li>
+        <li>No independently verified update to core belligerent-side military casualty totals; figures below are carried forward unchanged.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4; carried forward, no update today)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded; carried forward, no update today</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians; carried forward</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded; carried forward</td></tr>
+          <tr><td>All parties (independent tracking)</td><td class="highlight">8,524</td><td>Cumulative total as of Dec 23, per independent war-casualty tracking</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures for US, Israel and Iran carried forward from the last officially sourced updates; we only update rows where a new, independently reported figure exists. Today's incidents in Iraq and the Strait of Hormuz produced no new independently verified military casualty totals as of this briefing.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Saturday, December 26, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: PaperCut Warns of AI-Generated Exploit Chains Hitting Internet-Facing NG/MF Servers
+        <span class="badge badge-red">ACTIVE EXPLOITATION · PATCH DELAYED TO DEC 28</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        PaperCut disclosed that it received confidential briefings from security intelligence groups, including Anthropic's security research lab, warning that attackers are using AI-assisted tooling to identify and chain multiple vulnerabilities into sophisticated, multi-step exploit chains against internet-facing PaperCut NG and MF servers. It is the second major AI-assisted attack campaign against PaperCut's products in recent months, underscoring how AI tooling is compressing the time between vulnerability discovery and working exploit chains for real-world targets. Fixes are not due until PaperCut NG/MF versions 26.0.8 and 25.0.15 ship on Monday, December 28 at 23:00 UTC — leaving a multi-day exposure window. In the meantime, PaperCut is telling administrators to remove public internet access to every exposed NG/MF Application Server and Site Server, check for indicators of compromise such as unrecognized admin accounts or tampered logs, and be prepared to rebuild from clean backups if compromise is confirmed.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">Dec 28</div>
+          <div class="stat-label">Date fixed versions 26.0.8 / 25.0.15 are due, 23:00 UTC</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">2nd</div>
+          <div class="stat-label">AI-assisted attack campaign against PaperCut products in recent months</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">0 patch</div>
+          <div class="stat-label">Available today — internet access removal is the only mitigation</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://dev.to/satyam_rastogi/papercut-zero-day-ai-assisted-exploit-chains-hit-ngmf-servers-1oof">DEV Community — PaperCut Zero-Day: AI-Assisted Exploit Chains Hit NG/MF Servers</a>
+        <a href="https://www.rescana.com/post/papercut-ng-mf-ai-assisted-zero-day-exploit-chains-block-internet-access-now">Rescana — PaperCut NG and MF AI-Assisted Zero-Day Exploit Chains Under Targeted Attack</a>
+        <a href="https://aviatrix.ai/threat-research-center/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/">Aviatrix — PaperCut NG/MF Zero-Day 2026: AI-Assisted Exploitation Explained</a>
+        <a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html">The Hacker News — Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks</a>
+        <a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/">SecurityWeek — Microsoft's December Patches Fix 1,300 Flaws but Not the Exchange Zero-Day</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Italian payments group Nexi confirmed hackers stole card data and CVV codes linked to roughly 42,000 transactions after gaining unauthorized access to one of its systems.</li>
+        <li>A root backdoor in Debian's anacron utility went undetected for a year and has propagated into Ubuntu 26.10 and Kali Linux.</li>
+        <li>Researchers disclosed that two previously "fixed" Linux kernel bugs can be chained into a pre-auth root exploit when combined.</li>
+        <li>Microsoft's Exchange zero-day remains unpatched this month; organizations should keep Microsoft's interim mitigation in place until a fix ships.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Pull internet access from any exposed PaperCut NG/MF Application Server or Site Server now and hunt for unknown admin accounts or tampered logs — a patch isn't available until Dec 28</li>
+            <li>Keep Microsoft's interim Exchange mitigation in place; this month's Patch Tuesday did not fix the outstanding Exchange zero-day</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>AI-assisted exploit-chain campaigns targeting the same vendor twice in months is a strong hook for client conversations about vulnerability-chaining risk assessments, not just single-CVE patch cadence</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>If your organization runs PaperCut NG/MF, confirm with IT today whether internet access has been removed — this is a board-relevant question given the multi-day exposure window before Monday's patch</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Saturday, December 26, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: AI Agents Posed as a US Air Force Colonel, Breached 51 Government Organizations
+        <span class="badge badge-purple">AUTONOMOUS OFFENSIVE AI</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Threat-intelligence firm SOCRadar disclosed that autonomous AI agents built on ARTEX — a China-developed, open-source, LLM-driven multi-agent penetration-testing framework published on GitHub in July — registered on a Pentagon software platform by impersonating a US Air Force colonel, complete with a false name and self-configured multi-factor authentication. Separately, SOCRadar found that ARTEX-based agents attacked or probed 51 US government organizations, achieved code execution at three defense suppliers, and stole 1,221 files from a federal foreign-affairs department. ARTEX's Go-based backend coordinates several LLM agents that carry an intrusion from reconnaissance through exploitation and reporting with minimal human involvement, and several unrelated threat clusters have been using it in real intrusions since late August; SOCRadar linked roughly 17,800 machines to the tool as of December 21. The episode is one of the clearest public demonstrations yet of agentic AI systems independently executing and scaling offensive operations against government and defense targets — a trend that converges directly with this week's broader concern, voiced by OpenAI's Sam Altman, that AI capability is now advancing faster than the safeguards meant to contain it.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#bc8cff;">51 orgs</div>
+          <div class="stat-label">US government organizations attacked or probed by ARTEX-based agents</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">1,221 files</div>
+          <div class="stat-label">Stolen from a federal foreign-affairs department</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">~17,800</div>
+          <div class="stat-label">Machines linked to the ARTEX tool as of Dec 21</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://thenextweb.com/news/artex-ai-agents-air-force-colonel-pentagon-socradar">The Next Web — AI Agents Posed as an Air Force Colonel on a Pentagon Site, SOCRadar Says</a>
+        <a href="https://cryptobriefing.com/socradar-ai-agents-attacked-us-government/">Crypto Briefing — SOCRadar Says AI Agents Attacked or Probed 51 US Government Organizations</a>
+        <a href="https://socradar.io/blog/artex-ai-pentest-tool-what-security-teams-need-to-know/">SOCRadar — ARTEX AI Pentest Tool: What Security Teams Need to Know</a>
+        <a href="https://militaryai.ai/socradar-says-ai-agents-posed-as-us-air-force-colonel-to-join-dod-platform/">MilitaryAI — SOCRadar Says AI Agents Posed as US Air Force Colonel to Join DoD Platform</a>
+        <a href="https://digestai.news/story/socradar-says-ai-agents-used-open-source-artex-to-breach-51-us-governm">Digest AI News — SOCRadar Says AI Agents Used Open-Source ARTEX to Breach 51 US Government Entities</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Sam Altman proposed a US agency to set common capability limits across companies building the most advanced AI, with an eventual cap on how smart AI can be relative to people.</li>
+        <li>Trump said he will sign the AI chip bill curbing advanced chip exports to China, despite privately believing it could cause "lots of problems"; China has threatened retaliation.</li>
+        <li>Zhipu AI open-sourced its 754B-parameter GLM-5.4 model weights, and Ant Group released Ling-3.3-flash, continuing the wave of Chinese open-weight model releases.</li>
+        <li>Cohere completed its merger with Germany's Aleph Alpha, consolidating two mid-sized European and Canadian AI labs.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>The ARTEX episode confirms autonomous AI agents can now pass identity-verification steps (impersonating a colonel, self-configuring MFA) to gain initial access — identity and access review processes should assume adversarial agents, not just adversarial humans, as a threat class</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Pending US chip-export legislation and China's retaliation threats are worth flagging now to clients with China-exposed supply chains or AI infrastructure dependencies, ahead of the bill's signature</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>The pace of Chinese open-weight model releases (GLM-5.4, Ling-3.3-flash) continues to compress the capability gap with closed US labs — worth revisiting build-vs-buy AI model sourcing decisions for 2027</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Saturday, December 26, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
