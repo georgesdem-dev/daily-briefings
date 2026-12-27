@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Sunday, December 27, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Sunday, December 27, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Israel Kills Hezbollah's Military Commander in Lebanon as Trump Postpones Threatened Strikes on Iran's Energy Infrastructure</a>
+    <div class="toc-section">An Israeli air strike killed Hezbollah's military commander in Lebanon, prompting Iran to denounce it as a "terrorist act" and accuse Israel of being "gripped by a form of madness," while Iraq remains on high alert over separate Iran-backed militia threats. President Trump postponed threatened strikes on Iran's energy infrastructure — which he had vowed to "obliterate" if the Strait of Hormuz were not fully reopened by Monday evening — as the two sides began initial conversations about peace talks built around six US demands, including a five-year halt to Iran's missile program and zero uranium enrichment. Iran's Atomic Energy Organisation chief said nuclear work will continue "stronger than before," and four more "violating" tankers caught fire after hitting naval mines in the Strait early Sunday.</div>
+    <a href="#cyber">🔐 Cybersecurity — HelloFresh Confirms AI-Powered Breach Exposed Customer Data Across All Eight of Its Meal-Kit Brands</a>
+    <div class="toc-section">HelloFresh disclosed that attackers used "AI-powered methods" to access customer names, contact details, addresses and order history across its full brand portfolio — HelloFresh, Factor, EveryPlate, Green Chef, Good Chop, Pets Table, Chefs Plate and Youfoodz — though passwords and full payment details were not exposed. The disclosure lands the same week AI-assisted attackers hit settlement accounts at more than 50 Chinese payment institutions on Christmas Eve, underscoring how AI-tooled intrusions are now hitting consumer brands and financial infrastructure alike.</div>
+    <a href="#ai">🤖 Artificial Intelligence — AI-Assisted Hacker Drains $13.58M From Crypto Exchange Paribu in 12 Minutes</a>
+    <div class="toc-section">Turkish crypto exchange Paribu said an AI-assisted attacker exploited a SQL injection flaw in a third-party security product to steal GitHub sessions, bypass code signing and obtain deployment keys — then drained $13.58 million from its hot wallet across 39 withdrawals in just 12 minutes. Paribu says the AI compressed what would normally be months of reconnaissance and testing into minutes, detected and contained the intrusion within 37 minutes, and has already covered over half the loss; user private keys and its custody cold-storage signing keys were never compromised.</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Israel Kills Hezbollah's Military Commander in Lebanon as Trump Postpones Threatened Strikes on Iran's Energy Infrastructure</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 303</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Israel Strikes Hezbollah Commander in Lebanon as Trump Holds Off on Iran Energy Strikes, Floats Peace Talks
+        <span class="badge badge-orange">DE-ESCALATION SIGNALS · NEW FLASHPOINT IN LEBANON</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        An Israeli air strike in Lebanon killed Hezbollah's military commander, prompting Tehran to denounce the strike as a "terrorist act" and accuse Israel of being "gripped by a form of madness." The killing opens a fresh flashpoint even as Iraq remains separately on high alert following this week's Kataib Hezbollah threats against Baghdad. On the US-Iran track, President Trump postponed strikes he had threatened against Iran's energy infrastructure — warning he would "obliterate" such targets if the Strait of Hormuz were not fully reopened by Monday evening — as the two governments began initial, still-informal conversations about peace talks. The emerging US framework reportedly includes six demands, among them a five-year halt to Iran's missile program, an end to financing for regional proxy groups, and zero uranium enrichment. Tehran pushed back on the nuclear demand specifically: Atomic Energy Organisation chief Mohammad Eslami said Iran's nuclear work will continue "stronger than before," while President Masoud Pezeshkian said arrangements are in place for the armed forces to keep producing missiles and drones around the clock. At sea, Iran's Army and IRGC navies reported four more "violating" oil tankers exploded after striking naval mines in the Strait of Hormuz early Sunday, two described as conducting illicit ship-to-ship "oil smuggling" transfers; a separate tanker was also hit by an unidentified projectile while transiting the Strait on December 25.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">303 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">6 demands</div>
+          <div class="stat-label">US peace-talk conditions reported, incl. zero uranium enrichment</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">4 tankers</div>
+          <div class="stat-label">Caught fire after hitting mines in the Strait of Hormuz, Sunday</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.aljazeera.com/news/liveblog/2026/12/27/iran-war-live-israel-claims-killing-hezbollah-official-iraq-on-high-alert">Al Jazeera — Iran War Live: Tehran Says Israel "Gripped by Madness" as Strikes Intensify</a>
+        <a href="https://gulfnews.com/world/mena/middle-east-conflict-iraq-on-alert-over-iran-backed-militia-threats-as-israel-targets-hezbollah-chief-in-lebanon-1.500797100">Gulf News — Iraq on Alert Over Iran-Backed Militia Threats as Israel Targets Hezbollah Chief in Lebanon</a>
+        <a href="https://www.iranintl.com/en/liveblog/202612267802">Iran International — Iran's Nuclear Chief Says No Slowdown in Nuclear Work, No Uranium Transfer Talks</a>
+        <a href="https://www.chinadaily.com.cn/a/202612/27/WS6b30f97ae4b03ebf851a4988.html">China Daily — Iran Says 4 "Violating" Oil Tankers Explode After Hitting Mines in the Strait of Hormuz</a>
+        <a href="https://www.defconlevel.com/alert/2026-12-27-united-kingdom-maritime-trade-operations-tanker-reports-projectile-strike-in-strait-of-hormuz">DEFCON Level / UKMTO — Tanker Reports Projectile Strike in Strait of Hormuz</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Iraq's security posture remains elevated following Kataib Hezbollah's threats against Baghdad and the US embassy earlier this week, with today's separate Lebanon strike adding to the sense of a widening, multi-front conflict.</li>
+        <li>Trump's postponed "obliterate" threat against Iran's energy infrastructure was explicitly tied to the Monday-evening Hormuz reopening deadline — a deadline that, per today's tanker incidents, Iran shows no sign of meeting.</li>
+        <li>The reported six US demands go notably further than prior ceasefire frameworks floated earlier in the war, with zero uranium enrichment a likely non-starter given today's statements from Iran's Atomic Energy Organisation.</li>
+        <li>No independently verified update to core belligerent-side military casualty totals; figures below are carried forward unchanged.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4; carried forward, no update today)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded; carried forward, no update today</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians; carried forward</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded; carried forward</td></tr>
+          <tr><td>All parties (independent tracking)</td><td class="highlight">8,524</td><td>Cumulative total as of Dec 23, per independent war-casualty tracking; carried forward</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures for US, Israel and Iran carried forward from the last officially sourced updates; we only update rows where a new, independently reported figure exists. Today's strikes in Lebanon and Hormuz tanker incidents produced no new independently verified military casualty totals as of this briefing.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Sunday, December 27, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: HelloFresh Confirms AI-Powered Breach Exposed Customer Data Across All Eight Brands
+        <span class="badge badge-orange">CONSUMER DATA EXPOSED · NAMES, ADDRESSES, ORDERS</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Meal-kit giant HelloFresh confirmed that attackers used "AI-powered methods" to access customer data spanning its entire brand portfolio — HelloFresh itself plus Factor, EveryPlate, Green Chef, Good Chop and Pets Table in the US, Chefs Plate in Canada, and Youfoodz in Australia. The company said it became aware of the intrusion on December 21 and disclosed it on December 24; exposed data includes customer names, contact details, addresses and order history, though HelloFresh says passwords and full payment details were not accessed. The company has not disclosed how many customers were affected, which countries they're in, which specific brands were hit, what threat actor was responsible, or exactly how the attackers used AI to gain access — leaving significant uncertainty about the breach's true scope. The disclosure arrives in the same week that AI-assisted attackers separately hit settlement accounts at more than 50 third-party payment institutions in China on Christmas Eve, exploiting ERP and office-automation software (mostly from Chinese vendors Kingdee and Yonyou) to inject unauthorized payment instructions directly to banks — a reminder that AI-tooled intrusions are now hitting both consumer-facing brands and core financial plumbing in the same week.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">8 brands</div>
+          <div class="stat-label">HelloFresh brands affected, incl. Factor, Green Chef, Youfoodz</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">Dec 21-24</div>
+          <div class="stat-label">Discovery-to-disclosure window</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">50+ firms</div>
+          <div class="stat-label">Chinese payment institutions separately hit on Christmas Eve</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://mlq.ai/news/hellofresh-says-ai-powered-hackers-accessed-customer-data-across-its-brands/">MLQ.ai — HelloFresh Says AI-Powered Hackers Accessed Customer Data Across Its Brands</a>
+        <a href="https://www.notebookcheck.net/HelloFresh-data-breach-What-was-exposed-and-what-to-do-now.1489216.0.html">Notebookcheck — HelloFresh Data Breach: What Was Exposed and What to Do Now</a>
+        <a href="https://www.bloomberg.com/news/articles/2026-12-27/china-payment-accounts-hit-in-christmas-eve-cyberattacks-caixin">Bloomberg — China Payment Accounts Hit in Christmas Eve Cyberattacks: Caixin</a>
+        <a href="https://www.scmp.com/tech/tech-trends/article/3379453/ai-hacks-target-chinese-corporate-payment-links-banks-causing-millions-losses-report">South China Morning Post — AI Hacks Target Chinese Corporate Payment Links to Banks, Causing Millions in Losses</a>
+        <a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html">The Hacker News — Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>CISA continues urging immediate patching of CVE-2026-138442, the critical sandbox-escape zero-day in the ServiceNow AI Platform, and the two actively exploited Quantum CatDV flaws now on its Known Exploited Vulnerabilities catalog.</li>
+        <li>Apple's CVE-2026-145459 MobileBackup zero-day patch continues to roll out; the flaw allowed malicious code execution via a specially crafted database processed during iPhone backups.</li>
+        <li>December's cumulative Patch Tuesday tally stands at 2,337 CVEs across 49 updates, with one flaw tied to active ransomware deployment.</li>
+        <li>India's IT minister renewed calls for AI regulation, saying AI now drives a significant share of emerging cyber threats — echoing the same theme running through this week's HelloFresh and Chinese payment-firm incidents.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>If you operate a consumer-facing e-commerce or subscription brand, assume AI-tooled attackers are actively probing for the same class of access HelloFresh disclosed — review logging and anomaly detection on customer-data access paths now, not after a breach notice</li>
+            <li>For China-exposed finance operations, confirm extra approval procedures are in place for online transfers, per the central bank's post-Christmas-Eve guidance to corporate clients</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>HelloFresh's vague disclosure (no scope, no threat actor, no entry-point detail) is a useful talking point for clients on what "AI-powered" breach disclosures are and aren't telling the public — and why incident-response transparency standards matter</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>If your company uses HelloFresh or any of its eight brands for employee benefits or catering programs, flag the exposure to affected employees even though HelloFresh hasn't disclosed full scope</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Sunday, December 27, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: AI-Assisted Hacker Drains $13.58M From Crypto Exchange Paribu in 12 Minutes
+        <span class="badge badge-purple">ADVERSARIAL AI · FINANCIAL CRIME</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Turkish crypto exchange Paribu disclosed that an AI-assisted attacker exploited a SQL injection flaw in a third-party security product to steal GitHub session tokens, bypass code signing, and obtain deployment keys — then used that access to drain $13.58 million from the exchange's hot wallet across 39 withdrawals in just 12 minutes. Paribu's preliminary report says the attacker used AI to compress what would normally take months of reconnaissance and vulnerability testing into a matter of minutes, a claim that — if accurate — marks one of the clearest real-world demonstrations yet of AI collapsing the traditional attacker timeline from initial access to cash-out. Paribu's own detection systems identified and contained the intrusion within 37 minutes, user private keys were never compromised, and its custody cold-storage signing keys remained intact throughout; the company says it has already covered more than half of the stolen funds from its own reserves. The incident lands alongside a wave of other AI-assisted attacks disclosed this week — including the HelloFresh breach above and the Chinese payment-firm intrusions — reinforcing that AI-tooled attacks are no longer a future threat model but a recurring weekly pattern across industries.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#bc8cff;">$13.58M</div>
+          <div class="stat-label">Stolen from Paribu's hot wallet across 39 withdrawals</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">12 min</div>
+          <div class="stat-label">Time to drain funds once access was achieved</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">37 min</div>
+          <div class="stat-label">Time for Paribu to detect and contain the intrusion</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://crypto.news/paribu-crypto-hack-13m-advanced-ai-investigation/">Crypto.news — Paribu Links $13.58M Crypto Hack to Advanced AI That Reduced Months of Analysis to Minutes</a>
+        <a href="https://shiftdelete.net/en/paribu-preliminary-report-attack-ai-sql-injection-github-cookie">ShiftDelete.Net — Paribu Says AI-Assisted Hacker Took $13.58M via a Security Tool</a>
+        <a href="https://phemex.com/news/article/paribu-releases-preliminary-report-on-1358-million-theft-thirdparty-sql-injection-led-to-key-theft-containment-took-37-minutes-107761">Phemex — Paribu Hack Report: $13.58M Stolen via SQL Injection</a>
+        <a href="https://dev.to/solsmint/paribu-hot-wallet-hack-1358m-lost-in-39-withdrawals-3d66">DEV Community — Paribu Hot Wallet Hack: $13.58M Lost in 39 Withdrawals</a>
+        <a href="https://www.kucoin.com/news/flash/paribu-reports-13-58m-theft-via-sql-injection-vulnerability-in-third-party-security-product">KuCoin News — Paribu Reports $13.58M Theft via SQL Injection Vulnerability in Third-Party Security Product</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Microsoft confirmed that AI coding agents are helping develop OneDrive and SharePoint, with AI-generated software already running on hundreds of millions of Windows 11 PCs.</li>
+        <li>SK hynix began mass-producing HBM4E memory for AI accelerators — an eight-die, 32-gigabyte stack delivering over 16 gigabits per second per pin and more than 20% better power efficiency than HBM4.</li>
+        <li>Vercel's AI Gateway Auto Routing entered public beta, adding automated model-selection routing for developers building on multiple LLM providers.</li>
+        <li>Cambodia approved its 2026-2030 national AI strategy, joining a growing list of countries formalizing multi-year AI development plans.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>The Paribu timeline — 12 minutes from access to cash-out, 37 minutes to full containment — shows detection speed now matters as much as prevention; review whether your incident-response runbooks assume attacker timelines measured in hours rather than minutes</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Three distinct AI-assisted financial/data breaches disclosed in a single week (Paribu, HelloFresh, China payment firms) makes a strong case for proactive AI-threat-readiness assessments as a 2027 service offering</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>Microsoft's confirmation that AI-written code already ships to hundreds of millions of PCs is a concrete data point for board discussions on AI-coding-agent adoption timelines and associated code-review governance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Sunday, December 27, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
