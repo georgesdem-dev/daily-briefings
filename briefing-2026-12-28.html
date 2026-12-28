@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Monday, December 28, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Monday, December 28, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Iran Lays Out Seven Conditions for Talks as It Rejects US Direct-Contact Offer, Calling It "Not Diplomacy"</a>
+    <div class="toc-section">Iran set out seven conditions for negotiations and reopening the Strait of Hormuz — including an end to fighting on all fronts, lifting the US naval blockade and oil sanctions, and releasing frozen Iranian assets — after Vice President JD Vance and Treasury Secretary Scott Bessent proposed direct US-Iran contact within days. Iran's Foreign Ministry rejected the offer as "not diplomacy," saying Washington proposed talks while ruling out discussion of the very issues Tehran wants on the table. Three more tankers caught fire after hitting naval mines near the Strait and a fourth was struck by an unidentified projectile, while roughly 310 vessels sit stranded at regional anchorages. Trump said he will decide on next steps in the new year.</div>
+    <a href="#cyber">🔐 Cybersecurity — "Halo2Shell" Public Zero-Day Gives Unauthenticated Attackers SYSTEM Access to HaloPSA Servers, Vendor Pulls Platform Offline</a>
+    <div class="toc-section">An independent researcher published a working, unauthenticated exploit chain for HaloPSA — a widely used MSP ticketing and service-management platform — that lets an attacker with no credentials achieve full Windows SYSTEM-level code execution by abusing a flaw in the ticket-creation API combined with a bundled HTML-to-image conversion tool. Halo Service Solutions took its entire hosted platform offline within roughly an hour of the exploit going public while it prepares a fix, and Huntress is advising self-hosted customers to take HaloPSA offline immediately, including test systems.</div>
+    <a href="#ai">🤖 Artificial Intelligence — Anthropic Confirms Claude Desktop Shipped a Hidden, Encrypted Device-Scanning Binary With No Opt-Out</a>
+    <div class="toc-section">A reverse-engineer discovered that Claude Desktop shipped a secret, encrypted 255KB binary nicknamed "Umber Finch" that collects device-fingerprinting data and phones it home once a server-delivered decryption key unlocks it — with no local decryption key, no way to inspect its contents, and no opt-out in the privacy settings. Anthropic's Addy Osmani confirmed the binary was a test used to catch account-farming and access reselling, and said it never touched chat histories; a Hacker News thread titled "Anthropic engineer confirms putting a trojan in Claude Desktop" passed 1,200 points before Anthropic shipped updated versions that remove the file entirely.</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Iran Lays Out Seven Conditions for Talks as It Rejects US Direct-Contact Offer, Calling It "Not Diplomacy"</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 304</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Iran Sets Seven Conditions for Talks, Rejects US Direct-Contact Offer as "Not Diplomacy"
+        <span class="badge badge-orange">DIPLOMATIC STALEMATE DEEPENS</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        Iranian state television laid out seven conditions Tehran says must be met before negotiations can begin and the Strait of Hormuz can reopen: an end to fighting on all fronts, lifting the US naval blockade, lifting sanctions on Iranian oil exports, and releasing frozen Iranian assets among them. The announcement came after Vice President JD Vance and Treasury Secretary Scott Bessent proposed direct US-Iran contact within a matter of days — an offer Iran's Foreign Ministry spokesperson Esmaeil Baghaei rejected, saying Washington had proposed talks while explicitly ruling out discussion of the issues Tehran considers non-negotiable, which he called "not diplomacy." The diplomatic impasse persists even as both sides reportedly signed a memorandum of understanding back in June to pursue an end to the war through mediators including Pakistan. At sea, the economic and logistical toll continues to mount: Iran's navy reported three more tankers caught fire after striking naval mines in waters east of the Strait after ignoring warnings, and a separate tanker was struck by an unidentified projectile 18 nautical miles northeast of Khasab, Oman, with its crew unharmed. Roughly 310 vessels were sitting stationary across monitored regional anchorages as of December 27, reflecting mounting shipping congestion and a maintained "severe" threat rating for the Strait. Trump indicated he will decide on the war's next phase only after the new year.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">304 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">7 conditions</div>
+          <div class="stat-label">Iran's stated conditions for talks and reopening Hormuz</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">~310 ships</div>
+          <div class="stat-label">Vessels stationary at regional anchorages as of Dec 27</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://moderndiplomacy.eu/2026/12/28/iran-sets-conditions-for-us-talks-demands-end-to-sanctions-and-naval-blockade/">Modern Diplomacy — Iran Sets Conditions for US Talks, Demands End to Sanctions and Naval Blockade</a>
+        <a href="https://clashreport.com/world/articles/iran-says-direct-talks-with-u-s-are-meaningless-without-sanctions-relief-8scy8mt31kl">Clash Report — Iran Says Direct Talks With U.S. Meaningless Without Sanctions Relief</a>
+        <a href="https://www.aljazeera.com/news/liveblog/2026/12/28/iran-war-live-tehran-to-boost-defence-spending-claims-to-down-us-drone">Al Jazeera — Iran War Live: Tehran to Boost Defence Spending; Blasts Rock Beirut</a>
+        <a href="https://gulfnews.com/world/mena/usisrael-iran-war-10-things-uae-residents-need-to-know-today-dec-28-2026-1.500798058">Gulf News — US/Israel-Iran War: 10 Things UAE Residents Need to Know Today</a>
+        <a href="https://aa.com.tr/en/middle-east/tanker-struck-by-unknown-projectile-near-oman-in-strait-of-hormuz-ukmto/4172797">Anadolu Agency — Tanker Struck by Unknown Projectile Near Oman in Strait of Hormuz: UKMTO</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Al Jazeera reports Tehran plans to boost defence spending and claims to have downed a US drone, while blasts were reported rocking Beirut — signs the conflict's multiple fronts remain active even as the US-Iran diplomatic track stalls.</li>
+        <li>The IMF's assessment that Iran's seaborne oil exports have fallen from roughly 1.8 million barrels per day pre-war to zero underscores the economic leverage both sides are weighing in the stalled talks.</li>
+        <li>Saudi Arabia accused Yemen's Iran-backed Houthi movement of attacking an electricity transmission station in Jeddah, damaging a transformer — a reminder the conflict's regional spillover extends well beyond the Gulf.</li>
+        <li>No independently verified update to core belligerent-side military casualty totals; figures below are carried forward unchanged.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4; carried forward, no update today)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded; carried forward, no update today</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians; carried forward</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded; carried forward</td></tr>
+          <tr><td>All parties (independent tracking)</td><td class="highlight">8,524</td><td>Cumulative total as of Dec 23, per independent war-casualty tracking; carried forward</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures for US, Israel and Iran carried forward from the last officially sourced updates; we only update rows where a new, independently reported figure exists. Today's diplomatic exchanges and Hormuz incidents produced no new independently verified military casualty totals as of this briefing.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Monday, December 28, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: "Halo2Shell" Public Zero-Day Gives Unauthenticated Attackers SYSTEM Access to HaloPSA Servers
+        <span class="badge badge-red">PUBLIC EXPLOIT · NO FIX YET · VENDOR OFFLINE</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        An independent researcher published a fully working, unauthenticated exploit chain dubbed "Halo2Shell" for HaloPSA, a widely used MSP ticketing and professional-services-automation platform, on December 27 at roughly 20:35 UTC. The chain starts with an unauthenticated request to HaloPSA's ticket-creation endpoint that triggers an unsafe database operation, then abuses a second flaw in a bundled HTML-to-image conversion tool to achieve code execution as NT AUTHORITY\SYSTEM — full administrative control of the server, with no login required at any step. Halo Service Solutions responded within about an hour, identifying the issue and applying firewall rules across its hosted platform to block the affected API requests, before taking its entire hosted platform offline as a precaution while it investigates and prepares a fix. Because MSPs use HaloPSA to manage ticketing and operations across many downstream client environments, a compromised instance could give an attacker a foothold across an MSP's entire client base — prompting Huntress to advise all self-hosted customers, including test and staging systems, to take their HaloPSA instances offline immediately rather than wait for a patch.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">SYSTEM</div>
+          <div class="stat-label">Privilege level achieved, with zero authentication required</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">~1 hour</div>
+          <div class="stat-label">Time from public exploit release to vendor's platform-wide firewall response</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">0 patch</div>
+          <div class="stat-label">Fix available today — offline is the only full mitigation</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://cybersecuritynews.com/halo2shell-zero-day-exploit/">Cyber Security News — Halo2Shell Zero-Day Exploit Allows Unauthenticated SYSTEM Access to HaloPSA Servers</a>
+        <a href="https://mlq.ai/news/halopsa-takes-all-hosted-servers-offline-after-no-login-exploit/">MLQ.ai — HaloPSA Takes All Hosted Servers Offline After No-Login Exploit</a>
+        <a href="https://protect.computer/news/2026-12-28-halopsa-halo2shell-exploit/">Protect.computer — HaloPSA Goes Offline After Public Unauthenticated Exploit Release</a>
+        <a href="https://securityonline.info/halopsa-remote-code-execution-halo2shell/">Security Online — HaloPSA Remote Code Execution (Halo2Shell): PoC Published</a>
+        <a href="https://forethreat.com/news/halopsa-halo2shell-unauthenticated-rce-dec-2026/">ForeThreat — Public "Halo2Shell" Exploit Chain Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Canadian telecom giant Rogers disclosed its second data breach of 2026, after hackers accessed an internal system storing customer names, email addresses, postal addresses, phone numbers and account numbers for internet and TV customers in three provinces.</li>
+        <li>CISA added six new entries to its Known Exploited Vulnerabilities catalog, including the ServiceNow AI Platform zero-day (CVE-2026-138442) and a critical Node.js 26 JSON.parse flaw (CVE-2026-143945).</li>
+        <li>The HYFLOCK ransomware group listed Mexico's Secretariat of Energy (SENER) as a victim; an exposed server linked to the group contained scripts for mapping Windows networks and testing account access.</li>
+        <li>A new Windows infostealer called AmcaStealer poses as a Microsoft system service and bypasses a Chrome security feature designed to protect stored browser data.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>If you self-host HaloPSA, take it offline now per Huntress's guidance, including test systems — there is no patch yet and the exploit requires zero credentials</li>
+            <li>If your organization is a HaloPSA MSP client, ask your provider directly whether their instance was exposed before the vendor's firewall mitigation went live</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>The Halo2Shell exploit's MSP blast-radius (one compromised platform, many downstream clients) is a strong case study for clients evaluating supply-chain risk in their own vendor and MSP relationships</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>If your IT operations rely on an MSP, confirm today whether that MSP uses HaloPSA and what their outage/continuity plan looks like while the platform investigates</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Monday, December 28, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Anthropic Confirms Claude Desktop Shipped a Hidden, Encrypted Device-Scanning Binary With No Opt-Out
+        <span class="badge badge-orange">TRUST & TRANSPARENCY · TRIGGERED "TROJAN" DEBATE</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        A developer reverse-engineering Claude Desktop discovered a secret encrypted 255KB binary internally nicknamed "Umber Finch," bundled with no local decryption key — the key is instead delivered server-side via a `/device_check_token` endpoint, at which point the binary unlocks, collects device-fingerprinting data (hardware, ports, activity) and ships an encrypted report back to Anthropic. Users had no way to inspect the binary's contents and no corresponding opt-out in Claude Desktop's privacy settings. The discovery triggered a Hacker News thread — "Anthropic engineer confirms putting a trojan in Claude Desktop" — that passed 1,200 points, though commenters noted the word "trojan" appeared only in the thread title, not in the engineer's actual reply, and debate continued over whether this qualifies as a trojan or simply aggressive, undisclosed telemetry. Anthropic's Addy Osmani acknowledged the binary and said it had previously been used as a test to help the company catch account-farming operations and people reselling Claude access, and confirmed the module never accessed chat histories. Anthropic has since shipped updated Claude Desktop versions (20.3155.2 and 19.39161.8) that remove the file entirely, but the episode raises a broader trust question for any enterprise running AI desktop clients: what undisclosed telemetry or device-inspection capabilities might still be present in other AI tooling.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">255KB</div>
+          <div class="stat-label">Size of the hidden, encrypted "Umber Finch" binary</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">0 opt-out</div>
+          <div class="stat-label">No privacy-settings toggle to disable the module</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">1,200+ pts</div>
+          <div class="stat-label">Hacker News thread engagement before Anthropic's response</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://cybernews.com/security/anthropic-claude-desktop-umber-finch-tracking/">Cybernews — Claude Desktop Device-Scanning Module Sparks Spyware Claims</a>
+        <a href="https://mlq.ai/news/anthropic-disables-hidden-claude-desktop-umber-finch-device-check/">MLQ.ai — Anthropic Disables Hidden Claude Desktop "Umber Finch" Device Check</a>
+        <a href="https://www.ibtimes.co.uk/anthropic-claude-desktop-device-scanning-test-1841309">International Business Times UK — Claude Desktop Hid Encrypted Module That Scanned Hardware, Ports and Activity Which Users Could Not Switch Off</a>
+        <a href="https://dev.to/redlex/trojan-or-device-check-what-the-claude-desktop-story-confirmed-and-what-teams-should-ask-52i2">DEV Community — "Trojan" or Device Check? What the Claude Desktop Story Confirmed, and What Teams Should Ask</a>
+        <a href="https://linuxundich.de/en/claude-desktop-linux-umber-finch/">Linux und Ich — Umber Finch in Claude Desktop: Hidden Inspection Module on Linux, Too</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Trump said he will let Congress's AI chip export bill become law without signing it, barring sales of Nvidia's advanced Blackwell chips to China when it takes effect January 1.</li>
+        <li>Google DeepMind began rolling out cryptography safeguards on Gemini Carbon and Neon, preventing the models from assisting in breaking widely used encryption.</li>
+        <li>Geoffrey Hinton called for AI companies to prove their products do more good than harm before sale, proposing review standards at least as demanding as drug approvals.</li>
+        <li>New Mexico Attorney General Raúl Torrez secured nearly $26 billion in judgments against Meta and is spearheading bipartisan lawsuits against other major AI firms.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>Inventory which AI desktop clients run in your environment and ask vendors directly whether any bundled module collects device telemetry without a visible opt-out — the Umber Finch episode shows this can ship quietly even from a major lab</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>The chip-export bill taking effect January 1 is worth flagging now to clients with China-exposed AI hardware supply chains, ahead of the actual cutoff date</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>Growing legal exposure for AI vendors (the $26B Meta judgment, bipartisan state lawsuits) is a reminder to review indemnification and liability terms in enterprise AI vendor contracts for 2027</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Monday, December 28, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
