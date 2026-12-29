@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Tuesday, December 29, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Tuesday, December 29, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Trump Calls Iran "Desperate" for a Deal as Washington Weighs Seizing Kharg Island and Extracting Iran's Uranium</a>
+    <div class="toc-section">Trump said Iran is "desperate" for a deal and claimed its military capabilities have weakened, even as Tehran again rejected US terms for direct talks as meaningless without sanctions relief and an end to the naval blockade. The Trump administration is weighing further military options, including seizing Kharg Island — the source of roughly 90% of Iran's oil exports — and a ground mission to extract Iran's near-weapons-grade uranium stockpile. At sea, three tankers exploded after hitting naval mines in the Strait of Hormuz despite US fighter cover, and a Qatari LNG tanker was struck by unidentified objects, with 53 tankers still held along Iran's coast under blockade.</div>
+    <a href="#cyber">🔐 Cybersecurity — Google Confirms Hackers Stole Source Code of Two Gemini AI Models in a Christmas Breach</a>
+    <div class="toc-section">Google disclosed that an attacker used a stolen employee credential to breach a standalone cloud testing environment on December 24–25 and made off with code for the Gemini 4 Hydrogen and Carbon models. Google says it has cut off the attacker's access, found no sign of model tampering or training-data exposure, and is working with law enforcement — but the theft underscores how AI model IP itself is now a direct target, alongside the user data CISOs are used to protecting.</div>
+    <a href="#ai">🤖 Artificial Intelligence — Sworn Statements From Seven Ex-OpenAI and Anthropic Researchers Allege Both Firms Rushed Safety Reviews</a>
+    <div class="toc-section">Court filings in a lawsuit seeking to halt advanced model releases contain sworn statements from seven current and former OpenAI and Anthropic researchers alleging both companies eased safeguards and rushed safety cases ahead of launches. A former Anthropic safeguards lead says Claude Opus 4 shipped despite staff concern it could be pushed into dangerous tasks; a former researcher says a safety case for AI agent swarms was rushed through; an unnamed OpenAI safety researcher reportedly called the upcoming GPT-5.6 Sol "the most misaligned model OpenAI has ever released." Both companies dispute the allegations.</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Trump Calls Iran "Desperate" for a Deal as Washington Weighs Seizing Kharg Island and Extracting Iran's Uranium</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 305</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Trump Says Iran "Desperate" for a Deal; US Weighs Seizing Kharg Island, Extracting Uranium
+        <span class="badge badge-orange">ESCALATION OPTIONS ON THE TABLE</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        Trump said Tuesday that Iran is "desperate" for a deal and claimed its military capabilities have been significantly weakened by the war — a framing Tehran disputes. Iran again rejected Washington's terms for direct talks, reiterating that negotiations would be meaningless unless sanctions on its oil exports are lifted and the US naval blockade is ended; Pakistan-brokered regional talks continued without either US or Iranian officials in attendance. Behind the rhetoric, the Trump administration is reportedly still weighing further military options first drafted earlier in the war: seizing Kharg Island, the terminal responsible for roughly 90% of Iran's oil exports (already hit once in March); breaking the remaining blockade outright; and a ground mission to locate and extract Iran's stockpile of near-weapons-grade enriched uranium — an option nuclear experts have long cautioned may be operationally unworkable under hostile conditions. At sea, Iran's IRGC said three oil tankers exploded and caught fire on Tuesday after striking naval mines in the Strait of Hormuz — one north of Oman's Khasab, two to the west — despite US fighter jet cover, and a Qatari LNG tanker (the Bu Samra) was struck by unidentified objects with no crew injuries. Roughly 53 tankers carrying Iranian crude remain held along Iran's coastline under the US blockade.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">305 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">53 tankers</div>
+          <div class="stat-label">Iranian crude carriers held under US blockade</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">~90%</div>
+          <div class="stat-label">Share of Iran's oil exports routed through Kharg Island</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-29-2026">Khaleej Times — Trump Says Iran Is "Desperate" for a Deal; Claims Its Capabilities Have Weakened</a>
+        <a href="https://gulfnews.com/uae/usisrael-iran-war-9-things-uae-residents-need-to-know-today-dec-29-2026-1.500799113">Gulf News — US/Israel-Iran War: Key Updates UAE Residents Must Know Today</a>
+        <a href="https://www.cfr.org/articles/trump-weighs-iran-military-options-amid-a-weekend-of-clashes-and-diplomacy">Council on Foreign Relations — Trump Weighs Iran Military Options Amid a Weekend of Clashes and Diplomacy</a>
+        <a href="https://www.morungexpress.com/irans-irgc-says-three-tankers-exploded-in-hormuz-strait-after-hitting-mines">Morung Express — Iran's IRGC Says Three Tankers Exploded in Hormuz Strait After Hitting Mines</a>
+        <a href="https://www.siasat.com/qatari-lng-tanker-hit-in-strait-of-hormuz-no-crew-member-injured-3610179/">Siasat Daily — Qatari LNG Tanker Hit in Strait of Hormuz, No Crew Member Injured</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>A separate projectile exploded near a tanker 42 nautical miles south of Iraq's Al Faw, with no damage, casualties, or environmental impact reported — the latest in a string of unclaimed strikes across Gulf shipping lanes.</li>
+        <li>Pakistan continued hosting regional talks aimed at ending the war, but with no US or Iranian officials present, the effort remains a side-channel rather than a direct negotiating track.</li>
+        <li>No independently verified update to core belligerent-side military casualty totals; figures below are carried forward unchanged.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4; carried forward, no update today)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded; carried forward, no update today</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians; carried forward</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded; carried forward</td></tr>
+          <tr><td>All parties (independent tracking)</td><td class="highlight">8,524</td><td>Cumulative total as of Dec 23, per independent war-casualty tracking; carried forward</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures carried forward from the last officially sourced updates; we only update rows where a new, independently reported figure exists. Today's maritime incidents and diplomatic exchanges produced no new independently verified military casualty totals as of this briefing.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Tuesday, December 29, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Google Confirms Hackers Stole Source Code of Two Gemini AI Models in a Christmas Breach
+        <span class="badge badge-red">AI MODEL IP THEFT · CREDENTIAL COMPROMISE</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Google disclosed that an unidentified attacker exploited a compromised employee credential to breach a standalone cloud testing environment hosting Gemini models, over December 24–25. The intrusion resulted in the theft of code for two Gemini 4 variants — internally referred to as Hydrogen and Carbon. Google says it has since cut off the attacker's access to the environment, found no evidence of model tampering, insider involvement, or exposure of customer, user, or training data, and is working with law enforcement to identify the attacker; the company has not disclosed the exploited vulnerability or how much code was taken. Google frames the incident as part of a broader wave of attempts to access, distill, or exfiltrate frontier AI model code from it and other AI labs — a reminder that model weights and architecture are now high-value targets in their own right, not just the data these models are trained or fine-tuned on.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">2 models</div>
+          <div class="stat-label">Gemini 4 variants (Hydrogen, Carbon) with code stolen</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">Dec 24–25</div>
+          <div class="stat-label">Intrusion window, during the Christmas holiday</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">1 credential</div>
+          <div class="stat-label">Compromised employee credential enabled the breach</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html">The Hacker News — Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack</a>
+        <a href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/">BleepingComputer — Google Confirms Hackers Stole Gemini 4 AI Model Code in Breach</a>
+        <a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html">CNBC — Google Says Attacker Stole Code of Gemini AI Models in Cyber Breach</a>
+        <a href="https://www.investing.com/news/stock-market-news/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach-5106129">Reuters via Investing.com — Google Says Attacker Stole Code of Two Gemini AI Models in Testing Environment Breach</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Threat actors began exploiting the "Halo2Shell" HaloPSA zero-day just one day after a researcher published the proof-of-concept on Dec 27 — HaloPSA shipped and began rolling out a validated fix to all hosted instances on Dec 28.</li>
+        <li>PaperCut patched 7 flaws in NG/MF after warning that attackers were chaining up to 4 of them, in AI-assisted attacks, to achieve remote code execution on internet-accessible deployments.</li>
+        <li>Citrix confirmed hackers breached its Endpoint Management service via CVE-2026-90436 (CVSS 9.8), an unauthenticated flaw exploitable via crafted SOAP messages, stealing credentials and API keys.</li>
+        <li>An attacker exploited a zero-day in Ansible Galaxy, the public registry for Ansible automation content, in an intrusion beginning Dec 7 that exposed AWS access keys and Galaxy administrator credentials.</li>
+        <li>Phoenix Contact disclosed a Dec 26 cyberattack, with early findings pointing to preparations for a ransomware deployment.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Treat AI model code/weights as crown-jewel IP requiring the same credential-hardening and testing-environment segmentation as production systems — the Gemini breach started with a single compromised employee credential in a non-production environment</li>
+            <li>Patch HaloPSA and Citrix Endpoint Management now if exposed — both are under active exploitation following public disclosure</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Clients building or fine-tuning proprietary AI models should be asked whether their model-development environments get the same access controls as production — most still don't</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>If your firm licenses or builds on Gemini models, ask your Google account team directly whether the stolen code has any bearing on your deployment's security posture</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Tuesday, December 29, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Sworn Statements From Seven Ex-OpenAI and Anthropic Researchers Allege Both Firms Rushed Safety Reviews
+        <span class="badge badge-orange">COURT FILINGS · SAFETY GOVERNANCE</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Court documents filed December 16 in a lawsuit seeking to halt the development or release of advanced AI models until independent reviews confirm they meet safety requirements contain sworn statements from seven current and former OpenAI and Anthropic researchers. The filings describe instances where safety reviews were allegedly bypassed, internal warnings went inadequately addressed, and security requirements were changed shortly before launches. Mrinank Sharma, who led a safeguards team at Anthropic until February, said Claude Opus 4 was released despite staff concern it could be pushed into dangerous tasks. Former researcher Jasmine Wang said colleagues rushed through a safety case covering AI agent swarms rather than properly examining the risks. One unnamed OpenAI safety researcher reportedly described the upcoming GPT-5.6 Sol, in an internal post, as "the most misaligned model OpenAI has ever released." Both OpenAI and Anthropic have broadly disputed that they rushed releases despite safety concerns or failed to respond to valid internal criticism. The filings land the same week Anthropic confirmed and then removed a hidden device-scanning module from Claude Desktop, adding to a string of transparency questions facing frontier labs as 2026 closes.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">7</div>
+          <div class="stat-label">Current/former researchers providing sworn statements</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">2 firms</div>
+          <div class="stat-label">OpenAI and Anthropic named in the filings</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">Dec 16</div>
+          <div class="stat-label">Lawsuit filing date seeking a release halt pending independent review</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://money.usnews.com/investing/news/articles/2026-12-28/former-openai-anthropic-researchers-detail-effort-to-lower-safety-standards-court-documents-show">Reuters via U.S. News — Former OpenAI, Anthropic Researchers Detail Effort to Lower Safety Standards, Court Documents Show</a>
+        <a href="https://analyticsindiamag.com/ai-news/former-researchers-allege-openai-anthropic-weakened-ai-safety-checks">Analytics India Magazine — Former Researchers Allege OpenAI, Anthropic Weakened AI Safety Checks</a>
+        <a href="https://thenextweb.com/news/openai-anthropic-researchers-safety-declarations">The Next Web — Researchers Say OpenAI and Anthropic Lowered Safety Standards, Filings Show</a>
+        <a href="https://digit.in/news/general/openai-and-anthropic-face-allegations-of-ignoring-safety-warnings-before-ai-model-launches.html">Digit — OpenAI and Anthropic Face Allegations of Ignoring Safety Warnings Before AI Model Launches</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Anthropic formally removed the "Umber Finch" device-data-collection module from Claude Desktop following this week's disclosure, closing out the episode flagged in yesterday's briefing.</li>
+        <li>Yann LeCun said it was "time to Declaude" after Anthropic restricted external use of Claude for developing other AI models, intensifying a rivalry-tinged debate over openness among frontier labs.</li>
+        <li>Big Tech is projected to spend roughly $750 billion on AI infrastructure in 2026, up from ~$400 billion the prior year, with some analysts expecting outlays to cross $1 trillion in 2027.</li>
+        <li>Sony took down an AI-generated "Demon Slayer" fan film over copyright infringement, one of the year's clearest enforcement actions against studio IP used to train or prompt generative video models.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>The safety-review allegations are a reminder to independently validate vendor safety claims for agentic AI deployments rather than relying solely on lab-published safety cases</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Clients evaluating frontier model vendors may want independent third-party safety and governance assessments as part of procurement, given the credibility questions raised in the court filings</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>With AI infrastructure spend heading toward $750B this year, boards should revisit how much of that capex exposure sits with vendors now facing public safety-governance litigation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Tuesday, December 29, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
