@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Wednesday, December 30, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Wednesday, December 30, 2026
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — IRGC Claims Five Tankers Exploded in Eastern Strait of Hormuz, Reports 10 Killed in First Claimed Tanker Fatalities</a>
+    <div class="toc-section">Iran's IRGC said five oil tankers "exploded and caught fire" in the eastern Strait of Hormuz while conducting ship-to-ship cargo transfers after disabling their positioning systems to use a southern route — and claimed 10 people were killed, the first fatalities reported from the months-long campaign of tanker strikes, though there is no independent confirmation. A separate tanker was struck by an unidentified projectile near Saudi Arabia's Jazan refinery, and Iran's navy reported another tanker hit a naval mine further east. Trump blamed Democrats for blocking the annual defense authorization bill, saying on Truth Social that even a small sign of bipartisan unity would end the war immediately. Iran's state media accused Israel of assassinating a scientist near Tehran, while Saudi air defenses intercepted two Houthi drones and two cruise missiles headed for the kingdom.</div>
+    <a href="#cyber">🔐 Cybersecurity — "P7" Stealer Infects Thousands of iPhones Across 90+ Countries, Hides Control Servers Inside Nike, Facebook and Telegram Logos</a>
+    <div class="toc-section">Researchers at iVerify identified a new iOS data stealer, P7, tied to the DarkSword exploit kit, that has infected thousands of iPhones across more than 90 countries by steganographically hiding command-and-control server addresses inside the pixels of Nike, Facebook and Telegram logo images — reading the bottom bit of each RGB channel in the image's first rows to extract server lists from 25 cloud storage buckets. Delivered through fake video sites, P7 steals passwords, cryptocurrency wallet data and WeChat messages. AWS has disabled six of the hosting buckets; 19 remain active across Alibaba and Tencent cloud infrastructure.</div>
+    <a href="#ai">🤖 Artificial Intelligence — Oracle Arranges Up to $16B Broadcom-Backed Loan to Buy OpenAI's Custom "Jalapeño" Chips</a>
+    <div class="toc-section">Oracle disclosed a $15.7 billion supplier financing facility, carrying a fixed 5.5% interest rate repayable over five years and secured by the financed equipment, to buy chips Broadcom designed for OpenAI internally known as Jalapeño — with Oracle able to take full ownership of the chips and lease them back to OpenAI. The deal underscores the scale of capital now flowing through AI infrastructure supply chains, sitting alongside OpenAI's roughly $300 billion Oracle cloud contract, as OpenAI separately disclosed burning through $13.5 billion in cash last quarter and missing internal targets.</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — IRGC Claims Five Tankers Exploded in Eastern Strait of Hormuz, Reports 10 Killed in First Claimed Tanker Fatalities</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 306</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: IRGC Claims Five Tankers Exploded, 10 Killed — First Reported Tanker Fatalities of the War
+        <span class="badge badge-red">UNCONFIRMED CASUALTIES · ESCALATION</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        Iran's IRGC said Wednesday that five oil tankers "exploded and caught fire" in the eastern Strait of Hormuz after disabling their positioning systems to slip through a southern route, claiming the vessels were struck while conducting ship-to-ship cargo transfers to super-tankers. Sepah News, the IRGC's outlet, reported 10 people killed in the incident — the first tanker-related fatalities claimed since the maritime campaign began, though there is no independent confirmation of either the explosions or the death toll. Separately, UKMTO reported a tanker struck by an unidentified projectile near Saudi Arabia's Jazan refinery at 5:46am local time, and Iran's navy said another tanker hit a naval mine further east in the Strait. On the diplomatic front, Trump posted on Truth Social that even a small sign of bipartisan unity would end the war immediately, blaming Democrats for blocking the annual defense authorization bill and accusing them of giving Iran false hope. Iran's state media accused Israel of assassinating a scientist near Tehran, and Saudi-led coalition air defenses intercepted two Houthi drones and two cruise missiles over Jazan.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">306 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">5 tankers</div>
+          <div class="stat-label">Claimed exploded in a single incident east of Hormuz</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">10 killed</div>
+          <div class="stat-label">IRGC-claimed deaths, unconfirmed independently</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages">Al Jazeera — Iran War Live: Tehran Says 5 Tankers Ablaze, Slams S. Korea's Hormuz Mission</a>
+        <a href="https://www.timesofisrael.com/iran-claims-5-oil-tankers-exploded-trying-to-cross-hormuz-as-araghchi-meets-saudi-fm/">Times of Israel — Iran Claims 5 Oil Tankers Exploded Trying to Cross Hormuz, as Araghchi Meets Saudi FM</a>
+        <a href="https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225">Gulf News — US/Israel-Iran War: Tanker Attacks Rise, Oil Prices Down</a>
+        <a href="https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-30-2026">Khaleej Times — Saudi-Led Coalition Says Projectile Launched by Houthis Fell in Jazan</a>
+        <a href="https://gulfnews.com/business/energy/another-tanker-hit-in-hormuz-ukmto-issues-fresh-warning-as-gulf-shipping-risks-mount-1.500800033">Gulf News — Tanker Struck in Hormuz: UKMTO Warns of Rising Gulf Shipping Risks</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Iran's Foreign Minister Araghchi met Saudi Arabia's foreign minister amid the latest escalation, as regional diplomacy continues alongside the fighting.</li>
+        <li>Iran's air navigation board announced that all airports damaged earlier in the war have returned to operational status.</li>
+        <li>Iran criticized South Korea's naval mission to the Strait of Hormuz, adding a new diplomatic friction point to the blockade standoff.</li>
+        <li>No independently verified update to core belligerent-side military casualty totals; figures below are carried forward unchanged, pending independent confirmation of today's IRGC-claimed tanker deaths.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4; carried forward, no update today)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded; carried forward, no update today</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians; carried forward</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded; carried forward</td></tr>
+          <tr><td>All parties (independent tracking)</td><td class="highlight">8,524</td><td>Cumulative total as of Dec 23, per independent war-casualty tracking; carried forward</td></tr>
+          <tr><td>Tanker crews (IRGC claim, unconfirmed)</td><td class="warn">10</td><td>Claimed by IRGC's Sepah News for today's five-tanker incident; not independently verified</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures carried forward from the last officially sourced updates; we only update rows where a new, independently reported figure exists. Today's IRGC-claimed tanker deaths are listed separately pending independent confirmation.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Wednesday, December 30, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: "P7" Stealer Infects Thousands of iPhones Across 90+ Countries, Hides C2 Servers Inside Brand Logos
+        <span class="badge badge-red">ACTIVE CAMPAIGN · STEGANOGRAPHIC C2</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Researchers at iVerify identified a new iOS data stealer, dubbed P7 and tied to the DarkSword exploit kit, that has quietly infected thousands of iPhones across more than 90 countries and territories, including Mexico, France, Germany, Ghana, Nigeria, Egypt, Madagascar, Sri Lanka, Vietnam and the Philippines. P7 is delivered through fake video sites that trigger the iOS exploit chain, then steals passwords, cryptocurrency wallet data and WeChat messages. Its most notable feature is how it finds its command-and-control servers: P7 reads the bottom bit of each RGB color channel in the first 39 to 49 rows of 512x512 Nike, Facebook and Telegram logo PNGs, extracting hidden server address lists via steganography, across 25 cloud storage buckets on AWS, Alibaba and Tencent. AWS has disabled six of its buckets, but 19 remain active on Alibaba and Tencent infrastructure, meaning the campaign is still largely live.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">90+ countries</div>
+          <div class="stat-label">Territories with confirmed infections</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">25 buckets</div>
+          <div class="stat-label">Cloud storage buckets hosting hidden C2 lists</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">19 still live</div>
+          <div class="stat-label">Buckets remaining active after AWS disabled 6</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html">The Hacker News — Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos</a>
+        <a href="https://cybersecuritynews.com/hackers-hide-malware-servers-2/">Cyber Security News — Hackers Hide Malware Servers in Nike and Facebook Logos to Steal iPhone Passwords</a>
+        <a href="https://mlq.ai/news/p7-iphone-stealer-hides-c2-servers-in-nike-facebook-and-telegram-logos/">MLQ.ai — P7 iPhone Stealer Hides C2 Servers in Nike, Facebook and Telegram Logos</a>
+        <a href="https://chipdispatch.com/articles/p7-iphone-stealer-hit-90-countries-19-c2-buckets-remain">Chip Dispatch — P7 iPhone Stealer Hit 90+ Countries Using Logo Images Hidden in Cloud Buckets</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>The Ansible Galaxy zero-day breach that began Dec 7 continues to develop, with researchers confirming the exposure of AWS access keys, Galaxy administrator credentials and GitHub user tokens.</li>
+        <li>ZeroTier patched a previously unknown zero-day in its Legacy Central codebase after it was identified by researchers.</li>
+        <li>Exploitation of the "Halo2Shell" HaloPSA zero-day has now been observed hitting unpatched self-hosted instances, even after the vendor's Dec 28 fix.</li>
+        <li>Japanese retailer Co-op Kyushu was listed on the Wasp ransomware group's leak site.</li>
+        <li>AI-assisted hackers continued raiding Chinese payment companies, disrupting bank operations in Hong Kong and mainland China.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Warn staff against downloading video apps from unofficial links; P7 spreads via fake video sites and its steganographic C2 technique will evade standard network-based logo/image filtering</li>
+            <li>Confirm HaloPSA self-hosted instances are patched — exploitation is active even after the Dec 28 fix shipped</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>P7's steganographic C2-in-image technique is a good talking point for clients asking whether their mobile threat detection goes beyond signature-based scanning</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>With crypto-wallet and messaging-app data as P7's target, any executive or finance staff using personal iPhones for wallet access should be flagged for a security check</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Wednesday, December 30, 2026</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Oracle Arranges Up to $16B Broadcom-Backed Loan to Buy OpenAI's Custom "Jalapeño" Chips
+        <span class="badge badge-blue">AI INFRASTRUCTURE FINANCING</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Oracle disclosed a $15.7 billion supplier financing facility, at a fixed 5.5% interest rate repayable over five years and secured by the financed equipment, to buy chips Broadcom designed for OpenAI, internally known as Jalapeño. Under the arrangement, Oracle could take full ownership of the chips and lease them back to OpenAI — a structure that lets OpenAI access custom silicon without carrying the capital cost on its own books. The deal sits alongside OpenAI's existing roughly $300 billion Oracle cloud contract, and comes as OpenAI separately disclosed it burned through $13.5 billion in cash last quarter and fell short of internal targets — underlining how reliant the current AI buildout is on debt-financed infrastructure deals between a handful of large players, rather than operating cash flow.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">$15.7B</div>
+          <div class="stat-label">Broadcom-backed supplier financing facility disclosed by Oracle</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">$13.5B</div>
+          <div class="stat-label">OpenAI cash burn last quarter, below internal targets</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">~$300B</div>
+          <div class="stat-label">OpenAI's existing Oracle cloud contract</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips">The Information — Oracle Borrowing Up to $16 Billion to Buy OpenAI's Jalapeño Chips</a>
+        <a href="https://finance.yahoo.com/news/oracle-secures-16bn-broadcom-loan-105844653.html">Yahoo Finance — Oracle Secures $16bn Broadcom Loan for OpenAI Chips</a>
+        <a href="https://www.brecorder.com/news/40456037/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips-reports">Business Recorder — Oracle Borrowing Up to $16 Billion to Buy OpenAI's Jalapeño Chips</a>
+        <a href="https://www.aiaffairs.com/markets/oracle-openai-jalapeno-chips-16-billion-loan/">AI Affairs — Oracle Borrows up to $16bn for OpenAI Chips</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Five major tech CEOs agreed to face a House AI safety hearing, following this week's court filings alleging OpenAI and Anthropic rushed safety reviews before model launches.</li>
+        <li>Meta's AI chief said AI will replace human workers, one of the more direct public statements yet from a major lab executive on labor displacement.</li>
+        <li>Chinese AI-chip maker Moore Threads unveiled a 256-chip system it says trains AI models 6% faster than Nvidia's Blackwell NVL72, intensifying competition in AI training hardware.</li>
+        <li>Follow-up: Google's Gemini 4 Hydrogen/Carbon source-code theft (disclosed Dec 29) continues to draw scrutiny as the clearest example yet of AI model IP itself becoming a breach target.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>As AI capex shifts toward debt-financed, supplier-owned hardware (Oracle/Broadcom-style leaseback), review which party is contractually responsible for securing the physical and data-center security of leased AI compute</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>The scale of debt now underpinning AI infrastructure is a useful framing for clients assessing counterparty risk in long-term AI compute commitments</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>OpenAI's cash burn missing internal targets, even with a $300B Oracle contract and fresh chip financing in place, is worth watching as a signal of margin pressure across frontier AI providers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Wednesday, December 30, 2026 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
