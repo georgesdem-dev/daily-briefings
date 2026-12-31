@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Investment Brief — Thursday, December 31, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #f0c040; margin-bottom: 12px;
+    }
+    .header h1 { font-size: 2.1rem; font-weight: 800; color: #f0f6fc; margin-bottom: 6px; }
+    .header .date { font-size: 1rem; color: #8b949e; margin-bottom: 16px; }
+    .header .nav { font-size: 0.82rem; color: #484f58; }
+    .header .nav a { color: #6e7681; }
+
+    /* ── Stats Bar ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+    .stat-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .stat-card .stat-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; color: #8b949e; margin-bottom: 6px;
+      display: block;
+    }
+    .stat-card .stat-value {
+      font-size: 1.25rem; font-weight: 800; color: #f0f6fc;
+      display: block; margin-bottom: 3px;
+    }
+    .stat-card .stat-change {
+      font-size: 0.78rem; font-weight: 600;
+    }
+    .green  { color: #3fb950; }
+    .red    { color: #f85149; }
+    .amber  { color: #e3b341; }
+    .blue   { color: #58a6ff; }
+    .stat-card.bullish { border-top: 2px solid #238636; }
+    .stat-card.bearish { border-top: 2px solid #da3633; }
+    .stat-card.neutral { border-top: 2px solid #9e6a03; }
+
+    /* ── Section blocks ── */
+    .section { margin-bottom: 52px; }
+    .section-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 22px; padding-bottom: 14px;
+      border-bottom: 2px solid #21262d;
+    }
+    .section-icon { font-size: 1.6rem; }
+    .section-title { font-size: 1.25rem; font-weight: 800; color: #f0f6fc; }
+    .section-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 20px;
+      margin-left: auto;
+    }
+    .tag-market  { background: #1a1f3d; color: #79c0ff; border: 1px solid #2a3a6e; }
+    .tag-pick    { background: #1a3d1a; color: #3fb950; border: 1px solid #2a6e2a; }
+    .tag-risk    { background: #3d1a1a; color: #f85149; border: 1px solid #6e2a2a; }
+    .tag-insight { background: #3d2a0a; color: #e3b341; border: 1px solid #6e4a0a; }
+
+    /* ── Story cards ── */
+    .story {
+      background: #161b22; border: 1px solid #30363d;
+      border-radius: 10px; padding: 20px 22px; margin-bottom: 14px;
+    }
+    .story:hover { border-color: #444c56; }
+    .story h3 { font-size: 1rem; font-weight: 700; color: #f0f6fc; margin-bottom: 8px; line-height: 1.4; }
+    .story p { font-size: 0.88rem; color: #c9d1d9; line-height: 1.65; margin-bottom: 8px; }
+    .story p:last-child { margin-bottom: 0; }
+    .story .source { font-size: 0.76rem; color: #484f58; margin-top: 10px; }
+
+    /* ── Pick cards ── */
+    .pick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .pick-card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .pick-card:hover { border-color: #444c56; }
+    .pick-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .pick-ticker {
+      font-size: 1.2rem; font-weight: 800; color: #58a6ff;
+    }
+    .pick-company {
+      font-size: 0.78rem; color: #8b949e; margin-top: 2px;
+    }
+    .pick-price {
+      text-align: right;
+    }
+    .pick-price .price-val {
+      font-size: 1.1rem; font-weight: 700; color: #f0f6fc;
+    }
+    .pick-price .price-change {
+      font-size: 0.78rem;
+    }
+    .pick-desc { font-size: 0.84rem; color: #c9d1d9; line-height: 1.6; margin-bottom: 12px; }
+    .pick-meta {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+    }
+    .pick-badge {
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 20px;
+    }
+    .badge-buy      { background: #1a3d1a; color: #3fb950; border: 1px solid #2a5a2a; }
+    .badge-moderate { background: #1a2d3d; color: #58a6ff; border: 1px solid #2a4a6e; }
+    .badge-income   { background: #3d2a0a; color: #e3b341; border: 1px solid #6e4a0a; }
+    .badge-growth   { background: #1a1a3d; color: #a371f7; border: 1px solid #3a2a6e; }
+    .badge-etf      { background: #1a3d3d; color: #56d364; border: 1px solid #2a5a5a; }
+    .badge-defensive { background: #2d1a3d; color: #d2a8ff; border: 1px solid #5a2a6e; }
+
+    .target-row {
+      display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;
+    }
+    .target-pill {
+      background: #0d1117; border: 1px solid #21262d; border-radius: 6px;
+      padding: 4px 10px; font-size: 0.76rem; color: #8b949e;
+    }
+    .target-pill span { font-weight: 700; color: #f0f6fc; }
+
+    /* ── Outlook Table ── */
+    .outlook-table {
+      width: 100%; border-collapse: collapse; font-size: 0.82rem;
+      margin-top: 6px;
+    }
+    .outlook-table thead th {
+      text-align: left; padding: 10px 12px; font-size: 10px;
+      font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+      color: #8b949e; background: #161b22; border-bottom: 2px solid #21262d;
+    }
+    .outlook-table tbody tr {
+      border-bottom: 1px solid #21262d;
+    }
+    .outlook-table tbody tr:hover { background: #161b22; }
+    .outlook-table tbody td {
+      padding: 11px 12px; color: #c9d1d9; vertical-align: top;
+    }
+    .outlook-table .ticker-cell {
+      font-weight: 800; color: #58a6ff; white-space: nowrap;
+    }
+    .outlook-table .price-cell { font-weight: 700; color: #f0f6fc; }
+    .outlook-table .target-up { color: #3fb950; font-weight: 700; }
+    .outlook-table .target-dn { color: #f85149; font-weight: 700; }
+    .outlook-table .target-flat { color: #e3b341; font-weight: 700; }
+    .risk-low    { color: #3fb950; font-size: 10px; font-weight: 700; }
+    .risk-med    { color: #e3b341; font-size: 10px; font-weight: 700; }
+    .risk-high   { color: #f85149; font-size: 10px; font-weight: 700; }
+
+    /* ── Insight cards ── */
+    .insight-card {
+      background: #161b22; border: 1px solid #30363d;
+      border-left: 3px solid #e3b341;
+      border-radius: 0 10px 10px 0; padding: 18px 20px; margin-bottom: 14px;
+    }
+    .insight-card h3 { font-size: 0.96rem; font-weight: 700; color: #f0f6fc; margin-bottom: 8px; }
+    .insight-card p { font-size: 0.86rem; color: #c9d1d9; line-height: 1.65; }
+    .insight-card .person { font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: #e3b341; margin-bottom: 8px; display: block; }
+
+    /* ── Risk / Watchlist ── */
+    .risk-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .risk-card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .risk-card .risk-title {
+      font-size: 0.88rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .risk-card ul { list-style: none; padding: 0; }
+    .risk-card ul li {
+      font-size: 0.82rem; color: #c9d1d9; margin-bottom: 6px;
+      padding-left: 16px; position: relative; line-height: 1.5;
+    }
+    .risk-card ul li::before { content: "›"; position: absolute; left: 0; color: #f85149; }
+
+    .watchlist-card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .watchlist-card .wl-title {
+      font-size: 0.88rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .wl-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 0; border-bottom: 1px solid #21262d; font-size: 0.82rem;
+    }
+    .wl-item:last-child { border-bottom: none; }
+    .wl-ticker { font-weight: 700; color: #58a6ff; }
+    .wl-reason { color: #8b949e; font-size: 0.76rem; }
+
+    /* ── TL;DR ── */
+    .tldr {
+      background: #161b22; border: 1px solid #30363d;
+      border-left: 3px solid #58a6ff;
+      border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 28px;
+      font-size: 0.86rem; color: #8b949e;
+    }
+    .tldr strong { color: #f0f6fc; }
+
+    /* ── Divider ── */
+    .divider { border: none; border-top: 1px solid #21262d; margin: 14px 0 20px; }
+
+    /* ── Sector Bar ── */
+    .sector-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;
+    }
+    .sector-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #0d1117; border: 1px solid #21262d; border-radius: 6px;
+      padding: 7px 12px; font-size: 0.82rem;
+    }
+    .sector-name { color: #c9d1d9; }
+    .sector-pct  { font-weight: 700; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center; margin-top: 60px; padding-top: 20px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .footer strong { color: #6e7681; }
+
+    /* badges */
+    .badge-critical { display:inline-block; font-size:10px; font-weight:700; text-transform:uppercase; padding:2px 7px; border-radius:4px; background:#6e1f1f; color:#f85149; margin-right:6px; letter-spacing:0.8px; }
+    .badge-watch    { display:inline-block; font-size:10px; font-weight:700; text-transform:uppercase; padding:2px 7px; border-radius:4px; background:#3d2a0a; color:#e3b341; margin-right:6px; letter-spacing:0.8px; }
+    .badge-new      { display:inline-block; font-size:10px; font-weight:700; text-transform:uppercase; padding:2px 7px; border-radius:4px; background:#1a2d1a; color:#3fb950; margin-right:6px; letter-spacing:0.8px; }
+    .upside-pct { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #1a3d1a; color: #3fb950; margin-left: 6px; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <div class="header">
+    <div class="label">📈 Investment Brief · Moderate Risk Portfolio</div>
+    <h1>Thursday, December 31, 2026</h1>
+    <div class="date">New Year's Eve · Full-Year 2026 Wrap · Santa Claus Rally at Risk · For Georges</div>
+    <div class="nav"><a href="index.html">← Back to archive</a></div>
+  </div>
+
+  <!-- ═══════════════ TL;DR ═══════════════ -->
+  <div class="tldr">
+    <strong>Today at a glance:</strong> &nbsp;
+    Markets closed out 2026 with a third straight down session (S&amp;P -0.84%, Dow -0.98%, Nasdaq -0.83%), driven by hawkish FOMC minutes, escalating Cuba and Hormuz conflicts, and renewed AI-capex-debt jitters &nbsp;·&nbsp;
+    <strong>Big picture:</strong> the S&amp;P 500 still finishes the year up roughly +9% total return, but the strong "Santa Claus rally" that began Dec 24 has given back much of its gain in the last three sessions &nbsp;·&nbsp;
+    10-year Treasury yield closed above 5% for the first year-end since 2001 &nbsp;·&nbsp;
+    Trump is reportedly weighing resuming large-scale strikes on Iran, and called the Cuba strike "Phase 1," raising the stakes on two live military fronts heading into 2027 &nbsp;·&nbsp;
+    Top picks for moderate risk entering 2027: MSFT, UNH, JPM, JNJ, NEE
+  </div>
+
+  <!-- ═══════════════ STATS BAR ═══════════════ -->
+  <div class="stats-bar">
+    <div class="stat-card bearish">
+      <span class="stat-label">S&amp;P 500</span>
+      <span class="stat-value">7,331.43</span>
+      <span class="stat-change red">-61.97 &nbsp;-0.84%</span>
+    </div>
+    <div class="stat-card bearish">
+      <span class="stat-label">Dow Jones</span>
+      <span class="stat-value">49,962.51</span>
+      <span class="stat-change red">-493.43 &nbsp;-0.98%</span>
+    </div>
+    <div class="stat-card bearish">
+      <span class="stat-label">Nasdaq</span>
+      <span class="stat-value">24,729.82</span>
+      <span class="stat-change red">-206.51 &nbsp;-0.83%</span>
+    </div>
+    <div class="stat-card bearish">
+      <span class="stat-label">Russell 2000</span>
+      <span class="stat-value">~2,686</span>
+      <span class="stat-change red">small-caps lagging</span>
+    </div>
+    <div class="stat-card bearish">
+      <span class="stat-label">VIX</span>
+      <span class="stat-value">16.85</span>
+      <span class="stat-change red">+8.36% · highest since Dec 22</span>
+    </div>
+    <div class="stat-card bearish">
+      <span class="stat-label">WTI / Brent</span>
+      <span class="stat-value">$76.33 / ~$87.2</span>
+      <span class="stat-change amber">WTI -3.3% on inventory build; Brent whipsawing on Iran headlines</span>
+    </div>
+    <div class="stat-card neutral">
+      <span class="stat-label">Gold</span>
+      <span class="stat-value">$3,536.57</span>
+      <span class="stat-change amber">~flat on the day (-0.14%)</span>
+    </div>
+    <div class="stat-card bearish">
+      <span class="stat-label">10Y Treasury</span>
+      <span class="stat-value">5.07%</span>
+      <span class="stat-change red">first year-end close above 5% since 2001</span>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       SECTION 1 — MARKET SNAPSHOT
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <span class="section-title">Market Snapshot</span>
+      <span class="section-tag tag-market">YEAR-END CLOSE</span>
+    </div>
+
+    <!-- Cuba escalation -->
+    <div class="story">
+      <h3>🪖 Cuba: Trump Calls Dec 28 Strike "Phase 1," Floats Regime Change</h3>
+      <p>Following the Dec 28 F-35 strike on a Havana naval shipyard (32 precision-guided bombs), President Trump said "Phase 1 is not the end" and that the US "may go all the way," explicitly floating regime change — the most direct US military action against Cuba since the Bay of Pigs in 1961. Cuba denies possessing offensive weapons and calls the strikes "unjustified aggression" but has not retaliated militarily. Secretary of State Rubio is in direct talks with Cuban leadership on a transition framework, while the White House sent Congress a War Powers Resolution notification on Dec 30 — Rep. Jayapal and other Democrats are calling the action an unauthorized "illegal escalation." Status: unresolved, elevated risk, with a diplomatic track running in parallel to the military one.</p>
+    </div>
+
+    <!-- Hormuz deterioration -->
+    <div class="story">
+      <h3>🛢️ Strait of Hormuz: Deteriorating Further — Trump Weighing Fresh Strikes on Iran</h3>
+      <p>Far from stabilizing, the Hormuz crisis intensified Dec 29-31: Iran's navy/IRGC claimed 4-6 more tankers hit by mines or fire overnight Dec 29-30 (unverified independently), a vehicle carrier was struck by a projectile in the Gulf of Oman, an Indian seafarer died in a drone strike on the MV Ocean Freedom, and UKMTO logged two more tanker strikes from unidentified projectiles. Shipping transits have collapsed to roughly 20% of pre-war levels — only 3 AIS-visible transits were recorded Dec 27, with dozens of vessels holding position offshore rather than risk the strait. On Dec 31, reports emerged that Trump is weighing resuming large-scale strikes on Iran itself, which spiked oil more than 3-4% intraday — now a bigger near-term oil catalyst than the tanker incidents themselves.</p>
+    </div>
+
+    <!-- FOMC minutes -->
+    <div class="story">
+      <h3>🏦 Hawkish FOMC Minutes (Dec 30) Help Drive the Year-End Selloff</h3>
+      <p>Minutes from the Dec 8-9 FOMC meeting, released Dec 30, showed almost all participants judged further rate increases "likely appropriate," with inflation risks seen as "elevated and tilted to the upside." The minutes stopped short of specifying size or timing of the next move, but markets still price roughly 84% odds of a hike at the Jan 26-27 meeting, with the dot plot implying at least two more hikes through 2027. The hawkish tone was a direct driver of this week's equity weakness. The Jan 8 jobs report and Jan 13 CPI print are the key data points to watch before the Fed's next decision.</p>
+    </div>
+
+    <!-- Week/year recap -->
+    <div class="story">
+      <h3>📉 Full-Year 2026 Wrap: Strong Gains, Shaky Finish</h3>
+      <p>Markets fell for three straight sessions into year-end — combined Dow losses of roughly 493 points (-0.98%) on Dec 30-31 — on the trifecta of hawkish Fed minutes, renewed AI-capex/debt-financing jitters pressuring semis (Nvidia -2.61%, Salesforce -2.14% among Wednesday's laggards), and the escalating Cuba and Hormuz conflicts. The "Santa Claus rally" window (Dec 24-Jan 5) had started remarkably strong, +7.80% over its first seven sessions — the best such stretch since 1928 — but the last three sessions erased much of that gain, prompting widespread "rally at risk" commentary. For the full year, the S&amp;P 500 still finishes up roughly +9% in total return terms, with Energy as the standout sector and Warren Buffett's death (Dec 1) and Greg Abel's succession at Berkshire as the year's defining corporate story.</p>
+    </div>
+
+    <!-- Sector Performance -->
+    <div class="story">
+      <h3>🏭 Sector Performance — Full-Year 2026</h3>
+      <p>Energy was the runaway winner at roughly +40% on the sustained Middle East oil-risk premium — about 4x the broad index's return. Healthcare (+17.15%), Technology (+16.23%), Materials (+15.86%), and Consumer Staples (+14.95%) all delivered strong double-digit years. Real Estate (+11.97%) and Industrials (+9.37%) also outperformed. Financials (+2.21%) and Utilities (+2.20%) were modestly positive. Communication Services (-0.61%) and Consumer Discretionary (-0.75%) were the only two sectors to finish the year in the red.</p>
+      <div class="sector-grid">
+        <div class="sector-row"><span class="sector-name">⚡ Energy</span><span class="sector-pct green">~+40% FY</span></div>
+        <div class="sector-row"><span class="sector-name">💊 Healthcare</span><span class="sector-pct green">+17.15% FY</span></div>
+        <div class="sector-row"><span class="sector-name">💻 Technology</span><span class="sector-pct green">+16.23% FY</span></div>
+        <div class="sector-row"><span class="sector-name">🪨 Materials</span><span class="sector-pct green">+15.86% FY</span></div>
+        <div class="sector-row"><span class="sector-name">🛒 Consumer Staples</span><span class="sector-pct green">+14.95% FY</span></div>
+        <div class="sector-row"><span class="sector-name">🏘️ Real Estate</span><span class="sector-pct green">+11.97% FY</span></div>
+        <div class="sector-row"><span class="sector-name">🔩 Industrials</span><span class="sector-pct green">+9.37% FY</span></div>
+        <div class="sector-row"><span class="sector-name">🏦 Financials</span><span class="sector-pct green">+2.21% FY</span></div>
+        <div class="sector-row"><span class="sector-name">💡 Utilities</span><span class="sector-pct green">+2.20% FY</span></div>
+        <div class="sector-row"><span class="sector-name">📡 Comm. Services</span><span class="sector-pct red">-0.61% FY</span></div>
+        <div class="sector-row"><span class="sector-name">🚗 Consumer Discretionary</span><span class="sector-pct red">-0.75% FY</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       SECTION 2 — TOP PICKS: MODERATE RISK
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <span class="section-title">Top Picks — Entering 2027</span>
+      <span class="section-tag tag-pick">BUY THESIS</span>
+    </div>
+
+    <div class="tldr" style="border-left-color: #3fb950;">
+      <strong>Portfolio philosophy:</strong> &nbsp; Heading into 2027 with two live geopolitical flashpoints (Cuba, Iran/Hormuz), a hawkish Fed, and an increasingly debated AI-capex debt load, this mix leans into quality mega-cap growth with strong analyst conviction, pairs it with a healthcare turnaround story and financials set to kick off earnings season, and keeps a defensive dividend/utility anchor. Targets ~10-30% total return over 12 months.
+    </div>
+
+    <div class="pick-grid">
+
+      <!-- MSFT -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">MSFT</div>
+            <div class="pick-company">Microsoft Corporation</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">~$452</div>
+            <div class="price-change amber">pulled back with AI-capex jitters</div>
+          </div>
+        </div>
+        <p class="pick-desc">Morgan Stanley names it a top software pick with a $650 target; broader consensus sits near $635 (+40.5%). Quality AI-infrastructure leader, though exposed to the week's debt-funded-AI-capex debate. Reports earnings Jan 27, 2027.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-buy">Strong Buy</span>
+          <span class="pick-badge badge-growth">AI Core</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Price: <span>$452</span></div>
+          <div class="target-pill">Target: <span class="green">$635</span></div>
+          <div class="target-pill">Upside: <span class="green">+40.5%</span></div>
+        </div>
+      </div>
+
+      <!-- UNH -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">UNH</div>
+            <div class="pick-company">UnitedHealth Group</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">~$350</div>
+            <div class="price-change green">named a 2027 "Best Idea"</div>
+          </div>
+        </div>
+        <p class="pick-desc">TD Cowen named UNH a "Best Idea 2027," upgrading to Buy and raising its target from $402 to $455 (+30%) — a contrarian healthcare turnaround call. Reports earnings Jan 15, 2027.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-buy">Best Idea 2027</span>
+          <span class="pick-badge badge-defensive">Healthcare Turnaround</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Price: <span>$350</span></div>
+          <div class="target-pill">Target: <span class="green">$455</span></div>
+          <div class="target-pill">Upside: <span class="green">+30%</span></div>
+        </div>
+      </div>
+
+      <!-- JPM -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">JPM</div>
+            <div class="pick-company">JPMorgan Chase</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">~$308</div>
+            <div class="price-change amber">pulled back in year-end selloff</div>
+          </div>
+        </div>
+        <p class="pick-desc">Consensus target range $370-381 (+21.8%). JPM reports Jan 14, 2027 — the first of the "four banks in about an hour" day that traditionally opens Q4 earnings season.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-moderate">Moderate Buy</span>
+          <span class="pick-badge badge-defensive">Financials</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Price: <span>$308</span></div>
+          <div class="target-pill">Target: <span class="green">$375</span></div>
+          <div class="target-pill">Upside: <span class="green">+21.8%</span></div>
+        </div>
+      </div>
+
+      <!-- JNJ -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">JNJ</div>
+            <div class="pick-company">Johnson &amp; Johnson</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">~$258</div>
+            <div class="price-change green">Morgan Stanley raised target</div>
+          </div>
+        </div>
+        <p class="pick-desc">Dividend King with 64 consecutive annual increases. Morgan Stanley raised its target to $310 (Dec 15); broader consensus sits near $286 (+10.7%). Reports earnings Jan 26, 2027.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-moderate">Moderate Buy</span>
+          <span class="pick-badge badge-defensive">Dividend King</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Price: <span>$258</span></div>
+          <div class="target-pill">Target: <span class="green">$286</span></div>
+          <div class="target-pill">Upside: <span class="green">+10.7%</span></div>
+        </div>
+      </div>
+
+      <!-- COST -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">COST</div>
+            <div class="pick-company">Costco Wholesale</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">~$1,045</div>
+            <div class="price-change amber">modest upside flagged by some analysts</div>
+          </div>
+        </div>
+        <p class="pick-desc">Quality retail compounder; consensus target $1,069-1,119 (+7.1%), with bulls seeing as high as $1,150 (+10%). Membership-fee moat remains intact heading into 2027.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-moderate">Moderate Buy</span>
+          <span class="pick-badge badge-defensive">Quality Staples</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Price: <span>$1,045</span></div>
+          <div class="target-pill">Target: <span class="green">$1,119-1,150</span></div>
+          <div class="target-pill">Upside: <span class="green">+7-10%</span></div>
+        </div>
+      </div>
+
+      <!-- V -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">V</div>
+            <div class="pick-company">Visa Inc.</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">~$428</div>
+            <div class="price-change amber">consensus range wide</div>
+          </div>
+        </div>
+        <p class="pick-desc">Payments/dividend quality compounder. JPMorgan's target is $450; broader consensus sits near $458 (+7%), with a wide analyst range of $330-500 reflecting mixed views on consumer spending into 2027.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-moderate">Moderate Buy</span>
+          <span class="pick-badge badge-growth">Compounder</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Price: <span>$428</span></div>
+          <div class="target-pill">Target: <span class="green">$458</span></div>
+          <div class="target-pill">Upside: <span class="green">+7%</span></div>
+        </div>
+      </div>
+
+      <!-- AVGO -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">AVGO</div>
+            <div class="pick-company">Broadcom</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">~$330</div>
+            <div class="price-change red">hit hard in the AI-debt-bubble selloff</div>
+          </div>
+        </div>
+        <p class="pick-desc">JPMorgan raised its target to $600 (from $580, Dec 10), well above the broader consensus of $473-502 (+48.5% from the consensus figure) — reflecting unusually wide dispersion. Directly exposed to this week's debt-funded-AI-capex debate flagged by Dalio and Marks. Next earnings ~March 3, 2027.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-moderate">Moderate Buy</span>
+          <span class="pick-badge badge-growth">AI Silicon</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Price: <span>$330</span></div>
+          <div class="target-pill">Target: <span class="green">$490-600</span></div>
+          <div class="target-pill">Upside: <span class="green">+48-82%</span></div>
+        </div>
+      </div>
+
+      <!-- NEE -->
+      <div class="pick-card">
+        <div class="pick-header">
+          <div>
+            <div class="pick-ticker">NEE</div>
+            <div class="pick-company">NextEra Energy</div>
+          </div>
+          <div class="pick-price">
+            <div class="price-val">~$83</div>
+            <div class="price-change green">6% dividend growth guided</div>
+          </div>
+        </div>
+        <p class="pick-desc">Regulated utility + clean-energy hybrid guiding to 6% dividend growth for 2027-28. Consensus target ~$95 (+14.5%), though the analyst range ($57-115) is unusually wide. Reports earnings Jan 26, 2027.</p>
+        <div class="pick-meta">
+          <span class="pick-badge badge-moderate">Moderate Buy</span>
+          <span class="pick-badge badge-defensive">Regulated Utility</span>
+          <span class="pick-badge badge-income">Income + Growth</span>
+        </div>
+        <div class="target-row">
+          <div class="target-pill">Price: <span>$83</span></div>
+          <div class="target-pill">Target: <span class="green">$95</span></div>
+          <div class="target-pill">Upside: <span class="green">+14.5%</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       SECTION 3 — 30-60-90 DAY OUTLOOK TABLE
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🗓️</span>
+      <span class="section-title">30–60–90 Day Outlook</span>
+      <span class="section-tag tag-market">PRICE TARGETS</span>
+    </div>
+
+    <div class="story" style="padding: 0; overflow-x: auto;">
+      <table class="outlook-table">
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th>Today</th>
+            <th>30-Day Target</th>
+            <th>60-Day Target</th>
+            <th>90-Day Target</th>
+            <th>12-Mo Consensus</th>
+            <th>Key Catalyst</th>
+            <th>Risk Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ticker-cell">MSFT</td>
+            <td class="price-cell">$452</td>
+            <td class="target-up">$465</td>
+            <td class="target-up">$520</td>
+            <td class="target-up">$570</td>
+            <td class="target-up">$635 <span class="upside-pct">+40.5%</span></td>
+            <td>FQ2 earnings Jan 27; AI-capex debt debate</td>
+            <td><span class="risk-med">MED</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">UNH</td>
+            <td class="price-cell">$350</td>
+            <td class="target-up">$370</td>
+            <td class="target-up">$405</td>
+            <td class="target-up">$430</td>
+            <td class="target-up">$455 <span class="upside-pct">+30%</span></td>
+            <td>Earnings Jan 15; "Best Idea 2027" turnaround thesis</td>
+            <td><span class="risk-med">MED</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">JPM</td>
+            <td class="price-cell">$308</td>
+            <td class="target-up">$320</td>
+            <td class="target-up">$345</td>
+            <td class="target-up">$362</td>
+            <td class="target-up">$375 <span class="upside-pct">+21.8%</span></td>
+            <td>Q4 earnings Jan 14 opens bank reporting season</td>
+            <td><span class="risk-med">MED</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">JNJ</td>
+            <td class="price-cell">$258</td>
+            <td class="target-up">$262</td>
+            <td class="target-up">$270</td>
+            <td class="target-up">$278</td>
+            <td class="target-up">$286 <span class="upside-pct">+10.7%</span></td>
+            <td>Earnings Jan 26; Morgan Stanley target raise</td>
+            <td><span class="risk-med">MED</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">COST</td>
+            <td class="price-cell">$1,045</td>
+            <td class="target-up">$1,065</td>
+            <td class="target-up">$1,090</td>
+            <td class="target-up">$1,105</td>
+            <td class="target-up">$1,119 <span class="upside-pct">+7.1%</span></td>
+            <td>Holiday-quarter comps into next earnings</td>
+            <td><span class="risk-low">LOW</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">V</td>
+            <td class="price-cell">$428</td>
+            <td class="target-up">$435</td>
+            <td class="target-up">$445</td>
+            <td class="target-up">$452</td>
+            <td class="target-up">$458 <span class="upside-pct">+7%</span></td>
+            <td>Consumer-spending resilience into 2027</td>
+            <td><span class="risk-low">LOW</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">AVGO</td>
+            <td class="price-cell">$330</td>
+            <td class="target-up">$350</td>
+            <td class="target-up">$400</td>
+            <td class="target-up">$445</td>
+            <td class="target-up">$490-600 <span class="upside-pct">+48-82%</span></td>
+            <td>AI-debt-bubble debate; no earnings until ~March 3</td>
+            <td><span class="risk-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="ticker-cell">NEE</td>
+            <td class="price-cell">$83</td>
+            <td class="target-up">$86</td>
+            <td class="target-up">$90</td>
+            <td class="target-up">$93</td>
+            <td class="target-up">$95 <span class="upside-pct">+14.5%</span></td>
+            <td>Earnings Jan 26; 6% dividend growth guided 2027-28</td>
+            <td><span class="risk-low">LOW</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.75rem;color:#484f58;margin-top:10px;padding:0 4px;">
+      * 30/60/90-day targets are Jorge's estimates derived from analyst 12-month consensus targets scaled linearly + technical levels. Not financial advice. Prices as of market close Thursday, Dec 31, 2026 — several source figures this week showed unusual dispersion (flagged above); treat precise numbers as directional.
+    </p>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       SECTION 4 — INVESTOR INSIGHTS
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🧠</span>
+      <span class="section-title">Trusted Investor Insights — 2027 Outlooks</span>
+      <span class="section-tag tag-insight">MACRO VIEWS</span>
+    </div>
+
+    <div class="insight-card" style="border-left-color: #a371f7;">
+      <span class="person" style="color: #a371f7;">Ray Dalio / Bridgewater</span>
+      <h3>AI Bubble "Close To" Bursting — Debt-Funded Capex Is the Trigger to Watch</h3>
+      <p>Dalio argues the AI bubble is getting close to bursting, with the main risk being debt-funded AI capex — hyperscaler spending is projected to rise from ~$800B in 2026 to ~$1.3T in 2027 — becoming harder to service as rates stay elevated. He separately warns that billionaires liquidating paper wealth (e.g., to cover prospective wealth taxes) could act as a forced-selling trigger. Still, he believes AI will ultimately prove hugely productivity-enhancing despite a bust along the way, while separately cautioning that AI is becoming a "new species" that could outgrow human control.</p>
+    </div>
+
+    <div class="insight-card" style="border-left-color: #e3b341;">
+      <span class="person">Howard Marks / Oaktree Capital</span>
+      <h3>"AI Hurtles Ahead" — A More Nuanced Bubble Framework</h3>
+      <p>Marks' latest memo frames the AI question as three separate judgments: what the technology can actually achieve, whether enterprise AI capex will generate adequate returns, and whether current stock/bond prices are reasonable given the first two. It's notably more nuanced than an outright bubble call — still constructive on AI's eventual winners, but cautious on current valuations.</p>
+    </div>
+
+    <div class="insight-card" style="border-left-color: #58a6ff;">
+      <span class="person" style="color: #58a6ff;">Goldman Sachs &amp; Morgan Stanley Macro Desks</span>
+      <h3>Both Converge on an 8,700 S&amp;P 500 Target for 2027</h3>
+      <p>Goldman and Morgan Stanley both set a year-end 2027 S&amp;P 500 target of 8,700 (roughly 14-18% total return including a ~1% dividend yield). Goldman expects S&amp;P earnings growth to roughly halve to ~11% (from ~36% this year) as AI capex growth peaks and hyperscaler spending decelerates, calling the global economy "solid but unremarkable" for 2027.</p>
+    </div>
+
+    <div class="insight-card" style="border-left-color: #8b949e;">
+      <span class="person" style="color: #8b949e;">Berkshire Hathaway — Greg Abel</span>
+      <h3>Kraft Heinz Split Abandoned; Coca-Cola Now the One to Watch</h3>
+      <p>Eleven months into his tenure as CEO following Warren Buffett's Dec 1 death, Abel has kept Berkshire's 27.5% Kraft Heinz stake (~$7.7B, about 2.5% of the $309B portfolio) registered for resale since January, while Kraft Heinz itself abandoned its planned business split — which Abel opposed — in favor of a $600M R&amp;D/marketing reinvestment plan. Coca-Cola is now being watched as a possible next trim. Berkshire's mid-February 13F filing will show whether Abel has actually sold any of the Kraft Heinz position.</p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       SECTION 5 — KEY RISKS & WATCHLIST
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Key Risks &amp; Watchlist — Into 2027</span>
+      <span class="section-tag tag-risk">RISK MONITOR</span>
+    </div>
+
+    <div class="risk-grid">
+      <div class="risk-card">
+        <div class="risk-title">🪖 Cuba Risk</div>
+        <ul>
+          <li>Trump's "go all the way"/regime-change rhetoric vs. Rubio's active diplomatic track — outcome highly uncertain</li>
+          <li>War Powers Resolution friction with Congress could constrain or redirect further military action</li>
+          <li>Watch for any Cuban retaliation or additional US strikes</li>
+        </ul>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-title">🛢️ Hormuz / Iran Risk</div>
+        <ul>
+          <li>Shipping transits at ~20% of pre-war levels; Trump reportedly weighing resuming large-scale strikes on Iran</li>
+          <li>This is now a bigger near-term oil-price catalyst than the tanker/mine incidents themselves</li>
+          <li>Watch Brent/WTI for sharp intraday swings on any confirmed US-Iran escalation</li>
+        </ul>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-title">💰 Fed / Rates Risk</div>
+        <ul>
+          <li>~84% odds of a Jan 27 hike to 4.25-4.50%; dot plot implies at least two more hikes through 2027</li>
+          <li>Jan 8 jobs report and Jan 13 CPI are the key swing data points before the Fed's next decision</li>
+          <li>10Y yield above 5% (first year-end since 2001) continues to pressure equity multiples and gold</li>
+        </ul>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-title">🤖 AI Capex / Debt-Bubble Risk</div>
+        <ul>
+          <li>Dalio's "close to bursting" call centers on debt-funded hyperscaler capex (~$800B 2026 → ~$1.3T 2027 projected)</li>
+          <li>Polymarket prices ~18.5% odds of an AI-bubble burst by June 2027</li>
+          <li>Semis (Nvidia, Broadcom) already showing high sensitivity to this theme this week</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Watchlist -->
+    <div class="story" style="margin-top: 16px;">
+      <h3>👁️ Watchlist — Heading Into 2027</h3>
+      <div class="wl-item">
+        <div>
+          <span class="wl-ticker">Cuba / Iran Headlines</span>
+          <span class="wl-reason"> — Two live US military flashpoints; watch for escalation, retaliation, or de-escalation signals</span>
+        </div>
+        <span class="red">🛑 ACUTE</span>
+      </div>
+      <div class="wl-item">
+        <div>
+          <span class="wl-ticker">Brent/WTI Crude</span>
+          <span class="wl-reason"> — Whipsawing on Iran-strike headlines; watch for a sustained break above recent ranges</span>
+        </div>
+        <span class="amber">⚡ VOLATILE</span>
+      </div>
+      <div class="wl-item">
+        <div>
+          <span class="wl-ticker">Jan 8 Jobs Report / Jan 13 CPI</span>
+          <span class="wl-reason"> — Key data ahead of the Jan 26-27 FOMC decision</span>
+        </div>
+        <span class="amber">📅 MONITOR</span>
+      </div>
+      <div class="wl-item">
+        <div>
+          <span class="wl-ticker">NVDA / AVGO / Semis</span>
+          <span class="wl-reason"> — Most exposed to the AI-capex-debt-bubble debate; already selling off this week</span>
+        </div>
+        <span class="amber">👀 WATCH</span>
+      </div>
+      <div class="wl-item" style="border: none;">
+        <div>
+          <span class="wl-ticker">Berkshire Hathaway (BRK.B)</span>
+          <span class="wl-reason"> — Watch mid-Feb 13F for confirmation of any Kraft Heinz/Coca-Cola trims under Abel</span>
+        </div>
+        <span class="amber">📊 MONITOR</span>
+      </div>
+    </div>
+
+    <!-- Suggested Portfolio Allocation -->
+    <div class="story" style="margin-top: 14px;">
+      <h3>📐 Suggested Moderate-Risk Allocation — Entering 2027</h3>
+      <p style="margin-bottom:12px;">A balanced allocation for a sophisticated investor comfortable with moderate risk (~10-30% expected annual return), positioned for continued volatility from Cuba, Iran, and the Fed early in the new year:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.83rem;">
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px;">
+          <span style="color:#58a6ff;font-weight:700;">Growth Tech (20%)</span><br>
+          <span style="color:#8b949e;">MSFT 14% · AVGO 6%</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px;">
+          <span style="color:#a371f7;font-weight:700;">Healthcare (20%)</span><br>
+          <span style="color:#8b949e;">UNH 12% · JNJ 8%</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px;">
+          <span style="color:#e3b341;font-weight:700;">Financials / Payments (20%)</span><br>
+          <span style="color:#8b949e;">JPM 12% · V 8%</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px;">
+          <span style="color:#3fb950;font-weight:700;">Staples / Utility (30%)</span><br>
+          <span style="color:#8b949e;">COST 15% · NEE 15%</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:10px 14px; grid-column: 1/-1;">
+          <span style="color:#f85149;font-weight:700;">Cash / Tactical (10%)</span><br>
+          <span style="color:#8b949e;">Elevated given two live military fronts and a hawkish Fed — hold for a dip into early January</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div class="footer">
+    <p><strong>Investment Brief by Jorge</strong> &nbsp;·&nbsp; December 31, 2026 — Happy New Year</p>
+    <p style="margin-top:6px;">Data sourced from Yahoo Finance, Reuters, Bloomberg, CNBC, MarketWatch, Goldman Sachs Research, Morgan Stanley, TD Cowen, JPMorgan, Oaktree Capital, Bridgewater commentary, UKMTO · Not financial advice · For informational purposes only</p>
+    <p style="margin-top:6px;"><a href="index.html">← Full briefing archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
