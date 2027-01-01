@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Friday, January 1, 2027</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Friday, January 1, 2027
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — Trump Says No Strike "Imminent" as Five Regional Foreign Ministers Head to Tehran for Talks</a>
+    <div class="toc-section">Trump said Thursday there was "nothing imminent" against Iran, days after convening his national security team at Mar-a-Lago to weigh resuming major strikes — even as Iran's foreign minister insisted Tehran was "ready for war, more ready than any time before." Qatar's emir spoke by phone with Trump on de-escalation, and foreign ministers from Qatar, Turkey, Saudi Arabia, Egypt and Pakistan are due in Tehran on Sunday to discuss a regional security framework. On the ground, Iran's navy reported four more tankers hit mines around the Strait of Hormuz and 13 ships have struck mines in a prohibited zone over the past two nights, while Houthi forces struck a mosque in Taiz during Friday prayers, wounding dozens, and a Saudi-led coalition intercepted a cruise missile, two drones and an explosives-laden boat.</div>
+    <a href="#cyber">🔐 Cybersecurity — CISA Orders Federal Agencies to Patch Actively Exploited HaloPSA Flaw by January 3</a>
+    <div class="toc-section">CISA added the HaloPSA authentication-bypass vulnerability CVE-2026-160777 ("Halo2Shell," CVSS 9.3) to its Known Exploited Vulnerabilities catalog, giving federal agencies until January 3 to patch self-hosted HaloPSA instances being actively exploited to reset administrator passwords and delete tickets. Separately, a new iOS exploit kit, "d0wnp0ur," went live on hacked websites just 14 hours after a researcher published proof-of-concept code for a Safari flaw (CVE-2026-132519) — with iVerify estimating roughly 350 million iPhones (about a third of those in use) still unpatched and exposed — and ZeroTier is urging customers to rebuild their hosted networks after a breach it traced to a suspected zero-day may have exposed controller keys.</div>
+    <a href="#ai">🤖 Artificial Intelligence — New York's RAISE Act Takes Effect, Placing OpenAI, Anthropic, Google and Meta Under New Safety Rules</a>
+    <div class="toc-section">New York's Responsible AI Safety and Education Act (RAISE Act) took effect January 1, becoming one of the first US state laws to directly regulate frontier AI developers — requiring companies like OpenAI, Anthropic, Google and Meta to publish a public "frontier AI framework," secure unreleased model weights, use third-party evaluators, and report safety incidents within 72 hours, with fines of up to $3 million per day for violations. The law lands in the same week Anthropic is still cleaning up from a privacy backlash over a Claude Desktop fraud-prevention test that collected more device data than intended, which CTO Rahul Patil publicly apologized for, and as Google's discounted Gemini 3.8/3.6 Flash API pricing doubled at midnight now that the introductory period has ended.</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — Trump Says No Strike "Imminent" as Five Foreign Ministers Head to Tehran</div>
+        <div class="topic-subtitle">Operation Epic Fury · Feb 28, 2026 – Present · Day 308</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Trump Says Nothing "Imminent" on Iran as Regional Powers Push for Talks
+        <span class="badge badge-orange">DE-ESCALATION SIGNAL · DIPLOMACY ACTIVE</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        A day after convening his national security team at Mar-a-Lago to weigh resuming major strikes on Iran, Trump told reporters Thursday that there was "nothing imminent," while voicing frustration with Tehran over repeated attacks on US installations in the region since the war began in February. Iran's Foreign Minister Abbas Araghchi struck a defiant tone regardless, saying "We are ready for war, more ready than any time before." Diplomatic efforts gathered pace: Qatar's Emir Sheikh Tamim bin Hamad Al Thani spoke by phone with Trump about de-escalating the conflict and ensuring freedom of navigation at sea, and Iran's Foreign Ministry confirmed that foreign ministers from Qatar, Turkey, Saudi Arabia, Egypt and Pakistan will arrive in Tehran on Sunday to discuss a framework for independent regional security — the most concrete diplomatic push since the collapse of the June ceasefire. The war enters its eleventh month with Iranian ports still blockaded and the Strait of Hormuz an active minefield.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">308 days</div>
+          <div class="stat-label">War duration (Operation Epic Fury, since Feb 28)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">5 ministers</div>
+          <div class="stat-label">Qatar, Turkey, Saudi, Egypt, Pakistan due in Tehran Sunday</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">13 ships</div>
+          <div class="stat-label">Struck mines near Hormuz over the past two nights</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.yahoo.com/news/politics/articles/trump-says-nothing-imminent-iran-025808782.html">Yahoo News — Trump Says "Nothing Imminent" on Iran Strikes as Tehran Seeks Regional Talks</a>
+        <a href="https://www.aljazeera.com/news/2027/1/1/iranian-foreign-minister-says-tehran-ready-for-war-as-us-mulls-next-steps">Al Jazeera — Iranian Foreign Minister Says Tehran "Ready for War" as US Mulls Next Steps</a>
+        <a href="https://www.aninews.in/news/world/middle-east/iran-to-host-regional-summit-in-bid-to-resume-us-war-talks-qatar-turkey-saudi-arabia-egypt-and-pakistan-expected20270101091751/">ANI News — Iran to Host Regional Summit in Bid to Resume US War Talks</a>
+        <a href="https://www.rferl.org/a/trump-says-nothing-imminent-on-iran-as-regional-powers-prepare-to-meet/33931687.html">RFE/RL — Trump Says "Nothing Imminent" on Iran as Regional Powers Prepare to Meet</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Iran's navy reported four more oil tankers exploded after hitting mines around the Strait of Hormuz — three east of the strait and one north of Oman's Ghanam Island.</li>
+        <li>Houthi forces struck the Uqba Ibn Nafi' mosque in Taiz during Friday prayers, wounding dozens; Yemen's government said the group also fired ballistic missiles into residential areas of the city.</li>
+        <li>Five members of Taiz's Youth and Sports Office were killed in clashes with Houthi rebels in the governorate.</li>
+        <li>A Saudi-led coalition intercepted a Houthi cruise missile, two drones and an explosives-laden boat targeting Saudi Arabia and Red Sea waters.</li>
+        <li>Houthi officials claimed a Saudi strike on a cement factory in Sanaa killed at least 11 people.</li>
+        <li>No independently verified update to core belligerent-side casualty totals; figures below are carried forward pending confirmation.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4; carried forward)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded; carried forward</td></tr>
+          <tr><td>Iran (independent / HRANA)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians; carried forward</td></tr>
+          <tr><td>Iran (UN/OCHA)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded; carried forward</td></tr>
+          <tr><td>All parties (independent tracking)</td><td class="highlight">8,524</td><td>Cumulative total as of Dec 23; carried forward</td></tr>
+          <tr><td>Yemen civilians, Sanaa factory strike (Houthi claim, today)</td><td class="warn">11</td><td>Claimed cement factory strike; not independently verified</td></tr>
+          <tr><td>Taiz mosque strike, wounded (today)</td><td class="warn">Dozens</td><td>No confirmed death toll yet; Yemen govt blames Houthis</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Core belligerent-side figures carried forward from the last officially sourced updates; we only update rows where a new, independently reported figure exists. Claimed figures pending independent confirmation are listed separately.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Friday, January 1, 2027</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: CISA Orders Federal Agencies to Patch Actively Exploited HaloPSA Flaw by January 3
+        <span class="badge badge-red">ACTIVE EXPLOITATION · CVSS 9.3 · FEDERAL DEADLINE</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        CISA added CVE-2026-160777 — dubbed "Halo2Shell," an authentication bypass in HaloPSA's <code>/api/Tickets</code> endpoint — to its Known Exploited Vulnerabilities catalog, requiring federal agencies to patch self-hosted instances by January 3. The flaw lets an unauthenticated attacker reach trusted ticket-import functionality, run attacker-controlled SQL as the HaloPSA database login, create a rogue administrator API application, reset administrator passwords and delete tickets outright. Every self-hosted stable release before 2.250.115 and every beta before 2.264.9 is affected. Exploitation began within a day of disclosure in late December and CISA has now confirmed it is active and ongoing, making this one of the more aggressively timed KEV additions of the past quarter.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">9.3 CVSS</div>
+          <div class="stat-label">Severity of the unauthenticated Halo2Shell bypass</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">Jan 3</div>
+          <div class="stat-label">Federal patch deadline set by CISA</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">Admin reset</div>
+          <div class="stat-label">Attacker capability once exploited</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html">The Hacker News — CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation</a>
+        <a href="https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog">CISA — CISA Adds One Known Exploited Vulnerability to Catalog</a>
+        <a href="https://blog.ostorlab.co/halo2shell-halopsa-unauthenticated-rce.html">Ostorlab — Halo2Shell: HaloPSA Unauthenticated RCE (CVE-2026-160777)</a>
+        <a href="https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/">SecurityWeek — CISA Urges Immediate Patching of Seven Exploited Vulnerabilities</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>A new iOS exploit kit, "d0wnp0ur," went live on hacked websites roughly 14 hours after proof-of-concept code was published for a Safari flaw (CVE-2026-132519), stealing session cookies from visitors on vulnerable iOS 27.0–27.2.1 devices with no interaction required.</li>
+        <li>iVerify estimates about 350 million iPhones — roughly a third of those in active use — remain on pre-27.3 versions and are exposed; Apple's fix shipped in iOS/iPadOS 27.3.1.</li>
+        <li>ZeroTier is urging customers to recreate their hosted networks after a breach, traced to a suspected zero-day in its Legacy Central platform, may have exposed controller keys.</li>
+        <li>No confirmed d0wnp0ur victims reported yet, but researchers describe the attack surface as unusually wide given how many devices remain unpatched.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>Patch self-hosted HaloPSA to 2.250.115+ (or 2.264.9+ beta) now — CISA's Jan 3 deadline applies to federal agencies, but active exploitation makes it urgent for everyone</li>
+            <li>Push iOS 27.3.1+ across managed fleets; d0wnp0ur requires no user interaction beyond visiting a compromised site</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>The 14-hour gap between PoC publication and live exploitation of the Safari flaw is a strong case for clients to shrink patch-validation cycles for mobile fleets</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>With roughly a third of iPhones still unpatched against an active cookie-theft kit, ask IT whether executive and finance-team devices are enrolled in mandatory update policies</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Friday, January 1, 2027</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: New York's RAISE Act Takes Effect, Placing OpenAI, Anthropic, Google and Meta Under New Safety Rules
+        <span class="badge badge-blue">AI REGULATION · NEW STATE LAW IN FORCE</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        New York's Responsible AI Safety and Education Act (RAISE Act) took effect January 1, becoming one of the first US state laws to directly regulate frontier AI developers. It applies to companies with annual revenue above $500 million that train models using more than 10^26 operations — a threshold currently met only by the largest labs, including OpenAI, Anthropic, Google and Meta. Covered developers must write and publicly publish a "frontier AI framework" describing how they assess and mitigate catastrophic risks, secure unreleased model weights against unauthorized access, use third-party evaluators, govern internal use of frontier models, and report safety incidents within 72 hours — with fines of up to $3 million per day for violations. The law arrives as a live test case: Anthropic is still working through the fallout of a privacy backlash, and Google is dealing with recent scrutiny after confirming source-code theft from two in-testing Gemini models — both incidents now falling under exactly the kind of disclosure regime RAISE is meant to enforce.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">72 hours</div>
+          <div class="stat-label">Safety-incident reporting window under RAISE</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">$3M/day</div>
+          <div class="stat-label">Maximum fine for non-compliance</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">$500M+</div>
+          <div class="stat-label">Revenue threshold for covered developers</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.gadgetreview.com/new-yorks-raise-act-takes-effect-january-1-putting-openai-anthropic-google-and-meta-under-new-ai-rules">Gadget Review — New York's RAISE Act Takes Effect January 1, Putting OpenAI, Anthropic, Google and Meta Under New AI Rules</a>
+        <a href="https://www.joneswalker.com/en/insights/blogs/ai-law-blog/new-yorks-raise-act-what-frontier-model-developers-need-to-know.html">Jones Walker — New York's RAISE Act: What Frontier Model Developers Need to Know</a>
+        <a href="https://explainx.ai/blog/new-york-raise-act-takes-effect-january-1-2027-frontier-ai-developers-what-to-report">ExplainX — New York RAISE Act Effective Jan 1, 2027: The 72-Hour Rule</a>
+        <a href="https://en.wikipedia.org/wiki/Responsible_AI_Safety_and_Education_Act">Wikipedia — Responsible AI Safety and Education Act</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>Anthropic withdrew a Claude Desktop fraud-prevention test (run Dec 15–27 on under 10% of accounts) after finding its code collected broader device data than intended; CTO Rahul Patil apologized and the company is deleting the collected data and auditing its data practices — its third 2026 privacy incident.</li>
+        <li>Google's discounted introductory pricing for Gemini 3.8 Flash and 3.6 Flash API access expired at midnight; input pricing doubled from $0.75 to $1.50 and output from $3.75 to $7.50 per 1M tokens.</li>
+        <li>No major model launches from OpenAI or Google over the Dec 31–Jan 1 window; Gemini 5 remains an undated rumor, and OpenAI's first Jony Ive-designed device has been pushed to later in 2027.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>RAISE Act's 72-hour incident reporting requirement is a good benchmark to compare against internal AI-vendor incident response SLAs — check whether current contracts with OpenAI/Anthropic/Google commit to similar timelines</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>RAISE Act compliance (frontier AI frameworks, third-party evaluation, weight security) is a new advisory line for clients building or fine-tuning models near the compute threshold, even if most clients aren't covered developers themselves</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>Anthropic's third privacy incident of 2026 alongside Google's code-theft disclosure suggests vendor trust and transparency practices, not just model quality, are becoming a real differentiator for 2027 AI vendor selection</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Friday, January 1, 2027 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
