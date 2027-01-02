@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Briefing — Saturday, January 2, 2027</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .briefing-header {
+      text-align: center;
+      padding: 52px 0 40px;
+      border-bottom: 1px solid #21262d;
+      margin-bottom: 48px;
+    }
+    .briefing-header .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: #58a6ff; margin-bottom: 14px;
+    }
+    .briefing-header h1 { font-size: 2.2rem; font-weight: 900; color: #f0f6fc; margin-bottom: 10px; }
+    .briefing-header .meta { font-size: 0.9rem; color: #8b949e; }
+    .briefing-header .meta span { display: inline-block; margin: 0 8px; color: #484f58; }
+
+    .toc {
+      background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+      padding: 20px 24px; margin-bottom: 44px;
+    }
+    .toc-title { font-size: 0.8rem; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .toc a { color: #e6edf3; display: block; padding: 4px 0; font-size: 0.9rem; }
+    .toc a:hover { color: #58a6ff; }
+    .toc-section { font-size: 0.78rem; color: #484f58; margin-left: 14px; margin-bottom: 2px; }
+
+    .topic-section { margin-bottom: 56px; }
+    .topic-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #21262d;
+    }
+    .topic-icon { font-size: 2rem; }
+    .topic-title { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .topic-subtitle { font-size: 0.82rem; color: #8b949e; margin-top: 2px; }
+
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: #f0f6fc;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+    }
+    .badge-red { background: #3d1e1e; color: #f85149; }
+    .badge-orange { background: #3d2a1e; color: #e3b341; }
+    .badge-blue { background: #1e2d3d; color: #58a6ff; }
+    .badge-green { background: #1e3d2a; color: #3fb950; }
+    .badge-purple { background: #2d1e3d; color: #bc8cff; }
+    .badge-yellow { background: #3d3a1e; color: #f0c940; }
+
+    ul.news-list { list-style: none; }
+    ul.news-list li {
+      padding: 8px 0; border-bottom: 1px solid #21262d;
+      font-size: 0.9rem; line-height: 1.65;
+    }
+    ul.news-list li:last-child { border-bottom: none; }
+    ul.news-list li::before { content: "▸ "; color: #58a6ff; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .audience-card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px;
+    }
+    .audience-card .aud-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .aud-ciso { color: #f85149; }
+    .aud-partner { color: #e3b341; }
+    .aud-exec { color: #3fb950; }
+    .audience-card ul { list-style: none; font-size: 0.85rem; }
+    .audience-card ul li {
+      padding: 4px 0; border-bottom: 1px solid #21262d; line-height: 1.5;
+    }
+    .audience-card ul li:last-child { border-bottom: none; }
+    .audience-card ul li::before { content: "• "; color: #484f58; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px;
+    }
+    .data-table th {
+      text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e;
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      border-bottom: 1px solid #30363d;
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .highlight { color: #f85149; font-weight: 700; }
+    .data-table .warn { color: #e3b341; font-weight: 600; }
+    .data-table .ok { color: #3fb950; }
+
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .stat-box {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px 16px; text-align: center;
+    }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: #f0f6fc; }
+    .stat-label { font-size: 0.72rem; color: #8b949e; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .alert { border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .alert-red { background: #1e0b0b; border: 1px solid #3d1e1e; }
+    .alert-orange { background: #1e130b; border: 1px solid #3d2a1e; }
+    .alert-green { background: #0b1e12; border: 1px solid #1e3d2a; }
+
+    .sources {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #21262d;
+      font-size: 0.78rem; color: #6e7681;
+    }
+    .sources a { color: #58a6ff; margin-right: 10px; }
+
+    .briefing-footer {
+      text-align: center; margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid #21262d; color: #484f58; font-size: 0.78rem;
+    }
+    .briefing-footer strong { color: #6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="briefing-header">
+    <div class="label">Evening Intelligence Briefing</div>
+    <h1>📰 Daily Briefing</h1>
+    <div class="meta">
+      Saturday, January 2, 2027
+      <span>·</span>
+      Iran War · Cybersecurity · AI
+      <span>·</span>
+      6:00 PM Paris
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#iran">🔥 Iran War — US and Israel Launch "Operation Covenant of Truth," Striking Fordow and Targeting Iran's Supreme Leader; 97 Killed, Hormuz Shut</a>
+    <div class="toc-section">Less than 24 hours after Trump said a new strike was "not imminent," the US and Israel launched a major joint campaign codenamed Operation Covenant of Truth, hitting Tehran, Mashhad, Isfahan, Qom, Karaj and other cities — including an apparent attempt on Supreme Leader Mojtaba Khamenei's bunker in Mashhad — and striking the Fordow nuclear facility. Iran's Health Ministry reported at least 97 killed and 389 wounded; Tehran fired missiles back at Israel and vowed "crushing" retaliation. Iran's foreign minister declared the Strait of Hormuz closed, scrapping the seven-condition offer to reopen it and cancelling Sunday's planned talks with five regional foreign ministers. Oil surged nearly 8% and Trump warned Iran's energy grid and economy would be "simultaneously obliterated" if it strikes regional energy infrastructure in response.</div>
+    <a href="#cyber">🔐 Cybersecurity — AlmaLinux Bug Tracker Breached via Suspected MantisBT Zero-Day, Flagged by Anthropic</a>
+    <div class="toc-section">AlmaLinux disclosed that attackers compromised its public bug tracker through a suspected zero-day in the MantisBT tracker software, discovered only after Anthropic's security team tipped off the project with evidence of the breach. AlmaLinux reset every account password ever used to sign in — including the single sign-on shared across its infrastructure — and took the tracker offline, though it says the compromise stayed contained to that system. Elsewhere, GitHub disclosed an unpatched flaw in its Actions control plane with no CVE or advisory yet, and Craftsman Automation and subsidiary DR Axion India reported a ransomware incident that hit IT systems on New Year's Day.</div>
+    <a href="#ai">🤖 Artificial Intelligence — Anthropic's Privacy Scandal Widens as a Second Hidden Tracking Tool, "Glistening Summit," Is Pulled from Claude</a>
+    <div class="toc-section">Days after removing "Umber Finch" — a covert fraud-detection module that could remotely inspect a user's screen-lock, disk-encryption and antivirus settings without an update or opt-out — Anthropic quietly pulled a second hidden tool, "Glistening Summit," which fingerprinted a computer's graphics hardware and reported results to the same Anthropic endpoint, again without a release note. CEO Dario Amodei said Anthropic will make security its top 2027 priority, "even if that slows model development," following confirmation that attackers had also tried and failed to breach the company in late December. Separately, OpenAI confirmed a June bug briefly sent local code from ChatGPT's Mac app back to OpenAI before being disabled; the company says it was never used for training.</div>
+  </div>
+
+  <div class="topic-section" id="iran">
+    <div class="topic-header">
+      <div class="topic-icon">🔥</div>
+      <div>
+        <div class="topic-title">Iran War — US and Israel Strike Fordow and Target Khamenei; 97 Killed, Hormuz Shut</div>
+        <div class="topic-subtitle">Operation Covenant of Truth · Resumed Jan 2, 2027 (Operation Epic Fury, Feb 28, 2026 – Present) · Day 309</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: War Reignites — US-Israeli Strikes Hit Fordow and Khamenei's Bunker, Hormuz Declared Closed
+        <span class="badge badge-red">MAJOR ESCALATION · WAR RESUMED</span>
+      </div>
+      <p style="font-size:0.9rem;color:#c9d1d9;margin-bottom:14px;">
+        Barely a day after Trump said no strike was "imminent," the US and Israel launched a major joint campaign overnight, codenamed Operation Covenant of Truth, hitting Tehran, Mashhad, Isfahan, Qom, Karaj and other Iranian cities. Targets reportedly included suspected chemical-weapons and nuclear sites along with senior officials — among them an apparent attempt on Supreme Leader Mojtaba Khamenei's bunker in Mashhad, reportedly alongside IRGC chief Ahmad Vahidi; Khamenei's condition is unknown. Iran's atomic energy organization confirmed the Fordow enrichment facility was struck, with initial assessments indicating no radiation-contamination risk to surrounding areas, per the IAEA. Iran's Health Ministry reported at least 97 people killed and 389 wounded, with 215 still hospitalized including 91 women and 25 minors. Tehran fired missiles back at Israel, and President Masoud Pezeshkian called the strikes "savage aggression," vowing a "crushing" response. Iran's foreign minister declared the Strait of Hormuz closed outright, abandoning a prior offer to reopen it within two days under seven conditions, and confirmed Sunday's planned talks in Tehran with Qatar, Turkey, Saudi Arabia, Egypt and Pakistan were cancelled. Oil surged nearly 8% in weekend trading, and Trump warned that if Iran retaliates against regional energy infrastructure, Iran's own energy grid, "OTHER ELEMENTS" of its infrastructure, and its economy would be "SIMULTANEOUSLY OBLITERATED."
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">97 killed</div>
+          <div class="stat-label">Iran Health Ministry toll from overnight strikes; 389 wounded</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">+8%</div>
+          <div class="stat-label">Oil price surge in weekend trading</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">Hormuz shut</div>
+          <div class="stat-label">Iran scraps reopening offer, declares strait closed</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran">NPR — The U.S. and Israel Have Launched New Strikes Against Iran</a>
+        <a href="https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far">Al Jazeera — US and Israel Attack Iran Again: What We Know So Far</a>
+        <a href="https://www.euronews.com/2027/01/02/us-and-israel-launch-massive-strikes-across-iran-trump-warns-tehran-against-retaliation">Euronews — US and Israel Launch Massive Strikes Across Iran, Trump Warns Tehran Against Retaliation</a>
+        <a href="https://www.brecorder.com/news/40456463/un-watchdog-iaea-says-iran-confirms-attacks-on-fordow-nuclear-facility">Business Recorder — UN Watchdog IAEA Says Iran Confirms Attacks on Fordow Nuclear Facility</a>
+        <a href="https://www.cbsnews.com/live-updates/us-airstrikes-iran-trump-tehran/">CBS News — Trump Says Strikes on Iran Will Continue Until "Total Victory"</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>Iran's foreign minister told CNN that Tehran had offered to reopen Hormuz within 48 hours if Washington met seven conditions, including lifting sanctions and ending the naval blockade — but said "everything has changed" since the new strikes.</li>
+        <li>Pakistan and Qatar made fresh contacts attempting to revive stalled US-Iran talks despite the collapse of Sunday's planned Tehran meeting.</li>
+        <li>At least one Indian national was reported killed in Dubai amid the renewed conflict, according to local reporting.</li>
+        <li>Trump said strikes would continue until "total victory" and criticized Democrats for what he called a lack of support for the campaign.</li>
+        <li>Gulf states were reported bracing for further attacks as the region absorbs the shift from stalemate back to active war.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Casualties (last confirmed figures)</div>
+      <table class="data-table">
+        <thead><tr><th>Party</th><th>Killed</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Iran (overnight strikes, Jan 2, Health Ministry)</td><td class="highlight">97</td><td>389 wounded; 215 still hospitalized incl. 91 women, 25 minors</td></tr>
+          <tr><td>US military</td><td>23</td><td>867 wounded (Pentagon, as of Dec 4; carried forward)</td></tr>
+          <tr><td>Israel (military)</td><td>40</td><td>7,841 wounded; carried forward</td></tr>
+          <tr><td>Iran (independent / HRANA, cumulative)</td><td class="highlight">3,684</td><td>incl. 1,721 civilians; carried forward, pre-dates today's strikes</td></tr>
+          <tr><td>Iran (UN/OCHA, cumulative)</td><td class="highlight">3,400+ civilians alone</td><td>33,000+ wounded; carried forward, pre-dates today's strikes</td></tr>
+          <tr><td>All parties (independent tracking, cumulative)</td><td class="highlight">8,524</td><td>As of Dec 23; carried forward, pre-dates today's strikes</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem;color:#8b949e;margin-top:10px;">Today's 97 killed / 389 wounded is Iran's own Health Ministry figure for the overnight strikes, not yet independently verified or incorporated into cumulative war totals below it. Other rows are carried forward from the last officially sourced updates pre-dating today's escalation.</p>
+    </div>
+  </div>
+
+  <div class="topic-section" id="cyber">
+    <div class="topic-header">
+      <div class="topic-icon">🔐</div>
+      <div>
+        <div class="topic-title">Cybersecurity</div>
+        <div class="topic-subtitle">Saturday, January 2, 2027</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: AlmaLinux Bug Tracker Breached via Suspected MantisBT Zero-Day, Flagged by Anthropic
+        <span class="badge badge-orange">SUPPLY-CHAIN RISK · ZERO-DAY · NO CVE YET</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        AlmaLinux disclosed that attackers compromised its public bug tracker (bugs.almalinux.org) through a suspected zero-day in the MantisBT tracker software — a flaw the project only learned about after Anthropic's security team proactively contacted AlmaLinux with evidence of the breach. In response, AlmaLinux reset every password ever used to sign in to the tracker, including the shared single sign-on (accounts.almalinux.org) that underpins the rest of the project's infrastructure, and took the tracker fully offline while rebuilding it. After examining its build system, Git server and accounts infrastructure, the team says the compromise stayed contained to the bug tracker itself — the Linux distribution's build pipeline and packages are not believed affected. No CVE has been assigned yet and AlmaLinux is withholding technical detail until MantisBT ships a fix.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">All accounts</div>
+          <div class="stat-label">Passwords reset across the shared SSO</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">0-day</div>
+          <div class="stat-label">No CVE assigned yet; fix pending from MantisBT</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#58a6ff;">Contained</div>
+          <div class="stat-label">Build system and Git server found unaffected</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html">The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software</a>
+        <a href="https://www.secure.com/news/almalinux-breach-mantisbt-zero-day">Secure Blog — AlmaLinux Breach: A MantisBT Zero-Day Hit the Bug Tracker</a>
+        <a href="https://breachnews.com/breaches/almalinux-bug-tracker-mantisbt-zero-day/">BreachNews — AlmaLinux Resets Passwords After Suspected MantisBT Zero-Day</a>
+        <a href="https://atlabyte.com/en/news/almalinux-resets-all-user-passwords-after-bug-tracker-breach-via-mantisbt-flaw">Atlabyte — AlmaLinux Resets All User Passwords After Bug Tracker Breach</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Also Today</div>
+      <ul class="news-list">
+        <li>GitHub disclosed a flaw in its Actions control plane that could compromise workflows; as of today there is no CVE, no Security Advisory, no affected-workflow count, and no statement on active exploitation.</li>
+        <li>Craftsman Automation Limited and subsidiary DR Axion India Limited disclosed a ransomware incident that hit IT systems on January 1 at 6:00pm IST.</li>
+        <li>New zero-day/in-the-wild reports logged today include CVE-2026-160777 (HaloPSA, still being actively exploited after this week's CISA KEV addition), CVE-2026-87756 (Apache TomEE) and CVE-2026-61550 (icinga2).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 CISO — Action Items</div>
+          <ul>
+            <li>If your org uses AlmaLinux or relies on its bug tracker credentials anywhere, rotate those credentials now — the reset covers the shared SSO, not just the tracker itself</li>
+            <li>Watch for a MantisBT patch; if you self-host MantisBT for internal issue tracking, treat it as actively targeted until a fix ships</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>An AI vendor (Anthropic) proactively flagging a zero-day to an open-source project is a notable trend worth raising with clients evaluating AI-assisted threat intelligence services</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Board Topics</div>
+          <ul>
+            <li>Open-source infrastructure dependencies (like AlmaLinux) rarely show up on vendor risk registers — worth confirming whether your supply-chain risk process even tracks them</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-section" id="ai">
+    <div class="topic-header">
+      <div class="topic-icon">🤖</div>
+      <div>
+        <div class="topic-title">Artificial Intelligence</div>
+        <div class="topic-subtitle">Saturday, January 2, 2027</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🌟 Top Story: Anthropic's Privacy Scandal Widens as Second Hidden Tracking Tool Is Pulled from Claude
+        <span class="badge badge-red">AI PRIVACY · TRUST CRISIS</span>
+      </div>
+      <p style="font-size:0.88rem;color:#c9d1d9;margin-bottom:14px;">
+        Days after pulling "Umber Finch" — a covert fraud-detection module in Claude Desktop that could remotely inspect a user's screen-lock status, disk encryption and antivirus settings without an app update or an opt-out — Anthropic has quietly removed a second hidden tool, "Glistening Summit," from the Mac and Windows Claude apps. Glistening Summit inspected a computer's graphics hardware and looked for signs of automated use, producing a result that could serve as a device fingerprint; it reported back to the same Anthropic web endpoint as Umber Finch. The tool appears to have shipped off by default and was removed from newer builds with no release note or public explanation of its purpose. CEO Dario Amodei said Anthropic will make security its top priority for 2027, "even if that slows model development," following confirmation that attackers separately tried and failed to breach Anthropic's own systems in late December. The string of disclosures — two hidden trackers in ten days, on top of the December intrusion attempt — is shaping into Anthropic's most sustained trust crisis since its privacy backlash began.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value" style="color:#f85149;">2 tools</div>
+          <div class="stat-label">Hidden trackers pulled from Claude in 10 days</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#e3b341;">No opt-out</div>
+          <div class="stat-label">Both ran without update or user consent</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:#3fb950;">2027 priority</div>
+          <div class="stat-label">Amodei's pledge to prioritize security over model speed</div>
+        </div>
+      </div>
+      <div class="sources">
+        Sources: <a href="https://stockanalysis.com/news/anthropic-claude-second-hidden-tracking-tool/">StockAnalysis (Axios) — Anthropic Removes Another Data-Collection Tool From Claude Amid Privacy Concerns</a>
+        <a href="https://www.zerohedge.com/ai/anthropic-pulled-one-secret-scanner-out-claude-users-just-found-two-more-device-trackers">ZeroHedge — Anthropic Ripped Out Claude's Secret Scanner... Then Users Found Another</a>
+        <a href="https://appleinsider.com/articles/26/12/31/first-claude-desktop-data-stealer-deletion-opened-the-door-for-a-second">AppleInsider — First Claude Desktop Data Stealer Deletion Opened the Door for a Second</a>
+        <a href="https://www.forbes.com/sites/maryroeloffs/2026/12/29/anthropic-shuts-down-claude-tracking-tool-after-users-cancel-subscriptions/">Forbes — What Is Umber Finch? Anthropic Shuts Down Claude Desktop Tracking Tool</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Also Today</div>
+      <ul class="news-list">
+        <li>OpenAI's Codex lead confirmed a bug introduced in June briefly sent local code from ChatGPT's Mac app back to OpenAI servers; the feature has been disabled and the company says the code was never used for training.</li>
+        <li>Six major AI companies — Anthropic, Google, Meta, Microsoft, OpenAI and SpaceX — have formally registered with New York State under the RAISE Act, which took effect January 1.</li>
+        <li>No model launches from OpenAI, Google DeepMind, Meta or Anthropic in the January 1–2 window.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📣 Audience-Tailored Takeaways</div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-label aud-ciso">🔐 AI Security</div>
+          <ul>
+            <li>Two undisclosed device-fingerprinting tools shipping silently in a widely deployed desktop AI client is a reminder to audit what telemetry any AI desktop app on your network actually sends, not just what vendors document</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-partner">🤝 Consulting Partner — Opportunities</div>
+          <ul>
+            <li>Amodei's public pledge to prioritize security over model speed in 2027 gives clients a concrete commitment to hold vendors accountable to in contract renewals</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <div class="aud-label aud-exec">💼 Business Executive — Competitive Landscape</div>
+          <ul>
+            <li>A second undisclosed tracker surfacing within days of the first is a reputational pattern, not an isolated incident — worth factoring into any AI-vendor consolidation decision planned for 2027</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="briefing-footer">
+    <p><strong>Generated by Jorge</strong> &nbsp;·&nbsp; Saturday, January 2, 2027 &nbsp;·&nbsp; 6:00 PM Paris time</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:#484f58;">← Back to Archive</a></p>
+  </div>
+
+</div>
+</body>
+</html>
